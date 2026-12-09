@@ -1,3 +1,4 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout';
@@ -6,11 +7,11 @@
 @use '@/styles/shared/forms';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 .header {
-  @include layout.page-header;
+  @include app.header;
 }
 
 .backButton {
@@ -25,20 +26,11 @@
 }
 
 .iconWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  background: #000;
-  color: #fff;
-  border: 3px solid #000;
+  @include app.icon-tile(3.5rem);
 }
 
 .title {
-  @include typography.heading-mono;
-  font-size: 2rem;
-  margin: 0;
+  @include app.title;
 }
 
 .subtitle {
@@ -48,8 +40,9 @@
 }
 
 .formContainer {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 2rem;
 }
 
@@ -83,77 +76,80 @@
 
 .input {
   padding: 0.75rem 1rem;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.9rem;
-  background: #fff;
+  background: var(--surface);
   @include smooth-transition(all);
   
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
   }
   
   &:disabled {
-    background: #f5f5f5;
+    background: var(--surface-2);
     cursor: not-allowed;
   }
 }
 
 .select {
   padding: 0.75rem 1rem;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.9rem;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
   @include smooth-transition(all);
   
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
   }
   
   &:disabled {
-    background: #f5f5f5;
+    background: var(--surface-2);
     cursor: not-allowed;
   }
 }
 
 .textarea {
   padding: 0.75rem 1rem;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.9rem;
-  background: #fff;
+  background: var(--surface);
   resize: vertical;
   min-height: 100px;
   @include smooth-transition(all);
   
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
   }
   
   &:disabled {
-    background: #f5f5f5;
+    background: var(--surface-2);
     cursor: not-allowed;
   }
 }
 
 .fieldError {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #dc2626;
+  color: var(--danger);
 }
 
 .fieldHint {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #999;
+  color: var(--subtle);
 }
 
 .actions {
@@ -165,18 +161,18 @@
 .cancelButton {
   flex: 1;
   padding: 0.75rem 1.5rem;
-  background: #fff;
-  border: 2px solid #000;
-  color: #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.85rem;
-  text-transform: uppercase;
   cursor: pointer;
   @include smooth-transition(all);
   
   &:hover {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
   
   &:disabled {
@@ -192,19 +188,18 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.85rem;
-  text-transform: uppercase;
   cursor: pointer;
   @include smooth-transition(all);
   
   &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-md);
   }
   
   &:disabled {

@@ -30,14 +30,20 @@ export default function RouteChangeLoader() {
   const [isNavigating, setIsNavigating] = useState(false);
   const navigationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Always reset loader when route changes
-  useEffect(() => {
+  // Always reset the loader when the route changes
+  const route = `${pathname}?${searchParams}`;
+  const [shownRoute, setShownRoute] = useState(route);
+  if (route !== shownRoute) {
+    setShownRoute(route);
     setIsNavigating(false);
+  }
+
+  useEffect(() => {
     if (navigationTimeoutRef.current) {
       clearTimeout(navigationTimeoutRef.current);
       navigationTimeoutRef.current = null;
     }
-  }, [pathname, searchParams]);
+  }, [route]);
 
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {

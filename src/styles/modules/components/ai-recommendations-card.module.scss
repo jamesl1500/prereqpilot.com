@@ -1,0 +1,171 @@
+@use '../../abstracts/variables' as *;
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  margin: 0;
+}
+
+.subtitle {
+  font-family: var(--font-heading);
+  font-size: $font-size-sm;
+  color: $color-text-light;
+  margin: 0.25rem 0 0;
+}
+
+.actionButton, .refreshButton {
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: none;
+  font-family: var(--font-body);
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: $color-primary;
+  }
+}
+
+.refreshButton {
+  margin-top: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  &:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+}
+
+.error {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: $color-error-bg;
+  color: $color-error;
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+}
+
+.empty {
+  color: $color-text-muted;
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.itemName {
+  font-family: var(--font-heading);
+  font-weight: $font-weight-semibold;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.itemReason {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+  color: $color-text-light;
+}
+
+.fit_eligible {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  padding: 0.2rem 0.6rem;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius);
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.fit_close {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  padding: 0.2rem 0.6rem;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius);
+  color: #854d0e;
+  white-space: nowrap;
+}
+
+.fit_reach {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  padding: 0.2rem 0.6rem;
+  background: var(--danger-bg);
+  border: 1px solid $color-error;
+  border-radius: var(--radius);
+  color: $color-error;
+  white-space: nowrap;
+}
+
+.iconWrapper {
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+}

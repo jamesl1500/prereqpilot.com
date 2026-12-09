@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useToast } from '@/components/shared/Toast';
 import styles from '@/styles/modules/modals/CourseModal.module.scss';
 
@@ -50,19 +50,16 @@ export default function AddHypotheticalCourseModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  // Update form when editingCourse changes
-  useEffect(() => {
-    if (editingCourse) {
-      setCourseTitle(editingCourse.simulated_course_title || '');
-      setCredits(editingCourse.simulated_credits?.toString() || '3');
-      setGrade(editingCourse.simulated_grade || 'A');
-    } else {
-      setCourseTitle('');
-      setCredits('3');
-      setGrade('A');
-    }
+  // Refill the form when a different course is edited or the modal reopens.
+  // (Adjusting state during render avoids an extra paint with stale values.)
+  const [synced, setSynced] = useState({ editingCourse, isOpen });
+  if (synced.editingCourse !== editingCourse || synced.isOpen !== isOpen) {
+    setSynced({ editingCourse, isOpen });
+    setCourseTitle(editingCourse?.simulated_course_title || '');
+    setCredits(editingCourse?.simulated_credits?.toString() || '3');
+    setGrade(editingCourse?.simulated_grade || 'A');
     setError('');
-  }, [editingCourse, isOpen]);
+  }
 
   if (!isOpen) return null;
 

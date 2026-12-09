@@ -1,14 +1,15 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout';
 @use '@/styles/shared/buttons';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 .header {
-  @include layout.page-header;
+  @include app.header;
 }
 
 .headerContent {
@@ -20,7 +21,7 @@
 }
 
 .title {
-  @include layout.page-title;
+  @include app.title;
 }
 
 .subtitle {
@@ -36,19 +37,16 @@
 }
 
 .content {
-  max-width: 1000px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .selectPrompt {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--muted);
   margin: 0 0 $spacing-xl 0;
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
 }
 
 .plansGrid {
@@ -58,8 +56,9 @@
 }
 
 .planCard {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-xl;
   text-align: left;
   cursor: pointer;
@@ -67,11 +66,9 @@
   position: relative;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 #000;
+    box-shadow: var(--shadow-md);
 
     .planCardArrow {
-      transform: translateX(4px);
     }
   }
 }
@@ -83,12 +80,12 @@
   margin-bottom: $spacing-lg;
 
   svg:first-child {
-    color: #000;
+    color: var(--text);
   }
 }
 
 .planCardArrow {
-  color: #666;
+  color: var(--muted);
   transition: transform 0.2s;
 }
 
@@ -96,17 +93,15 @@
   h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #000;
+    color: var(--text);
     margin: 0 0 $spacing-sm 0;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
   }
 }
 
 .planDescription {
   font-size: 0.875rem;
-  color: #333;
+  color: var(--text);
   margin: 0 0 $spacing-lg 0;
   line-height: 1.6;
   display: -webkit-box;
@@ -128,9 +123,7 @@
   align-items: center;
   gap: $spacing-sm;
   font-size: 0.75rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--muted);
   font-weight: 600;
 
   svg {
@@ -149,13 +142,11 @@
   align-items: center;
   gap: $spacing-md;
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
   padding-top: $spacing-lg;
-  border-top: 2px solid #000;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border);
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .emptyState {
@@ -164,29 +155,28 @@
   align-items: center;
   justify-content: center;
   padding: $spacing-3xl * 2;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   text-align: center;
 
   svg {
     margin-bottom: $spacing-xl;
-    color: #000;
+    color: var(--text);
   }
 
   p {
     margin: 0 0 $spacing-sm 0;
     font-size: 1.125rem;
     font-weight: 700;
-    color: #000;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-family: var(--font-space-mono), monospace;
+    color: var(--text);
+    font-family: var(--font-heading);
   }
 }
 
 .emptyHint {
   font-size: 0.875rem !important;
-  color: #333 !important;
+  color: var(--text) !important;
   margin-bottom: $spacing-xl * 2 !important;
   text-transform: none !important;
   letter-spacing: normal !important;
@@ -210,24 +200,23 @@
 }
 
 .modalContent {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-2xl;
   max-width: 500px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-md);
 }
 
 .modalTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin: 0 0 $spacing-xl 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .formGroup {
@@ -237,60 +226,58 @@
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #000;
+    color: var(--text);
     margin-bottom: $spacing-sm;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
   }
 }
 
 .input {
   width: 100%;
   padding: 0.875rem 1rem;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: 1rem;
   transition: all 0.2s ease;
-  background: #fff;
+  background: var(--surface);
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #000;
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
 .textarea {
   width: 100%;
   padding: 0.875rem 1rem;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: 1rem;
   font-family: inherit;
   resize: vertical;
   transition: all 0.2s ease;
-  background: #fff;
+  background: var(--surface);
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #000;
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
 .select {
   width: 100%;
   padding: 0.875rem 1rem;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: 1rem;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
   transition: all 0.2s ease;
-  color: #000;
+  color: var(--text);
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #000;
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -307,21 +294,19 @@
   gap: 0.5rem;
   flex: 1;
   padding: 0.875rem 1.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 2px solid #000;
-  background: #000;
-  color: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-ink);
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #1f1f1f;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 #666;
+    background: var(--accent-hover);
+    box-shadow: var(--shadow-md);
   }
 
   &:disabled {
@@ -333,19 +318,18 @@
 .secondaryButton {
   flex: 1;
   padding: 0.875rem 1.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 2px solid #000;
-  background: #fff;
-  color: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
 
   &:disabled {

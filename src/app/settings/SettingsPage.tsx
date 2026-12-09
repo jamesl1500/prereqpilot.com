@@ -33,21 +33,15 @@ export default function SettingsPage() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {
-    loadProfile();
-  }, []);
-
-  const loadProfile = async () => {
-    try {
-      const response = await fetch('/api/settings/profile');
-      if (response.ok) {
+    fetch('/api/settings/profile')
+      .then(async (response) => {
+        if (!response.ok) return;
         const json = await response.json();
         setName(json.data?.name || '');
         setEmail(json.data?.email || '');
-      }
-    } catch (error) {
-      console.error('Error loading profile:', error);
-    }
-  };
+      })
+      .catch((error) => console.error('Error loading profile:', error));
+  }, []);
 
   const handleProfileUpdate = async (e: React.FormEvent) => {
     e.preventDefault();

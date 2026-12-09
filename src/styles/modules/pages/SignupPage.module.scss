@@ -15,8 +15,8 @@
 
 .leftPanel {
   flex: 1;
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--on-ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -25,6 +25,8 @@
   @media (max-width: 968px) {
     display: none;
   }
+  
+  border-radius: var(--radius)
 }
 
 .contentSection {
@@ -39,7 +41,7 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   margin-bottom: $spacing-lg;
 }
 
@@ -70,17 +72,16 @@
 .featureTitle {
   font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 .featureDescription {
   font-size: 0.95rem;
-  color: #aaa;
+  color: var(--subtle);
   line-height: 1.6;
 }
 
 .quoteSection {
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--border);
   padding-top: $spacing-xl;
   margin-bottom: $spacing-xl;
 }
@@ -90,18 +91,18 @@
   font-style: italic;
   line-height: 1.6;
   margin-bottom: $spacing-md;
-  color: #ccc;
+  color: var(--subtle);
 }
 
 .quoteAuthor {
   font-size: 0.95rem;
-  color: #888;
+  color: var(--subtle);
   font-weight: 500;
 }
 
 .rightPanel {
   flex: 1;
-  background: #fff;
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;

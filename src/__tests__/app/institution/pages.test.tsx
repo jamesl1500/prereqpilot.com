@@ -99,7 +99,7 @@ describe('Institution server pages', () => {
     supabase.auth.getUser.mockResolvedValue({ data: { user: null } });
     mockedCreateClient.mockResolvedValue(supabase);
 
-    await expect(CoursesPageServer()).rejects.toThrow('/auth/login');
+    await expect(CoursesPageServer()).rejects.toThrow('/login');
   });
 
   it('programs page redirects unauthenticated users', async () => {
@@ -131,7 +131,7 @@ describe('Institution server pages', () => {
     supabase.auth.getUser.mockResolvedValue({ data: { user: null } });
     mockedCreateClient.mockResolvedValue(supabase);
 
-    await expect(ProfilePageServer()).rejects.toThrow('/auth/login');
+    await expect(ProfilePageServer()).rejects.toThrow('/login');
   });
 
   it('settings page redirects unauthenticated users', async () => {
@@ -139,7 +139,7 @@ describe('Institution server pages', () => {
     supabase.auth.getUser.mockResolvedValue({ data: { user: null } });
     mockedCreateClient.mockResolvedValue(supabase);
 
-    await expect(SettingsPageServer()).rejects.toThrow('/auth/login');
+    await expect(SettingsPageServer()).rejects.toThrow('/login');
   });
 
   it('staff page redirects non-admin roles', async () => {

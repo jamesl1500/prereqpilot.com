@@ -3,7 +3,7 @@
 }
 
 .description {
-  color: #666;
+  color: var(--muted);
   font-size: 0.95rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -20,19 +20,19 @@
   align-items: center;
   gap: 1.25rem;
   padding: 1.5rem;
-  background: white;
-  color: black;
-  border: 2px solid black;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: all 0.15s ease;
   text-align: left;
   width: 100%;
 
   &:hover {
-    background: black;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+    background: var(--accent);
+    color: var(--on-ink);
+    box-shadow: var(--shadow-md);
   }
 
   &:active {
@@ -56,8 +56,6 @@
   font-size: 1.1rem;
   font-weight: 600;
   font-family: 'Courier New', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .buttonSubtitle {
@@ -78,7 +76,7 @@
   align-items: center;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid black;
+  border-bottom: 1px solid var(--border);
 }
 
 .backButton {
@@ -91,14 +89,14 @@
   transition: all 0.15s ease;
 
   &:hover {
-    transform: translateX(-4px);
   }
 }
 
 .addButton {
-  background: black;
-  color: white;
-  border: 2px solid black;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 0.5rem 1rem;
   font-family: 'Courier New', monospace;
   font-weight: 600;
@@ -107,15 +105,15 @@
   transition: all 0.15s ease;
 
   &:hover {
-    background: white;
-    color: black;
+    background: var(--surface);
+    color: var(--text);
   }
 }
 
 .emptyState {
   text-align: center;
   padding: 3rem 1.5rem;
-  color: #666;
+  color: var(--muted);
   font-style: italic;
 }
 
@@ -132,13 +130,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem;
-  background: white;
-  border: 2px solid black;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   transition: all 0.15s ease;
 
   &:hover {
-    transform: translateX(4px);
-    box-shadow: -4px 4px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -150,13 +148,12 @@
   font-size: 1.1rem;
   font-weight: 600;
   font-family: 'Courier New', monospace;
-  text-transform: uppercase;
   margin-bottom: 0.25rem;
 }
 
 .termDates {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--muted);
   margin: 0;
 }
 
@@ -168,7 +165,8 @@
 .editButton,
 .deleteButton {
   padding: 0.5rem 1rem;
-  border: 2px solid black;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-family: 'Courier New', monospace;
   font-weight: 600;
   font-size: 0.85rem;
@@ -177,22 +175,22 @@
 }
 
 .editButton {
-  background: white;
-  color: black;
+  background: var(--surface);
+  color: var(--text);
 
   &:hover {
-    background: black;
-    color: white;
+    background: var(--accent);
+    color: var(--on-ink);
   }
 }
 
 .deleteButton {
-  background: white;
-  color: #dc2626;
-  border-color: #dc2626;
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger-border);
 
   &:hover {
-    background: #dc2626;
-    color: white;
+    background: var(--danger);
+    color: var(--on-ink);
   }
 }

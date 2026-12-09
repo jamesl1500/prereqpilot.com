@@ -1,18 +1,19 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout';
 @use '@/styles/shared/buttons';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 .header {
-  @include layout.page-header;
+  @include app.header;
 }
 
 .title {
-  @include layout.page-title;
+  @include app.title;
 }
 
 .subtitle {
@@ -63,31 +64,31 @@
 .searchInput {
   width: 100%;
   padding: 1rem 1rem 1rem 3rem;
-  border: 2px solid #000;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   font-size: $font-size-base;
   transition: all 0.2s ease;
-  color: #000;
+  color: var(--text);
   
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #666;
+    box-shadow: var(--shadow-md);
   }
 }
 
 .termSelect {
   padding: 0.875rem 1rem;
-  border: 2px solid #000;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   font-size: $font-size-base;
   cursor: pointer;
   min-width: 200px;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: $font-size-base;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #000;
+  color: var(--text);
   
   @include mobile {
     width: 100%;
@@ -96,101 +97,105 @@
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: $spacing-lg;
-  margin-bottom: $spacing-3xl;
-}
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 
-.summaryItem {
-  background: #fff;
-  border: 2px solid #000;
-  padding: $spacing-xl;
-  text-align: center;
-  transition: all 0.2s ease;
-  
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 #000;
+  @media (max-width: 560px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+.summaryItem {
+  @include app.card;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+}
+
 .summaryLabel {
-  display: block;
-  font-size: 0.7rem;
-  color: #666;
-  margin-bottom: $spacing-sm;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .summaryValue {
-  display: block;
-  font-size: $font-size-2xl;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #000;
-  font-family: var(--font-space-mono), monospace;
 }
 
 .coursesList {
-  display: grid;
-  gap: $spacing-xl;
+  display: flex;
+  flex-direction: column;
 }
 
 .courseCard {
-  background: #fff;
-  border: 2px solid #000;
-  padding: $spacing-xl;
-  transition: all 0.2s ease;
-  
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 #000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'header actions'
+    'details actions'
+    'notes notes';
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border);
+
+  &:first-child {
+    border-top: 0;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'header' 'details' 'notes' 'actions';
   }
 }
 
 .courseHeader {
-  @include flex-between;
-  margin-bottom: $spacing-lg;
-  gap: $spacing-lg;
+  grid-area: header;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .courseTitle {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #000;
-  margin-bottom: $spacing-xs;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-family: var(--font-space-mono), monospace;
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
 }
 
 .courseCode {
-  font-size: 0.75rem;
-  color: #666;
-  font-family: var(--font-space-mono), monospace;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--subtle);
 }
 
 .courseGrade {
-  background: #000;
-  color: #fff;
-  padding: $spacing-sm $spacing-lg;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-family: var(--font-heading);
   font-weight: 700;
-  font-size: $font-size-lg;
-  min-width: 60px;
-  text-align: center;
-  font-family: var(--font-space-mono), monospace;
-  border: 2px solid #000;
 }
 
 .courseDetails {
+  grid-area: details;
   display: flex;
   flex-wrap: wrap;
-  gap: $spacing-lg;
-  margin-bottom: $spacing-lg;
+  gap: 1rem;
+  padding-left: 3.6rem;
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .detail {
@@ -198,76 +203,71 @@
   align-items: center;
   gap: $spacing-sm;
   font-size: $font-size-sm;
-  color: #333;
+  color: var(--text);
   font-weight: 500;
 }
 
 .detailIcon {
   font-size: $font-size-base;
-  color: #000;
+  color: var(--text);
 }
 
 .courseNotes {
-  font-size: $font-size-sm;
-  color: #333;
-  font-style: italic;
-  margin-bottom: $spacing-lg;
-  padding: $spacing-md;
-  background: #f5f5f5;
-  border: 2px solid #e0e0e0;
+  grid-area: notes;
+  margin: 0;
+  padding-left: 3.6rem;
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .courseActions {
+  grid-area: actions;
   display: flex;
-  gap: $spacing-md;
-  padding-top: $spacing-lg;
-  border-top: 2px solid #000;
+  gap: 0.4rem;
 }
 
 .actionButton {
-  padding: $spacing-sm $spacing-lg;
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
-  font-size: $font-size-sm;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  padding: 0.35rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  
-  &:hover:not(:disabled) {
-    background: #f5f5f5;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 }
 
 .emptyState {
   text-align: center;
   padding: $spacing-3xl * 2;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 }
 
 .emptyIcon {
   font-size: 5rem;
   margin-bottom: $spacing-xl;
-  color: #666;
+  color: var(--muted);
 }
 
 .emptyTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-md;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .emptyText {
   font-size: $font-size-base;
-  color: #333;
+  color: var(--text);
   margin-bottom: $spacing-2xl;
 }
 
@@ -278,8 +278,9 @@
 }
 
 .termSection {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-2xl;
 }
 
@@ -287,7 +288,7 @@
   @include flex-between;
   margin-bottom: $spacing-2xl;
   padding-bottom: $spacing-lg;
-  border-bottom: 2px solid #000;
+  border-bottom: 1px solid var(--border);
   
   @include mobile {
     flex-direction: column;
@@ -299,17 +300,15 @@
 .termName {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-xs;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .termDates {
   font-size: $font-size-sm;
-  color: #666;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--muted);
+  font-family: var(--font-body);
 }
 
 .termStats {
@@ -331,7 +330,7 @@
   padding: $spacing-sm;
   font-size: $font-size-base;
   opacity: 0.6;
-  color:#000;
+  color:var(--text);
   
   &:hover {
     opacity: 1;
@@ -344,17 +343,16 @@
 // ============================================================
 .bulkActiveButton {
   padding: 0.875rem 1.5rem;
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: $font-size-sm;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   cursor: pointer;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   transition: all 0.2s;
-  &:hover { background: #333; }
+  &:hover { background: var(--accent-hover); }
 }
 
 .bulkDeleteButton {
@@ -362,15 +360,14 @@
   align-items: center;
   gap: $spacing-sm;
   padding: 0.875rem 1.25rem;
-  background: #991b1b;
-  color: #fff;
-  border: 2px solid #991b1b;
+  background: var(--danger);
+  color: var(--on-ink);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius);
   font-size: $font-size-sm;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   cursor: pointer;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   transition: all 0.2s;
   &:hover { background: #7f1d1d; border-color: #7f1d1d; }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -381,8 +378,9 @@
   align-items: center;
   gap: $spacing-xl;
   padding: $spacing-md $spacing-lg;
-  background: #f0f0f0;
-  border: 2px solid #000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   border-bottom: none;
   margin-bottom: 0;
 }
@@ -390,31 +388,26 @@
 .bulkCount {
   font-size: 0.75rem;
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #000;
+  font-family: var(--font-body);
+  color: var(--text);
 }
 
 .bulkSelectLink {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   background: none;
   border: none;
   cursor: pointer;
-  font-family: var(--font-space-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
   text-decoration: underline;
   padding: 0;
   &:hover { opacity: 0.6; }
 }
 
 .courseCardSelected {
-  background: #f0f0f0 !important;
-  border-color: #000 !important;
-  box-shadow: 4px 4px 0 #000;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 0.5rem var(--accent-soft);
 }
 
 .bulkCheckbox {
@@ -422,15 +415,16 @@
   align-items: center;
   flex-shrink: 0;
   margin-right: $spacing-sm;
-  color: #000;
+  color: var(--text);
 }
 
 // ============================================================
 // Retake Impact Analyzer
 // ============================================================
 .retakeSection {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   margin-top: $spacing-3xl * 2;
 }
 
@@ -442,7 +436,7 @@
   cursor: pointer;
   user-select: none;
   transition: background 0.2s;
-  &:hover { background: #f9f9f9; }
+  &:hover { background: var(--surface-2); }
 }
 
 .retakeTitleGroup {
@@ -454,38 +448,35 @@
 .retakeTitle {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  font-family: var(--font-heading);
 }
 
 .retakeBadge {
-  background: #f0f0f0;
-  border: 1px solid #000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
   font-size: 0.65rem;
   font-weight: 700;
   padding: 2px 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-family: var(--font-space-mono), monospace;
-  color: #000;
+  font-family: var(--font-body);
+  color: var(--text);
 }
 
 .retakeToggle {
   display: flex;
   align-items: center;
-  color: #666;
+  color: var(--muted);
 }
 
 .retakeBody {
   padding: $spacing-xl;
-  border-top: 2px solid #000;
+  border-top: 1px solid var(--border);
 }
 
 .retakeHint {
   font-size: 0.875rem;
-  color: #555;
+  color: var(--muted);
   margin-bottom: $spacing-xl;
   line-height: 1.5;
 }
@@ -493,7 +484,7 @@
 .retakeTable {
   display: flex;
   flex-direction: column;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border);
   overflow-x: auto;
 }
 
@@ -501,18 +492,18 @@
   display: grid;
   grid-template-columns: 3fr 1fr 1fr 2fr 1.5fr;
   gap: 0;
-  background: #000;
-  color: #fff;
+  background: var(--ink);
+  color: var(--on-ink);
   padding: $spacing-md $spacing-lg;
   font-size: 0.65rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
 
   @media (max-width: $breakpoint-mobile) {
     grid-template-columns: 2fr 1fr 1fr;
   }
+
+  border-radius: var(--radius)
 }
 
 .retakeTableRow {
@@ -520,11 +511,11 @@
   grid-template-columns: 3fr 1fr 1fr 2fr 1.5fr;
   gap: 0;
   padding: $spacing-md $spacing-lg;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border);
   font-size: 0.875rem;
   align-items: center;
   transition: background 0.15s;
-  &:hover { background: #f9f9f9; }
+  &:hover { background: var(--surface-2); }
   &:last-child { border-bottom: none; }
 
   @media (max-width: $breakpoint-mobile) {
@@ -537,35 +528,35 @@
   align-items: center;
   gap: $spacing-sm;
   font-weight: 600;
-  color: #000;
+  color: var(--text);
 }
 
 .retakeTopBadge {
-  background: #000;
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 0.55rem;
   font-weight: 700;
   padding: 2px 5px;
-  font-family: var(--font-space-mono), monospace;
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
   flex-shrink: 0;
+  border-radius: var(--radius-pill);
 }
 
 .retakeAlreadyBadge {
-  background: #f0f9ff;
-  border: 1px solid #0284c7;
-  color: #0284c7;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  color: var(--accent);
   font-size: 0.6rem;
   font-weight: 700;
   padding: 2px 6px;
-  font-family: var(--font-space-mono), monospace;
-  text-transform: uppercase;
+  font-family: var(--font-body);
   flex-shrink: 0;
 }
 
 .retakeCell {
-  color: #444;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--muted);
+  font-family: var(--font-body);
   font-size: 0.8rem;
 
   @media (max-width: $breakpoint-mobile) {
@@ -574,8 +565,8 @@
 }
 
 .retakeImpact {
-  color: #166534;
+  color: var(--success);
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.9rem;
 }

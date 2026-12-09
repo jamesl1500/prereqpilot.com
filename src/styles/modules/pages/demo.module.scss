@@ -1,0 +1,311 @@
+@use '../../abstracts/variables' as *;
+@use '../../abstracts/mixins' as *;
+
+.container {
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 2rem;
+}
+
+.headerContent {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  margin: 0 0 1rem;
+}
+
+.subtitle {
+  font-family: var(--font-heading);
+  font-size: $font-size-lg;
+  color: $color-text-light;
+  margin: 0;
+}
+
+.sandbox {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.guestBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #fff8e1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+}
+
+.bannerCta {
+  font-family: var(--font-body);
+  font-weight: $font-weight-semibold;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: $color-primary;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.panelTitle {
+  font-family: var(--font-heading);
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  margin: 0 0 1rem;
+
+  &:not(:first-child) {
+    margin-top: 2rem;
+  }
+}
+
+.courseForm {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.input {
+  flex: 1 1 200px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+}
+
+.inputSmall {
+  width: 70px;
+  padding: 0.6rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+}
+
+.select {
+  padding: 0.6rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+}
+
+.addButton {
+  padding: 0.6rem 1.25rem;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: none;
+  font-family: var(--font-body);
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary;
+  }
+}
+
+.courseList {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.courseItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.courseTitle {
+  flex: 1;
+  font-family: var(--font-heading);
+  font-weight: $font-weight-medium;
+}
+
+.courseMeta {
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+  color: $color-text-light;
+}
+
+.removeButton {
+  background: none;
+  border: none;
+  font-size: $font-size-xl;
+  line-height: 1;
+  cursor: pointer;
+  color: $color-error;
+}
+
+.emptyState {
+  color: $color-text-muted;
+  padding: 1rem 0;
+  font-family: var(--font-heading);
+}
+
+.resetButton {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.statValue {
+  font-family: var(--font-heading);
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  color: $color-text-light;
+  text-align: center;
+}
+
+.programList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.programItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.programName {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: $font-weight-medium;
+}
+
+.programInstitution {
+  display: block;
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  color: $color-text-light;
+}
+
+.badgeEligible {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  padding: 0.25rem 0.6rem;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-pill);
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.badgeIneligible {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  padding: 0.25rem 0.6rem;
+  background: var(--danger-bg);
+  border: 1px solid $color-error;
+  border-radius: var(--radius-pill);
+  color: $color-error;
+  white-space: nowrap;
+}
+
+.footerCta {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  p {
+    font-family: var(--font-body);
+    font-size: $font-size-lg;
+    margin: 0 0 1rem;
+  }
+}
+
+.primaryButton {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: $font-weight-semibold;
+  background: var(--accent);
+  color: var(--on-ink);
+  padding: 0.85rem 2rem;
+  text-decoration: none;
+
+  &:hover {
+    background: $color-primary;
+  }
+
+  border-radius: var(--radius)
+}

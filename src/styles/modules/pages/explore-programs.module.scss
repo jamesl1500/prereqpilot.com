@@ -1,0 +1,139 @@
+@use '../../abstracts/variables' as *;
+
+.container {
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 2rem;
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  margin: 0 0 1rem;
+}
+
+.subtitle {
+  font-family: var(--font-heading);
+  font-size: $font-size-lg;
+  color: $color-text-light;
+  margin: 0;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: $color-text-muted;
+  font-family: var(--font-body);
+  padding: 3rem 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.15s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.cardBadge {
+  align-self: flex-start;
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  background: var(--surface-2);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  margin: 0;
+}
+
+.cardInstitution {
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+  color: $color-text-light;
+  margin: 0;
+}
+
+.cardGpa {
+  font-family: var(--font-heading);
+  font-size: $font-size-xs;
+  color: $color-text-dark;
+  margin: 0;
+}
+
+.footerCta {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  p {
+    font-family: var(--font-body);
+    font-size: $font-size-lg;
+    margin: 0 0 1rem;
+  }
+}
+
+.primaryButton {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: $font-weight-semibold;
+  background: var(--accent);
+  color: var(--on-ink);
+  padding: 0.85rem 2rem;
+  text-decoration: none;
+  margin-right: 1rem;
+
+  &:hover {
+    background: $color-primary;
+  }
+
+  border-radius: var(--radius)
+}
+
+.secondaryLink {
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+  color: $color-text-light;
+  text-decoration: underline;
+}

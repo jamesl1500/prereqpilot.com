@@ -7,7 +7,7 @@
   z-index: 100;
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
-  border-bottom: 2px solid $color-black;
+  border-bottom: 1px solid var(--border);
   height: 70px;
   display: flex;
   align-items: center;
@@ -40,15 +40,14 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: $font-mono;
+  font-family: var(--font-heading);
   font-size: $font-size-base;
   font-weight: $font-weight-bold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: $color-black;
+  color: var(--text);
   text-decoration: none;
   padding: 0.75rem 1.25rem;
-  border: 2px solid $color-black;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   transition: all 0.2s;
 
   svg {
@@ -56,11 +55,11 @@
   }
 
   &:hover {
-    background: $color-black;
-    color: $color-white;
+    background: var(--ink);
+    color: var(--on-ink);
 
     svg {
-      stroke: $color-white;
+      stroke: var(--on-ink);
     }
   }
 
@@ -96,21 +95,20 @@
 .navLink {
   display: flex;
   align-items: center;
-  font-family: $font-mono;
+  font-family: var(--font-body);
   font-size: $font-size-sm;
   font-weight: $font-weight-semibold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: $color-black;
+  color: var(--text);
   text-decoration: none;
   padding: 0.75rem 1.5rem;
-  border: 2px solid $color-black;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   transition: all 0.2s;
   white-space: nowrap;
 
   &:hover {
-    background: $color-black;
-    color: $color-white;
+    background: var(--ink);
+    color: var(--on-ink);
   }
 
   @media (max-width: $breakpoint-mobile) {

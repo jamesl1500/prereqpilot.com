@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import axios from 'axios';
 import type { ScenarioModalProps } from '@/types/modal';
 import { useToast } from '@/components/shared/Toast';
 import styles from '@/styles/modules/modals/CourseModal.module.scss';
@@ -44,14 +45,14 @@ export default function ScenarioModal({ isOpen, onClose, scenario }: ScenarioMod
     if (isOpen) {
       (async () => {
         try {
-          const userRes = await fetch('/api/programs?filter=user');
-          setUserPrograms(userRes.ok ? (await userRes.json()).data || [] : []);
+          const userRes = await axios.get('/api/programs?filter=user');
+          setUserPrograms(userRes.data.data || []);
         } catch {
           setUserPrograms([]);
         }
         try {
-          const officialRes = await fetch('/api/programs?filter=official');
-          setOfficialPrograms(officialRes.ok ? (await officialRes.json()).data || [] : []);
+          const officialRes = await axios.get('/api/programs?filter=official');
+          setOfficialPrograms(officialRes.data.data || []);
         } catch {
           setOfficialPrograms([]);
         }
@@ -81,15 +82,15 @@ export default function ScenarioModal({ isOpen, onClose, scenario }: ScenarioMod
     try {
       if (!scenario) {
         const [coursesResponse, institutionsResponse, programsResponse] = await Promise.all([
-          fetch('/api/courses'),
-          fetch('/api/institutions'),
-          fetch('/api/programs?filter=user'),
+          axios.get('/api/courses').catch(() => ({ data: { data: [] } })),
+          axios.get('/api/institutions').catch(() => ({ data: { data: [] } })),
+          axios.get('/api/programs?filter=user').catch(() => ({ data: { data: [] } })),
         ]);
 
-        const courses = coursesResponse.ok ? (await coursesResponse.json()).data || [] : [];
-        const institutions = institutionsResponse.ok ? (await institutionsResponse.json()).data || [] : [];
+        const courses = coursesResponse.data.data || [];
+        const institutions = institutionsResponse.data.data || [];
         const userInstitutions = institutions.filter((inst: { user_id?: string | null }) => Boolean(inst.user_id));
-        const programs = programsResponse.ok ? (await programsResponse.json()).data || [] : [];
+        const programs = programsResponse.data.data || [];
 
         if (courses.length === 0 || userInstitutions.length === 0 || programs.length === 0) {
           const message = 'Please add at least one institution, one course, and one program before creating a scenario.';
@@ -106,20 +107,10 @@ export default function ScenarioModal({ isOpen, onClose, scenario }: ScenarioMod
       };
 
       if (scenario) {
-        const res = await fetch(`/api/scenarios/${scenario.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(scenarioData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.put(`/api/scenarios/${scenario.id}`, scenarioData);
         showToast('Scenario updated successfully', 'success');
       } else {
-        const res = await fetch('/api/scenarios', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(scenarioData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.post('/api/scenarios', scenarioData);
         showToast('Scenario created successfully', 'success');
       }
 
@@ -127,9 +118,11 @@ export default function ScenarioModal({ isOpen, onClose, scenario }: ScenarioMod
       router.refresh();
       onClose();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'An error occurred';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred';
       setError(msg);
-      showToast(msg === 'An error occurred' ? 'An error occurred' : msg, 'error');
+      showToast(msg, 'error');
     } finally {
       setIsSubmitting(false);
     }

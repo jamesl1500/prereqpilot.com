@@ -17,7 +17,7 @@ export function AuthHeader() {
             height={32}
             className={styles.logoImage}
           />
-          <span>PREREQPILOT</span>
+          <span>PrereqPilot</span>
         </Link>
 
         <nav className={styles.nav}>

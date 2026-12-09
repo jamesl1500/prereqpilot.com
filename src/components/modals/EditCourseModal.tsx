@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { PlannedCourse } from '@/types/plan';
 import { updatePlannedCourse } from '@/services/plan-service';
 import { useToast } from '@/components/shared/Toast';
@@ -25,13 +25,16 @@ export default function EditCourseModal({
   const [isSaving, setIsSaving] = useState(false);
   const { showToast } = useToast();
 
-  useEffect(() => {
+  // Fill the form whenever a different course is passed in.
+  const [synced, setSynced] = useState<typeof course>(null);
+  if (course !== synced) {
+    setSynced(course);
     if (course) {
       setCourseTitle(course.course_title);
       setCourseCode(course.course_code || '');
       setCourseCredits(course.credits);
     }
-  }, [course]);
+  }
 
   const handleSave = async () => {
     if (!course || !courseTitle.trim()) return;

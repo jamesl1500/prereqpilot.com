@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Building2, Globe, MapPin, BookOpen, GraduationCap, Edit, Trash2, ExternalLink } from 'lucide-react';
+import axios from 'axios';
 import { User } from '@supabase/supabase-js';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { Institution } from '@/types';
@@ -81,8 +82,7 @@ export default function ViewInstitutionPage({
 
     setIsDeleting(true);
     try {
-      const response = await fetch(`/api/institutions/${institution.id}`, { method: 'DELETE' });
-      if (!response.ok) throw new Error('Failed to delete institution');
+      await axios.delete(`/api/institutions/${institution.id}`);
       showToast('Institution deleted successfully', 'success');
       router.push('/institutions');
       router.refresh();

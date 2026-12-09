@@ -5,15 +5,15 @@ import PublicHeader from '@/components/PublicHeader';
 import PublicFooter from '@/components/PublicFooter';
 
 export const metadata: Metadata = {
-  title: 'For Institutions — Connect with Qualified Graduate Applicants',
+  title: 'For Institutions',
   description:
     'Partner with PrereqPilot to reach pre-qualified graduate school applicants, showcase your programs\' admission requirements, and streamline your enrollment funnel.',
-  alternates: { canonical: 'https://prereqpilot.com/forinstitutions' },
+  alternates: { canonical: 'https://www.prereqpilot.com/forinstitutions' },
   openGraph: {
     title: 'For Institutions — Reach Qualified Grad School Applicants | PrereqPilot',
     description:
       'List your graduate and undergraduate programs on PrereqPilot and connect with students who already meet your admission requirements.',
-    url: 'https://prereqpilot.com/forinstitutions',
+    url: 'https://www.prereqpilot.com/forinstitutions',
     type: 'website',
   },
 };
@@ -40,28 +40,6 @@ export default function ForInstitutionsPage() {
             <a href="#benefits" className={styles.secondaryButton}>
               Learn More
             </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className={styles.stats}>
-        <div className={styles.statsContent}>
-          <div className={styles.statItem}>
-            <div className={styles.statValue}>10,000+</div>
-            <div className={styles.statLabel}>Active Students</div>
-          </div>
-          <div className={styles.statItem}>
-            <div className={styles.statValue}>50+</div>
-            <div className={styles.statLabel}>Partner Institutions</div>
-          </div>
-          <div className={styles.statItem}>
-            <div className={styles.statValue}>85%</div>
-            <div className={styles.statLabel}>Application Completion</div>
-          </div>
-          <div className={styles.statItem}>
-            <div className={styles.statValue}>24/7</div>
-            <div className={styles.statLabel}>Platform Access</div>
           </div>
         </div>
       </section>

@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import DashboardPage from './DashboardPage';
+import { buildStudentRecord } from '@/services/student-record';
+import { APPLICATION_SELECT, toApplication } from '@/services/application-service';
 
 export default async function Dashboard() {
   const supabase = await createClient();
@@ -18,7 +20,7 @@ export default async function Dashboard() {
     .single();
 
   // Fetch user stats + programs + scenarios in parallel
-  const [coursesResult, termsResult, auditsResult, programsResult, scenariosResult] = await Promise.all([
+  const [coursesResult, termsResult, auditsResult, programsResult, scenariosResult, applicationsResult] = await Promise.all([
     supabase
       .from('taken_courses')
       .select('id, credits, grade_value, course_title')
@@ -49,6 +51,10 @@ export default async function Dashboard() {
     supabase
       .from('scenarios')
       .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id),
+    supabase
+      .from('program_applications')
+      .select(APPLICATION_SELECT)
       .eq('user_id', user.id),
   ]);
 
@@ -93,7 +99,15 @@ export default async function Dashboard() {
     totalTerms: terms.length,
     overallGPA: overallGPA || latestAudit?.overall_gpa || null,
     prereqGPA: latestAudit?.prereq_gpa || null,
+    scienceGPA: buildStudentRecord(courses).scienceGPA,
   };
+
+  const today = new Date().toISOString();
+  const deadlines = (applicationsResult.data ?? [])
+    .map(toApplication)
+    .filter((a) => !a.archived && a.deadline && a.deadline >= today.slice(0, 10))
+    .sort((a, b) => a.deadline!.localeCompare(b.deadline!))
+    .slice(0, 4);
 
   return (
     <DashboardPage
@@ -103,6 +117,8 @@ export default async function Dashboard() {
       programs={programs}
       takenCourses={courses}
       scenarioCount={scenarioCount}
+      deadlines={deadlines}
+      today={today}
     />
   );
 }

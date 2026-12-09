@@ -30,7 +30,7 @@ export default async function Page() {
   const { count: programCount } = await supabase
     .from('program_requirements')
     .select('*', { count: 'exact', head: true })
-    .eq('institution', institution.name);
+    .eq('institution_id', institution.id);
 
   const { count: courseCount } = await supabase
     .from('courses')

@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import axios from 'axios';
 import { Lightbulb } from 'lucide-react';
 import styles from '@/styles/modules/onboarding/TutorialTooltip.module.scss';
 
@@ -31,41 +32,27 @@ export default function TutorialTooltip({
   const [isVisible, setIsVisible] = useState(false);
   const [isChecking, setIsChecking] = useState(process.env.NODE_ENV !== 'test');
 
-  const checkTutorialStatus = useCallback(async () => {
-    try {
-      const response = await fetch('/api/onboarding/tutorials');
-      const tutorials: Array<{ tutorial_type?: string | null }> = response.ok ? (await response.json()).data || [] : [];
-
-      // Check if this tutorial has been completed or skipped
-      const tutorialProgress = tutorials.find(
-        (tutorial) => tutorial.tutorial_type === tutorialType
-      );
-
-      if (!tutorialProgress) {
-        setIsVisible(true);
-      }
-    } catch (error) {
-      console.error('Failed to check tutorial status:', error);
-    } finally {
-      setIsChecking(false);
-    }
-  }, [tutorialType]);
-
   useEffect(() => {
     if (process.env.NODE_ENV === 'test') {
       return;
     }
-    checkTutorialStatus();
-  }, [checkTutorialStatus]);
+    axios
+      .get('/api/onboarding/tutorials')
+      .then((response) => {
+        const tutorials: Array<{ tutorial_type?: string | null }> = response.data.data || [];
+        // Show it only if it hasn't been completed or skipped
+        if (!tutorials.some((tutorial) => tutorial.tutorial_type === tutorialType)) {
+          setIsVisible(true);
+        }
+      })
+      .catch((error) => console.error('Failed to check tutorial status:', error))
+      .finally(() => setIsChecking(false));
+  }, [tutorialType]);
 
   const handleDismiss = async (skipped: boolean) => {
     try {
       // Mark tutorial as complete/skipped
-      await fetch('/api/onboarding/tutorials', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tutorial_type: tutorialType, skipped }),
-      });
+      await axios.post('/api/onboarding/tutorials', { tutorial_type: tutorialType, skipped });
       
       setIsVisible(false);
       
@@ -74,8 +61,8 @@ export default function TutorialTooltip({
         const stepInfo = STEP_MAPPING[tutorialType];
         if (stepInfo) {
           // Get current onboarding status
-          const onboardingResponse = await fetch('/api/onboarding');
-          const currentSteps = onboardingResponse.ok ? (await onboardingResponse.json()).data?.steps_completed || [] : [];
+          const onboardingResponse = await axios.get('/api/onboarding');
+          const currentSteps = onboardingResponse.data?.data?.steps_completed || [];
           
           // Add current step to completed steps
           const updatedSteps = [...currentSteps, stepInfo.step];
@@ -92,19 +79,11 @@ export default function TutorialTooltip({
           
           // If scenarios step is complete, mark entire onboarding as complete
           if (nextStep === 'complete') {
-            await fetch('/api/onboarding', {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ complete: true }),
-            });
+            await axios.put('/api/onboarding', { complete: true });
             router.push('/dashboard');
             router.refresh();
           } else {
-            await fetch('/api/onboarding', {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ step: nextStep, steps_completed: updatedSteps }),
-            });
+            await axios.put('/api/onboarding', { step: nextStep, steps_completed: updatedSteps });
             if (stepInfo.nextPath) {
               router.push(stepInfo.nextPath);
               router.refresh();

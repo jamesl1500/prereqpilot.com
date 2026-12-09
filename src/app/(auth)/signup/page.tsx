@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { readSignupSource, rememberSignupSource, trackEvent } from '@/lib/funnel';
 import SignupForm from '@/components/forms/SignupForm';
 import type { SignupFormData } from '@/lib/schemas/auth.schema';
 import { signUp } from '@/lib/supabase/auth';
@@ -15,6 +16,10 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [userEmail, setUserEmail] = useState('');
+
+  useEffect(() => {
+    rememberSignupSource(new URLSearchParams(window.location.search).get('from'));
+  }, []);
 
   const handleSignup = async (data: SignupFormData) => {
     setError('');
@@ -48,6 +53,7 @@ export default function SignupPage() {
           console.warn('Failed to create user_onboarding row:', fallbackError);
         }
 
+        trackEvent('signup_completed', { source: readSignupSource() ?? 'direct' });
         setUserEmail(data.email);
         setShowConfirmation(true);
         showToast('Account created! Please check your email.', 'success');
@@ -109,9 +115,8 @@ export default function SignupPage() {
         
         <div className={styles.quoteSection}>
           <p className={styles.quote}>
-            "PrereqPilot transformed how I plan my semesters. I can see exactly what I need to take and when. It's an absolute game-changer."
+            Courses you added in the free calculators or demo can be imported from your dashboard.
           </p>
-          <p className={styles.quoteAuthor}>— Sarah Chen, Computer Science Student</p>
         </div>
       </div>
       

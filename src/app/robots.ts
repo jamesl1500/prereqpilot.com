@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
+import { PROTECTED_PAGES } from '@/lib/routes';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,22 +8,16 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
+        // "$" and "/" forms stop "/plans" from also matching unrelated paths.
         disallow: [
-          '/dashboard',
-          '/browse-programs',
-          '/classes',
-          '/plans',
-          '/programs',
-          '/scenarios',
-          '/settings',
-          '/transcript',
+          ...PROTECTED_PAGES.flatMap((path) => [`${path}$`, `${path}/`]),
           '/institution/',
           '/api/',
           '/auth/',
         ],
       },
     ],
-    sitemap: 'https://prereqpilot.com/sitemap.xml',
-    host: 'https://prereqpilot.com',
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

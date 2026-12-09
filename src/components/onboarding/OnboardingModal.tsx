@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from '@/styles/modules/onboarding/OnboardingModal.module.scss';
 
@@ -73,12 +73,15 @@ export default function OnboardingModal({ isOpen, currentStep, onComplete }: Onb
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [isUpdating, setIsUpdating] = useState(false);
 
-  useEffect(() => {
+  // Follow the saved step when it changes.
+  const [syncedStep, setSyncedStep] = useState<string | null>(null);
+  if (currentStep !== syncedStep) {
+    setSyncedStep(currentStep);
     const index = ONBOARDING_STEPS.findIndex(step => step.id === currentStep);
     if (index !== -1) {
       setActiveStepIndex(index);
     }
-  }, [currentStep]);
+  }
 
   const activeStep = ONBOARDING_STEPS[activeStepIndex];
 

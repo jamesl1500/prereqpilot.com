@@ -88,8 +88,7 @@ export default async function DashboardPage() {
     .from('program_applications')
     .select(`
       *,
-      program_requirements(name),
-      profiles(full_name, email)
+      program_requirements(name)
     `)
     .in('program_id', (recentPrograms || []).map((p) => p.id))
     .eq('status', 'submitted')

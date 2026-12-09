@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import axios from 'axios';
 import type { DeleteModalProps } from '@/types/modal';
 import { useToast } from '@/components/shared/Toast';
 import styles from '@/styles/modules/modals/DeleteModal.module.scss';
@@ -33,16 +34,14 @@ export default function DeleteModal({ isOpen, onClose, itemType, itemId, itemNam
 
     try {
       const endpoint = getApiEndpoint();
-      const response = await fetch(endpoint, { method: 'DELETE' });
-      if (!response.ok) {
-        const json = await response.json();
-        throw new Error(json.error || 'An error occurred');
-      }
+      await axios.delete(endpoint);
       showToast(`${itemType.charAt(0).toUpperCase() + itemType.slice(1)} deleted successfully`, 'success');
       router.refresh();
       onClose();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'An error occurred';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred';
       setError(msg);
       showToast(msg === 'An error occurred' ? 'Failed to delete' : msg, 'error');
     } finally {

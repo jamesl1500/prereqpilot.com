@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import axios from 'axios';
 import type { ProgramModalProps } from '@/types/modal';
 import { useToast } from '@/components/shared/Toast';
 import styles from '@/styles/modules/modals/CourseModal.module.scss';
@@ -105,14 +106,8 @@ export default function ProgramModal({ isOpen, onClose, program, userInstitution
         website: data.website || null,
       };
 
-      const institutionRes = await fetch('/api/institutions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(institutionData),
-      });
-      if (!institutionRes.ok) throw new Error((await institutionRes.json()).error || 'Failed to create institution');
-      const institutionJson = await institutionRes.json();
-      const newInstitutionId = institutionJson.data.id;
+      const institutionRes = await axios.post('/api/institutions', institutionData);
+      const newInstitutionId = institutionRes.data.data.id;
       const newInstitution: Institution = {
         id: newInstitutionId,
         name: institutionData.name,
@@ -144,7 +139,9 @@ export default function ProgramModal({ isOpen, onClose, program, userInstitution
       setShowCustomInstitution(false);
       resetCustomInst();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'An error occurred';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred';
       setError(msg);
       showToast(msg === 'An error occurred' ? 'Failed to create institution' : msg, 'error');
     } finally {
@@ -165,25 +162,15 @@ export default function ProgramModal({ isOpen, onClose, program, userInstitution
       };
 
       if (program) {
-        const res = await fetch(`/api/programs/${program.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(programData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.put(`/api/programs/${program.id}`, programData);
         showToast('Program updated successfully', 'success');
       } else {
-        const res = await fetch('/api/programs', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(programData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.post('/api/programs', programData);
         showToast('Program created successfully', 'success');
 
         try {
-          const onboardingResponse = await fetch('/api/onboarding');
-          const onboarding = onboardingResponse.ok ? (await onboardingResponse.json())?.data : null;
+          const onboardingResponse = await axios.get('/api/onboarding');
+          const onboarding = onboardingResponse.data?.data;
 
           if (
             onboarding &&
@@ -192,11 +179,7 @@ export default function ProgramModal({ isOpen, onClose, program, userInstitution
             !onboarding.steps_completed?.includes('programs')
           ) {
             const updatedSteps = [...(onboarding.steps_completed || []), 'programs'];
-            await fetch('/api/onboarding', {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ step: 'scenarios', steps_completed: updatedSteps }),
-            });
+            await axios.put('/api/onboarding', { step: 'scenarios', steps_completed: updatedSteps });
 
             reset();
             onClose();
@@ -213,7 +196,9 @@ export default function ProgramModal({ isOpen, onClose, program, userInstitution
       router.refresh();
       onClose();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'An error occurred';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred';
       setError(msg);
       showToast(msg === 'An error occurred' ? 'Failed to save program' : msg, 'error');
     } finally {
@@ -231,15 +216,9 @@ export default function ProgramModal({ isOpen, onClose, program, userInstitution
     setError(null);
 
     try {
-      const res = await fetch('/api/programs/import', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: importUrl.trim() }),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || 'Failed to import program');
-      const json = await res.json();
+      const res = await axios.post('/api/programs/import', { url: importUrl.trim() });
       showToast(
-        `Imported program "${json?.data?.programName || 'Program'}" successfully`,
+        `Imported program "${res.data?.data?.programName || 'Program'}" successfully`,
         'success'
       );
       setImportUrl('');
@@ -247,7 +226,9 @@ export default function ProgramModal({ isOpen, onClose, program, userInstitution
       router.refresh();
       onClose();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Failed to import program';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'Failed to import program';
       setError(msg);
       showToast(msg, 'error');
     } finally {

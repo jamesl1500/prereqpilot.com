@@ -15,7 +15,7 @@
   max-width: 500px;
   width: 100%;
   text-align: center;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
   
   @include mobile {
     padding: $spacing-3xl;
@@ -50,7 +50,7 @@
 
 .message {
   font-size: $font-size-lg;
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-xl;
   line-height: 1.6;
 }
@@ -62,13 +62,13 @@
   padding: $spacing-xl;
   background: rgba(#000, 0.05);
   border-radius: $radius-sm;
-  border: 1px solid rgba(#000, 0.1);
+  border: 1px solid var(--border);
   
   li {
     position: relative;
     padding-left: $spacing-xl;
     margin-bottom: $spacing-md;
-    color: #000;
+    color: var(--text);
     font-size: $font-size-sm;
     
     &:last-child {
@@ -98,35 +98,33 @@
 
 .primaryButton {
   @include button-base;
-  color: white;
+  color: var(--on-ink);
   text-align: center;
-  background: #000;
-  border-radius: 0px;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
   padding: 1rem 2rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
-  text-transform: uppercase;
   
   &:hover {
-    box-shadow: 0 4px 12px rgba($color-primary, 0.4);
+    box-shadow: var(--shadow-md);
   }
 }
 
 .secondaryButton {
   @include button-base;
   background: transparent;
-  color: #000;
-  border: 2px solid #000;
-  border-radius: 0px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 1rem 2rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.95rem;
-  text-transform: uppercase;
   @include smooth-transition(all);
   
   &:hover {
-    background: #000;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background: var(--accent);
+    color: var(--on-ink);
+    box-shadow: var(--shadow-md);
   }
 }

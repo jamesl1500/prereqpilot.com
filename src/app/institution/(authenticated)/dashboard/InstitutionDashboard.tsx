@@ -1,9 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import type { User } from '@supabase/supabase-js';
 import type { Institution } from '@/types/institution';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import styles from '@/styles/modules/pages/institution-dashboard.module.scss';
 import { Course, Program } from '@/types';
@@ -46,7 +46,7 @@ export function InstitutionDashboard({
         <div className={styles.headerContent}>
           <div className={styles.institutionInfo}>
             {institution.logo_url && (
-              <img src={institution.logo_url} alt={institution.name} className={styles.logo} />
+              <Image src={institution.logo_url} alt={institution.name} width={60} height={60} className={styles.logo} />
             )}
             <div>
               <h1 className={styles.institutionName}>{institution.name}</h1>
@@ -164,14 +164,11 @@ export function InstitutionDashboard({
                     <div key={app.id} className={styles.applicationItem}>
                       <div className={styles.appInfo}>
                         <div className={styles.appProgram}>{app.program_requirements?.name}</div>
-                        <div className={styles.appStudent}>{app.profiles?.full_name || app.profiles?.email}</div>
+                        <div className={styles.appStudent}>{app.profiles?.full_name || app.profiles?.email || 'Applicant'}</div>
                       </div>
                       <div className={styles.appDate}>
                         {new Date(app.submitted_at).toLocaleDateString()}
                       </div>
-                      <Link href={`/institution/applications/${app.id}`} className={styles.appLink}>
-                        Review
-                      </Link>
                     </div>
                   ))}
                 </div>

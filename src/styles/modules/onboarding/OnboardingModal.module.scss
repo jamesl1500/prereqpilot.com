@@ -13,10 +13,10 @@
 }
 
 .modal {
-  background: white;
+  background: var(--surface);
   max-width: 600px;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
 
@@ -34,7 +34,7 @@
 .progressBar {
   height: 8px;
   background: var(--color-surface);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -42,12 +42,12 @@
   height: 100%;
   background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
   transition: width 0.3s ease;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .progressText {
   font-size: 0.875rem;
-  color: #666666;
+  color: var(--muted);
   text-align: center;
 }
 
@@ -60,13 +60,13 @@
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 1rem 0;
-  color: #000000;
+  color: var(--text);
 }
 
 .description {
   font-size: 1.125rem;
   line-height: 1.6;
-  color: #666666;
+  color: var(--muted);
   margin: 0;
 }
 
@@ -81,19 +81,17 @@
 .skipButton {
   padding: 0.75rem 1.25rem;
   background: none;
-  color: #000000;
+  color: var(--text);
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   font-weight: 600;
   cursor: pointer;
   font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   transition: all 0.2s;
   margin-right: auto;
   
   &:hover:not(:disabled) {
-    color: #1f1f1f;
+    color: var(--text);
     text-decoration: underline;
   }
   
@@ -105,22 +103,19 @@
 
 .backButton {
   padding: 0.75rem 1.5rem;
-  background: #ffffff;
-  color: #000000;
-  border: 2px solid #000000;
-  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
   font-weight: 700;
   cursor: pointer;
   font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   transition: all 0.2s;
   
   &:hover:not(:disabled) {
-    background: #000000;
-    color: #ffffff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: var(--accent);
+    color: var(--on-ink);
+    box-shadow: var(--shadow-md);
   }
   
   &:disabled {
@@ -131,21 +126,18 @@
 
 .actionButton {
   padding: 0.75rem 2rem;
-  background: #000000;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--on-ink);
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   font-weight: 700;
   cursor: pointer;
   font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   transition: all 0.2s;
   
   &:hover:not(:disabled) {
     background: #222222;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-md);
   }
   
   &:disabled {

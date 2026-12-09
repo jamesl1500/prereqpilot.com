@@ -1,8 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { Search, Filter, GraduationCap, MapPin, Calendar, Users } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import type { Institution } from '@/types/institution';
@@ -97,7 +97,7 @@ export default function BrowseProgramsPage({ user, programs, institutions, userI
   }, [programs, searchQuery, selectedInstitution, selectedProgramType, selectedDegreeType, selectedField]);
 
   const handleViewProgram = (programId: string) => {
-    router.push(`/browse-programs/${programId}`);
+    router.push(`/programs/${programId}`);
   };
 
   return (
@@ -124,7 +124,7 @@ export default function BrowseProgramsPage({ user, programs, institutions, userI
                   className={`${styles.institutionChip} ${selectedInstitution === inst.id ? styles.active : ''}`}
                   onClick={() => setSelectedInstitution(selectedInstitution === inst.id ? 'all' : inst.id)}
                 >
-                  {inst.logo_url && <img src={inst.logo_url} alt={inst.name} className={styles.chipLogo} />}
+                  {inst.logo_url && <Image src={inst.logo_url} alt={inst.name} width={20} height={20} className={styles.chipLogo} />}
                   {inst.name}
                 </button>
               ))}
@@ -250,7 +250,7 @@ export default function BrowseProgramsPage({ user, programs, institutions, userI
                 {/* Institution Header */}
                 <div className={styles.institutionHeader}>
                   {program.institution?.logo_url && (
-                    <img src={program.institution.logo_url} alt={program.institution.name} className={styles.institutionLogo} />
+                    <Image src={program.institution.logo_url} alt={program.institution.name} width={40} height={40} className={styles.institutionLogo} />
                   )}
                   <div className={styles.institutionInfo}>
                     <div className={styles.institutionName}>{program.institution?.name}</div>

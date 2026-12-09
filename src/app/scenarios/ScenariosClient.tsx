@@ -7,6 +7,7 @@ import ScenarioModal from '@/components/modals/ScenarioModal';
 import DeleteModal from '@/components/modals/DeleteModal';
 import TutorialTooltip from '@/components/onboarding/TutorialTooltip';
 import OnboardingModal from '@/components/onboarding/OnboardingModal';
+import AIScenarioSuggestion from '@/components/shared/AIScenarioSuggestion';
 import styles from '@/styles/modules/pages/scenarios.module.scss';
 import type { Scenario } from '@/types/scenario';
 
@@ -70,6 +71,8 @@ export default function ScenariosClient({ scenarios, onboarding }: ScenariosClie
           + Create Scenario
         </button>
       </div>
+
+      <AIScenarioSuggestion />
 
       {scenarios.length === 0 ? (
         <div className={styles.comingSoon}>

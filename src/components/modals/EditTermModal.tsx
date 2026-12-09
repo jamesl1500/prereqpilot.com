@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { X } from 'lucide-react';
 import type { TermType, CreatePlanTermData } from '@/types/plan';
 import styles from '@/styles/modules/modals/EditTermModal.module.scss';
@@ -30,7 +30,10 @@ export default function EditTermModal({ isOpen, onClose, term, onUpdate }: EditT
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  // Fill the form each time the modal opens for a term.
+  const [synced, setSynced] = useState<{ isOpen: boolean; term: typeof term | null }>({ isOpen: false, term: null });
+  if (synced.isOpen !== isOpen || synced.term !== term) {
+    setSynced({ isOpen, term });
     if (isOpen && term) {
       setTermName(term.name || '');
       setTermType(term.term_type || 'Fall');
@@ -39,7 +42,7 @@ export default function EditTermModal({ isOpen, onClose, term, onUpdate }: EditT
       setNotes(term.notes || '');
       setError('');
     }
-  }, [isOpen, term]);
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

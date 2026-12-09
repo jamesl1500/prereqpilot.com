@@ -1,35 +1,18 @@
+/**
+ * @jest-environment node
+ */
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/transcripts/parse/route';
 import { createRouteHandlerClient } from '@/lib/supabase/server';
 import { parseTranscriptWithAI, importTranscriptData } from '@/services/transcript-service';
 import { logApiError } from '@/lib/error_logs';
+import { resetRateLimits } from '@/lib/ai/rate-limit';
 
 jest.mock('@/lib/supabase/server');
 jest.mock('@/services/transcript-service');
 jest.mock('@/lib/error_logs');
 
-let mockPdfData: any = null;
-let mockPdfError: string | null = null;
-
-jest.mock('pdf2json', () => {
-  return function PDFParser(this: any) {
-    this.handlers = {};
-    this.on = (event: string, cb: (arg: any) => void) => {
-      this.handlers[event] = cb;
-    };
-    this.parseBuffer = () => {
-      if (mockPdfError && this.handlers.pdfParser_dataError) {
-        this.handlers.pdfParser_dataError({ parserError: mockPdfError });
-        return;
-      }
-      if (this.handlers.pdfParser_dataReady) {
-        this.handlers.pdfParser_dataReady(mockPdfData ?? {
-          Pages: [{ Texts: [{ R: [{ T: 'Hello%20World' }] }] }],
-        });
-      }
-    };
-  };
-});
+const pdfBytes = () => new TextEncoder().encode('%PDF-1.7').buffer;
 
 describe('Transcript Parse API', () => {
   const mockSupabase = {
@@ -40,8 +23,7 @@ describe('Transcript Parse API', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockPdfData = null;
-    mockPdfError = null;
+    resetRateLimits();
     (createRouteHandlerClient as jest.Mock).mockReturnValue(mockSupabase);
   });
 
@@ -84,6 +66,20 @@ describe('Transcript Parse API', () => {
     expect(response.status).toBe(400);
   });
 
+  it('rejects a file that only claims to be a PDF', async () => {
+    mockSupabase.auth.getUser.mockResolvedValue({ data: { user: { id: 'user-1' } } });
+
+    const request = {
+      formData: async () => ({
+        get: () => ({ type: 'application/pdf', size: 4, arrayBuffer: async () => new ArrayBuffer(4) }),
+      }),
+    } as NextRequest;
+
+    const response = await POST(request);
+    expect(response.status).toBe(400);
+    expect(parseTranscriptWithAI).not.toHaveBeenCalled();
+  });
+
   it('returns 400 when AI parse fails', async () => {
     mockSupabase.auth.getUser.mockResolvedValue({ data: { user: { id: 'user-1' } } });
     (parseTranscriptWithAI as jest.Mock).mockResolvedValue({ success: false, error: 'AI failed' });
@@ -93,7 +89,7 @@ describe('Transcript Parse API', () => {
         get: () => ({
           type: 'application/pdf',
           size: 10,
-          arrayBuffer: async () => new ArrayBuffer(8),
+          arrayBuffer: async () => pdfBytes(),
         }),
       }),
     } as NextRequest;
@@ -113,7 +109,7 @@ describe('Transcript Parse API', () => {
         get: () => ({
           type: 'application/pdf',
           size: 10,
-          arrayBuffer: async () => new ArrayBuffer(8),
+          arrayBuffer: async () => pdfBytes(),
         }),
       }),
     } as NextRequest;

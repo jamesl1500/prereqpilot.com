@@ -4,8 +4,9 @@
 @use '@/styles/shared/typography';
 
 .container {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 2rem;
   margin-bottom: 2rem;
 }
@@ -16,12 +17,12 @@
   gap: 1rem;
   margin-bottom: 2rem;
   padding-bottom: 2rem;
-  border-bottom: 2px solid #000;
+  border-bottom: 1px solid var(--border);
 }
 
 .iconWrapper {
-  background: #000;
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--accent);
   width: 48px;
   height: 48px;
   display: flex;
@@ -43,39 +44,38 @@
 }
 
 .dropzone {
-  border: 3px dashed #ccc;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
   padding: 3rem 2rem;
   text-align: center;
   transition: all 0.2s;
-  background: #fafafa;
+  background: var(--surface-2);
 
   &.dragging {
-    border-color: #000;
-    background: #f5f5f5;
+    border-color: var(--border);
+    background: var(--surface-2);
     transform: scale(1.02);
   }
 
   svg {
-    color: #ccc;
+    color: var(--subtle);
     margin-bottom: 1rem;
   }
 }
 
 .dropzoneText {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
-  color: #333;
+  color: var(--text);
   margin: 0 0 0.5rem 0;
   font-weight: 600;
 }
 
 .dropzoneOr {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #999;
+  color: var(--subtle);
   margin: 1rem 0;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 .uploadButton {
@@ -84,15 +84,15 @@
   padding: 0.875rem 2rem;
   
   &:hover {
-    background: #fff;
-    color: #000;
+    background: var(--surface);
+    color: var(--text);
   }
 }
 
 .hint {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #999;
+  color: var(--subtle);
   margin: 1rem 0 0 0;
   font-style: italic;
 }
@@ -108,11 +108,12 @@
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  background: #f5f5f5;
-  border: 2px solid #000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 
   svg {
-    color: #000;
+    color: var(--text);
     flex-shrink: 0;
   }
 }
@@ -122,24 +123,25 @@
 }
 
 .fileName {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 600;
-  color: #000;
+  color: var(--text);
   margin-bottom: 0.25rem;
 }
 
 .fileSize {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .removeButton {
   padding: 0.5rem;
   background: transparent;
-  border: 2px solid #000;
-  color: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
   cursor: pointer;
   transition: all 0.2s;
   display: flex;
@@ -147,8 +149,8 @@
   justify-content: center;
 
   &:hover {
-    background: #000;
-    color: #fff;
+    background: var(--accent);
+    color: var(--on-ink);
   }
 }
 
@@ -157,11 +159,12 @@
   align-items: center;
   gap: 1rem;
   padding: 1.25rem;
-  background: #f0f9ff;
-  border: 2px solid #0ea5e9;
-  font-family: var(--font-space-grotesk), sans-serif;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #0284c7;
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -180,26 +183,23 @@
 
 .processButton {
   padding: 1rem 2rem;
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.2s;
   align-self: flex-start;
 
   &:hover {
-    box-shadow: 8px 8px 0 #000;
-    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow-md);
   }
 
   &:active {
-    box-shadow: 4px 4px 0 #000;
-    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -208,10 +208,11 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1rem 1.5rem;
-  background: #fee;
-  border: 2px solid #dc2626;
-  color: #dc2626;
-  font-family: var(--font-space-grotesk), sans-serif;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius);
+  color: var(--danger);
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -227,29 +228,27 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1.5rem;
-  background: #f0fdf4;
-  border: 2px solid #16a34a;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
 
   svg {
-    color: #16a34a;
+    color: var(--success);
     flex-shrink: 0;
   }
 }
 
 .successTitle {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 700;
-  color: #16a34a;
+  color: var(--success);
   margin: 0 0 0.25rem 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .successSubtitle {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.875rem;
-  color: #15803d;
+  color: var(--success);
   margin: 0;
 }
 
@@ -258,8 +257,9 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.5rem;
-  background: #f5f5f5;
-  border: 2px solid #000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .resultItem {
@@ -270,40 +270,58 @@
 }
 
 .resultLabel {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  color: var(--muted);
   font-weight: 700;
 }
 
 .resultValue {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.95rem;
-  color: #000;
+  color: var(--text);
   font-weight: 600;
+}
+
+.aiInsights {
+  padding: 1.25rem 1.5rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  strong {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
 }
 
 .importAnotherButton {
   padding: 0.875rem 1.75rem;
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.2s;
   align-self: flex-start;
 
   &:hover {
-    background: #000;
-    color: #fff;
-    box-shadow: 4px 4px 0 #000;
-    transform: translate(-2px, -2px);
+    background: var(--accent);
+    color: var(--on-ink);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -321,4 +339,10 @@
     align-items: flex-start;
     gap: 0.25rem;
   }
+}
+
+.skipped {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }

@@ -108,30 +108,25 @@ export default function ProgramEditPage({ program, requiredCourses, user, userIn
       </div>
 
       <div className={styles.section}>
-        <div role="tablist" aria-label="Program editor tabs" className={styles.sectionHeader}>
-          <div className={styles.sectionTitle}>Edit Program</div>
-          <div>
+        <div role="tablist" aria-label="Program editor tabs" className={styles.tabs}>
+          {(
+            [
+              { key: 'program', id: 'program-info-tab', panel: 'program-info-panel', label: 'Program Information' },
+              { key: 'courses', id: 'courses-tab', panel: 'courses-panel', label: 'Courses' },
+            ] as const
+          ).map((tab) => (
             <button
+              key={tab.key}
               type="button"
-              onClick={() => setActiveTab('program')}
-              aria-controls="program-info-panel"
-              id="program-info-tab"
-              className={styles.addButton}
-              style={activeTab === 'program' ? undefined : { opacity: 0.6 }}
+              id={tab.id}
+              aria-controls={tab.panel}
+              aria-current={activeTab === tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={styles.tab}
             >
-              Program Information
+              {tab.label}
             </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('courses')}
-              aria-controls="courses-panel"
-              id="courses-tab"
-              className={styles.addButton}
-              style={activeTab === 'courses' ? undefined : { opacity: 0.6, marginLeft: '0.75rem' }}
-            >
-              Courses
-            </button>
-          </div>
+          ))}
         </div>
 
         {activeTab === 'program' && (

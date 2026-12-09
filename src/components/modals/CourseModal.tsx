@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import axios from 'axios';
 import { gradeToGPA } from '@/services/course-service';
 import type { CourseModalProps } from '@/types/modal';
 import { useToast } from '@/components/shared/Toast';
@@ -95,20 +96,10 @@ export default function CourseModal({ isOpen, onClose, course, terms, institutio
       };
 
       if (course) {
-        const res = await fetch(`/api/courses/${course.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(courseData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.put(`/api/courses/${course.id}`, courseData);
         showToast('Course updated successfully', 'success');
       } else {
-        const res = await fetch('/api/courses', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(courseData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.post('/api/courses', courseData);
         showToast('Course added successfully', 'success');
       }
 
@@ -116,7 +107,9 @@ export default function CourseModal({ isOpen, onClose, course, terms, institutio
       router.refresh();
       onClose();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'An error occurred';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred';
       setError(msg);
       showToast(msg.includes('save') ? msg : 'Failed to save course', 'error');
     } finally {

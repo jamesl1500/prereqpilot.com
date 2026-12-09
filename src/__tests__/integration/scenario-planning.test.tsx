@@ -107,7 +107,7 @@ describe('Scenario Planning Integration', () => {
   it('should render empty state when no scenarios', () => {
     renderWithProviders(<ScenariosPage user={mockUser} scenarios={[]} onboarding={null} />);
     // Just verify page renders without crashing
-    expect(screen.getByText('PREREQPILOT')).toBeInTheDocument();
+    expect(screen.getByText('PrereqPilot')).toBeInTheDocument();
   });
 
   it('should pass onboarding data to page', () => {
@@ -118,6 +118,6 @@ describe('Scenario Planning Integration', () => {
 
   it('should render header and layout', () => {
     renderWithProviders(<ScenariosPage user={mockUser} scenarios={[mockScenario]} onboarding={null} />);
-    expect(screen.getByText('PREREQPILOT')).toBeInTheDocument();
+    expect(screen.getByText('PrereqPilot')).toBeInTheDocument();
   });
 });

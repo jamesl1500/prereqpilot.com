@@ -57,42 +57,30 @@
 // Input styles
 @mixin input-base {
   padding: 0.625rem 0.875rem;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
   font-size: $font-size-base;
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--surface);
+  color: var(--text);
   @include smooth-transition(all);
-  
+
   &:focus {
     outline: none;
-    border-color: $color-primary;
-    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
   }
-  
+
   &::placeholder {
-    color: $color-text-muted;
-  }
-  
-  @media (prefers-color-scheme: dark) {
-    border-color: $color-border-dark;
-    
-    &:focus {
-      border-color: $color-primary;
-    }
+    color: var(--subtle);
   }
 }
 
 @mixin input-error {
-  border-color: $color-error;
-  
+  border-color: var(--danger);
+
   &:focus {
-    border-color: $color-error;
-    box-shadow: 0 0 0 3px rgba($color-error, 0.1);
-  }
-  
-  @media (prefers-color-scheme: dark) {
-    border-color: $color-error;
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba($color-error, 0.2);
   }
 }
 
@@ -100,12 +88,12 @@
 @mixin button-base {
   padding: $spacing-md $spacing-lg;
   border: none;
-  border-radius: $radius-sm;
+  border-radius: var(--radius);
   font-size: $font-size-base;
   font-weight: $font-weight-semibold;
   cursor: pointer;
   @include smooth-transition(all);
-  
+
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -113,11 +101,12 @@
 }
 
 @mixin button-gradient {
-  background: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%);
-  color: white;
+  background: var(--accent);
+  color: var(--on-ink);
   @include hover-lift;
-  
+
   &:hover:not(:disabled) {
-    box-shadow: 0 4px 12px rgba($color-primary, 0.4);
+    background: var(--accent-hover);
+    box-shadow: var(--shadow-md);
   }
 }

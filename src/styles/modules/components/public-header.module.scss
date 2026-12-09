@@ -1,326 +1,180 @@
-@use '../../abstracts/variables' as *;
-@use '../../abstracts/mixins' as *;
-
 .header {
   position: sticky;
   top: 0;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 2px solid $color-black;
+  z-index: 100;
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
 }
 
 .container {
-  max-width: 1400px;
+  max-width: calc(var(--page-width) + 3rem);
   margin: 0 auto;
-  padding: 0 2rem;
-  height: 70px;
+  padding: 0 1.5rem;
+  height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-
-  @media (max-width: $breakpoint-tablet) {
-    padding: 0 1.5rem;
-    height: 70px;
-  }
+  gap: 1rem;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: $color-black;
-  font-family: $font-mono;
-  font-weight: $font-weight-bold;
-  font-size: 1rem;
-  letter-spacing: 0.05em;
-  border: 2px solid $color-black;
-  padding: 0.5rem 1rem;
-  transition: all 0.2s;
-
-  &:hover {
-    background: $color-black;
-    color: $color-white;
-
-    svg {
-      stroke: $color-white;
-    }
-  }
-
-  svg {
-    stroke: $color-black;
-    transition: stroke 0.2s;
-  }
-
-  span {
-    text-transform: uppercase;
-  }
-
-  @media (max-width: $breakpoint-mobile) {
-    font-size: 0.85rem;
-    padding: 0.4rem 0.75rem;
-
-    svg {
-      width: 20px;
-      height: 20px;
-    }
-  }
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .logoImage {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-
-  @media (max-width: $breakpoint-mobile) {
-    width: 24px;
-    height: 24px;
-  }
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 2rem;
-  flex: 1;
+  gap: 0.15rem;
+}
 
-  @media (max-width: $breakpoint-tablet) {
-    display: none;
+.navLink,
+.navDropdownToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-2);
+    color: var(--text);
   }
 }
 
-.navLink {
-  padding: 0.75rem 1.5rem;
-  text-decoration: none;
-  color: $color-black;
-  font-family: $font-mono;
-  font-weight: $font-weight-semibold;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border: 2px solid $color-black;
-  background: $color-white;
-  transition: all 0.2s;
+.navDropdown {
+  position: relative;
+}
 
-  &:last-of-type {
-    border-right: 2px solid $color-black;
-  }
+.navDropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.navDropdownLink {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--muted);
 
   &:hover {
-    background: #f5f5f5;
-  }
-
-  @media (max-width: $breakpoint-tablet) {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.7rem;
-    border: 1px solid $color-black;
-    border-right: none;
-    margin-left: -1px;
+    background: var(--surface-2);
+    color: var(--text);
   }
 }
 
-.signupButton {
-  padding: 0.75rem 2rem;
-  text-decoration: none;
-  color: $color-white;
-  background: $color-black;
-  font-family: $font-mono;
-  font-weight: $font-weight-bold;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border: 2px solid $color-black;
-  margin-left: -2px;
-  transition: all 0.2s;
-
-  &:hover {
-    background: #1f1f1f;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  }
-
-  @media (max-width: $breakpoint-tablet) {
-    padding: 0.5rem 1rem;
-    font-size: 0.7rem;
-    border: 1px solid $color-black;
-    margin-left: -1px;
-  }
+.actions,
+.mobileActions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.dashboardButton {
-  padding: 0.75rem 1.5rem;
-  text-decoration: none;
-  color: $color-black;
-  background: $color-white;
-  font-family: $font-mono;
-  font-weight: $font-weight-semibold;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border: 2px solid $color-black;
-  border-right: none;
-  margin-left: -2px;
-  transition: all 0.2s;
+.signInLink {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.signupButton,
+.dashboardButton,
+.signOutButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 
   &:hover {
-    background: #f5f5f5;
-  }
-
-  @media (max-width: $breakpoint-tablet) {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.7rem;
-    border: 1px solid $color-black;
-    border-right: none;
-    margin-left: -1px;
+    background: var(--accent-hover);
   }
 }
 
 .signOutButton {
-  padding: 0.75rem 2rem;
-  text-decoration: none;
-  color: $color-white;
-  background: $color-black;
-  font-family: $font-mono;
-  font-weight: $font-weight-bold;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border: 2px solid $color-black;
-  cursor: pointer;
-  margin-left: -2px;
-  transition: all 0.2s;
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
 
   &:hover {
-    background: #1f1f1f;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  }
-
-  @media (max-width: $breakpoint-tablet) {
-    padding: 0.5rem 1rem;
-    font-size: 0.7rem;
-    border: 1px solid $color-black;
-    margin-left: -1px
-  }
-}
-
-.signOutButton {
-  padding: 0.75rem 1.5rem;
-  font-family: $font-mono;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-semibold;
-  background: $color-white;
-  color: $color-black;
-  border: 2px solid $color-black;
-  cursor: pointer;
-  transition: all 0.2s;
-
-  &:hover {
-    background: #f5f5f5;
-  }
-}
-
-.actions{
-
-  @media (max-width: $breakpoint-tablet) {
-    display: none;
-  }
-
-  .actionsInner{
-    display: flex;
+    background: var(--surface-2);
   }
 }
 
 .mobileMenuButton {
   display: none;
-  flex-direction: column;
-  gap: 0.375rem;
   padding: 0.5rem;
-  background: none;
-  border: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
   cursor: pointer;
-
-  @media (max-width: $breakpoint-tablet) {
-    display: flex;
-  }
-}
-
-.hamburger {
-  width: 24px;
-  height: 3px;
-  background: $color-black;
-  transition: all 0.2s;
 }
 
 .mobileMenu {
   display: none;
-  background: $color-white;
-  border-top: 2px solid #e5e5e5;
-  padding: 1rem 2rem 2rem;
+}
 
-  @media (max-width: $breakpoint-tablet) {
+@media (max-width: 920px) {
+  .nav,
+  .actions {
+    display: none;
+  }
+
+  .mobileMenuButton {
+    display: inline-flex;
+  }
+
+  .mobileMenu {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    padding: 0.5rem 1.5rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
   }
-}
 
-.mobileNavLink {
-  font-family: $font-mono;
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  color: $color-text-light;
-  text-decoration: none;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #e5e5e5;
-  transition: all 0.2s;
-
-  &:hover {
-    color: $color-black;
+  .mobileNavLink {
+    padding: 0.65rem 0;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
   }
-}
 
-.mobileDivider {
-  height: 2px;
-  background: $color-black;
-  margin: 0.5rem 0;
-}
-
-.mobileSignupButton {
-  font-family: $font-mono;
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  background: $color-black;
-  color: $color-white;
-  border: 2px solid $color-black;
-  text-decoration: none;
-  padding: 1rem;
-  text-align: center;
-  margin-top: 0.5rem;
-  transition: all 0.2s;
-
-  &:hover {
-    opacity: 0.9;
-  }
-}
-
-.mobileSignOutButton {
-  width: 100%;
-  font-family: $font-mono;
-  font-size: $font-size-base;
-  font-weight: $font-weight-semibold;
-  background: $color-white;
-  color: $color-black;
-  border: 2px solid $color-black;
-  padding: 1rem;
-  text-align: center;
-  cursor: pointer;
-  margin-top: 0.5rem;
-  transition: all 0.2s;
-
-  &:hover {
-    background: #f5f5f5;
+  .mobileActions {
+    margin-top: 1rem;
   }
 }

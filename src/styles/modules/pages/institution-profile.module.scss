@@ -1,14 +1,15 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout';
 @use '@/styles/shared/buttons';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 .header {
-  @include layout.page-header;
+  @include app.detail-header;
 }
 
 .headerContent {
@@ -18,28 +19,17 @@
 }
 
 .iconWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border: 2px solid #000;
-  background: #fff;
+  @include app.icon-tile(3.5rem);
 }
 
 .title {
-  font-family: var(--font-space-mono), monospace;
-  font-size: 2rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 0;
+  @include app.title;
 }
 
 .subtitle {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 0.9rem;
-  color: #666;
+  color: var(--muted);
   margin: $spacing-xs 0 0;
 }
 
@@ -51,28 +41,11 @@
 }
 
 .statCard {
-  display: flex;
-  align-items: center;
-  gap: $spacing-lg;
-  padding: $spacing-lg;
-  border: 2px solid #000;
-  background: #fff;
-  @include smooth-transition(all);
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
-  }
+  @include app.stat-card;
 }
 
 .statIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border: 2px solid #000;
-  background: #f9f9f9;
+  @include app.icon-tile(2.75rem);
 }
 
 .statContent {
@@ -80,19 +53,17 @@
 }
 
 .statValue {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-xs;
 }
 
 .statLabel {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #666;
+  color: var(--muted);
 }
 
 .successBox {
@@ -100,11 +71,12 @@
   align-items: center;
   gap: $spacing-md;
   padding: $spacing-md;
-  background: #d4edda;
-  border: 2px solid #28a745;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
   font-size: 0.85rem;
-  color: #155724;
+  color: var(--success);
   margin-bottom: $spacing-xl;
 }
 
@@ -113,11 +85,12 @@
   align-items: center;
   gap: $spacing-md;
   padding: $spacing-md;
-  background: #fee;
-  border: 2px solid #c00;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-body);
   font-size: 0.85rem;
-  color: #c00;
+  color: var(--danger);
   margin-bottom: $spacing-xl;
 }
 
@@ -128,8 +101,9 @@
 }
 
 .section {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-xl;
   width: 100%;
 }
@@ -138,14 +112,12 @@
   display: flex;
   align-items: center;
   gap: $spacing-md;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin: 0 0 $spacing-xl;
   padding-bottom: $spacing-md;
-  border-bottom: 2px solid #000;
+  border-bottom: 1px solid var(--border);
 }
 
 .formGrid {
@@ -169,31 +141,30 @@
 }
 
 .label {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #000;
+  color: var(--text);
 }
 
 .input,
 .textarea {
   padding: $spacing-md;
-  border: 2px solid #000;
-  background: #fff;
-  font-family: var(--font-space-mono), monospace;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-body);
   font-size: 0.9rem;
-  color: #000;
+  color: var(--text);
   @include smooth-transition(all);
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
   }
 
   &::placeholder {
-    color: #999;
+    color: var(--subtle);
   }
 }
 
@@ -210,7 +181,7 @@
   svg {
     position: absolute;
     left: $spacing-md;
-    color: #666;
+    color: var(--muted);
     pointer-events: none;
   }
 
@@ -221,15 +192,15 @@
 }
 
 .fieldError {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #c00;
+  color: var(--danger);
 }
 
 .fieldHint {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .infoGrid {
@@ -243,50 +214,47 @@
   flex-direction: column;
   gap: $spacing-xs;
   padding: $spacing-md;
-  background: #f9f9f9;
-  border: 2px solid #eee;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .infoLabel {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #666;
+  color: var(--muted);
 }
 
 .infoValue {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 0.9rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
 }
 
 .actions {
   display: flex;
   justify-content: flex-end;
   padding-top: $spacing-xl;
-  border-top: 2px solid #eee;
+  border-top: 1px solid var(--border);
 }
 
 .submitButton {
   padding: $spacing-md $spacing-2xl;
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   @include smooth-transition(all);
 
   &:hover:not(:disabled) {
-    background: #fff;
-    color: #000;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-md);
   }
 
   &:disabled {

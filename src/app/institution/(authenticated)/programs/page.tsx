@@ -28,7 +28,7 @@ export default async function InstitutionPrograms() {
       *,
       program_required_courses(count)
     `)
-    .eq('institution', institution.name)
+    .eq('institution_id', institution.id)
     .order('created_at', { ascending: false });
 
   return <InstitutionProgramsPage institution={institution} programs={programs || []} />;
