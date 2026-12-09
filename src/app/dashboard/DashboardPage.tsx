@@ -1,6 +1,7 @@
 import type { User } from '@supabase/supabase-js';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import DashboardClient from './DashboardClient';
+import type { Application } from '@/services/application-service';
 
 interface DashboardStats {
     totalCourses: number;
@@ -8,6 +9,7 @@ interface DashboardStats {
     totalTerms: number;
     overallGPA: number | null;
     prereqGPA: number | null;
+    scienceGPA: number | null;
 }
 
 interface OnboardingData {
@@ -47,9 +49,11 @@ interface DashboardPageProps {
     programs: Program[];
     takenCourses: TakenCourse[];
     scenarioCount: number;
+    deadlines: Application[];
+    today: string;
 }
 
-export default function DashboardPage({ user, stats, onboarding, programs, takenCourses, scenarioCount }: DashboardPageProps) {
+export default function DashboardPage({ user, stats, onboarding, programs, takenCourses, scenarioCount, deadlines, today }: DashboardPageProps) {
     return (
         <DashboardLayout user={user}>
             <DashboardClient
@@ -59,6 +63,8 @@ export default function DashboardPage({ user, stats, onboarding, programs, taken
               programs={programs}
               takenCourses={takenCourses}
               scenarioCount={scenarioCount}
+              deadlines={deadlines}
+              today={today}
             />
         </DashboardLayout>
     );

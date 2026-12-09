@@ -8,7 +8,7 @@
 }
 
 .iconWrapper {
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-3xl;
   animation: float 3s ease-in-out infinite;
 }
@@ -46,7 +46,7 @@
 .email {
   font-size: $font-size-lg;
   font-weight: $font-weight-semibold;
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-xl;
   word-break: break-word;
 }
@@ -60,7 +60,7 @@
 
 .infoBox {
   background: rgba(#000, 0.05);
-  border: 1px solid rgba(#000, 0.1);
+  border: 1px solid var(--border);
   border-radius: $radius-sm;
   padding: $spacing-xl;
   margin-bottom: $spacing-3xl;
@@ -88,7 +88,7 @@
     position: relative;
     padding-left: $spacing-xl;
     margin-bottom: $spacing-sm;
-    color: #000;
+    color: var(--text);
     font-size: $font-size-sm;
     
     &:last-child {
@@ -99,7 +99,7 @@
       content: '•';
       position: absolute;
       left: 0;
-      color: #000;
+      color: var(--text);
       font-weight: $font-weight-bold;
       font-size: $font-size-lg;
     }
@@ -111,7 +111,7 @@
 }
 
 .loginLink {
-  color: #000;
+  color: var(--text);
   font-size: $font-size-sm;
   font-weight: $font-weight-medium;
   text-decoration: none;

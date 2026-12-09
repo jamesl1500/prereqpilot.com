@@ -2,48 +2,39 @@
 
 // Typography Mixins
 
-// Mono Heading
 @mixin heading-mono {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #000;
+  color: var(--text);
 }
 
 // Meta Text (small supplementary text)
 @mixin text-meta {
-  font-size: 0.75rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-  font-family: var(--font-space-mono), monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 // Code/Badge style
 @mixin text-code {
   display: inline-block;
-  padding: 0.25rem 0.5rem;
-  background: #000;
-  color: #fff;
-  font-family: var(--font-space-mono), monospace;
+  padding: 0.2rem 0.6rem;
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: var(--radius-pill);
   font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 600;
 }
 
 // Link style
 @mixin link-brutalist {
-  color: #000;
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s;
-  font-family: var(--font-space-mono), monospace;
+  transition: color 0.15s;
 
   &:hover {
-    border-bottom-color: #000;
+    color: var(--accent-hover);
+    text-decoration: underline;
   }
 }
 

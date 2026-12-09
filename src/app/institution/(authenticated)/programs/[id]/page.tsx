@@ -31,7 +31,7 @@ export default async function ProgramDetail({
     .from('program_requirements')
     .select('*')
     .eq('id', id)
-    .eq('institution', institution.name)
+    .eq('institution_id', institution.id)
     .single();
 
   if (error || !program) {

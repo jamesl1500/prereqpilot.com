@@ -78,7 +78,7 @@ describe('Header Component', () => {
 
   it('should render the logo', () => {
     render(<Header />);
-    const logo = screen.getByText('PREREQPILOT');
+    const logo = screen.getByText('PrereqPilot');
     expect(logo).toBeInTheDocument();
   });
 
@@ -144,9 +144,9 @@ describe('Header Component', () => {
     consoleErrorSpy.mockRestore();
   });
 
-  it('should have correct logo link to home', () => {
+  it('should have correct logo link to dashboard', () => {
     render(<Header />);
-    const logoLink = screen.getByText('PREREQPILOT').closest('a');
-    expect(logoLink).toHaveAttribute('href', '/');
+    const logoLink = screen.getByText('PrereqPilot').closest('a');
+    expect(logoLink).toHaveAttribute('href', '/dashboard');
   });
 });

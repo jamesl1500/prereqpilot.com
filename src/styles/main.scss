@@ -1,10 +1,9 @@
-// Font
-
 // Abstracts
 @use 'abstracts/variables' as *;
 @use 'abstracts/mixins' as *;
 
 // Base
+@use 'base/tokens';
 @use 'base/reset';
 @use 'base/typography';
 
@@ -17,4 +16,3 @@
 
 // Layouts
 @use 'layout/dashboard-layout';
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');

@@ -26,19 +26,15 @@
 }
 
 .text {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: $font-size-base;
   font-weight: $font-weight-bold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: $color-black;
+  color: var(--text);
 }
 
 .subtext {
   font-size: $font-size-sm;
   color: $color-text-dark;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 @keyframes spin {

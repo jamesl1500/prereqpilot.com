@@ -1,133 +1,85 @@
-# Prereq Pilot
+# PrereqPilot
 
-Prereq Pilot is a web application that helps students determine whether they meet prerequisite and GPA requirements for academic programs such as nursing, pre-health, and allied health tracks.
+PrereqPilot helps students preparing for health-professions and graduate programs see which prerequisites they have met, what their GPA looks like, and what to take next.
 
-Students enter their academic history once and can instantly evaluate eligibility across multiple institutions and programs.
+## Features
 
----
+**Students**
+- Courses by institution and term, overall and science GPA, CSV export
+- Transcript import from PDF
+- Program requirements, matching, and import from a program web page
+- Term-by-term roadmap that can be saved as an academic plan
+- Application tracker with deadlines and checklists
+- What-if scenarios and an AI advisor
 
-## 🚀 Core Features
+**Institutions**
+- Institution profile, course catalog, programs and prerequisites, staff, application overview
 
-### Current / MVP
-- Student authentication
-- Manual entry of coursework and grades
-- Overall GPA calculation
-- Program prerequisite matching
-- Scenario simulation (what-if retakes or grade changes)
+**Public**
+- Free GPA, science GPA, target GPA and prerequisite tools
+- Pathway pages, guides, FAQ and a no-signup demo
 
-### Planned Platform Features
-- Institution admin portal
-- Institution-managed course catalogs
-- Program & prerequisite publishing
-- Program discovery and eligibility search
-- Shareable eligibility reports
-- CSV/PDF exports
+## Tech stack
 
----
+Next.js (App Router), React, TypeScript, SCSS modules, Supabase, the Claude API and Jest. See [TECH_STACK.md](TECH_STACK.md).
 
-## 🧩 Tech Stack
-
-- **Next.js** — Full-stack React framework
-- **TypeScript** — Type-safe development
-- **Tailwind CSS** — Utility-first styling
-- **Supabase** — PostgreSQL database, auth, and storage
-- **Vercel** — Hosting and serverless deployment
-
-See `TECH_STACK.md` for detailed architecture and rationale.
-
----
-
-## 🛠 Getting Started
-
-### 1. Clone the Repository
+## Getting started
 
 ```bash
 git clone https://github.com/jamesl1500/prereqpilot.com.git
 cd prereqpilot.com
 npm install
-```
-
-### 3. Configure Environment Variables
-Create a .env.local file in the root directory:
-
-env
-Copy code
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-```
-
-Environment variables are required for authentication and database access.
-
-### 4. Run the Development Server
-```bash
-Copy code
+cp .env.example .env
 npm run dev
 ```
 
-Visit: http://localhost:3000
+Then open http://localhost:3000.
 
----
+### Environment variables
 
-### 🗄️ Database & Supabase Setup
-Create a Supabase project
+[.env.example](.env.example) lists them all. The main ones:
 
-Run SQL migrations (found in /supabase or provided separately)
+| Variable | Needed for |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Database and sign-in |
+| `ANTHROPIC_API_KEY` | AI advisor, transcript import, program import, roadmaps |
+| `ANTHROPIC_MODEL` | Optional; defaults to `claude-opus-5-5` |
+| `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` | Contact form email |
 
-Enable Row Level Security (RLS)
+### Database
 
-Seed initial institutions and programs (optional)
+Migrations are in [supabase/migrations](supabase/migrations). For local development use the Supabase CLI (`npx supabase start`, then `npx supabase db reset`, which erases local data).
 
----
+## Scripts
 
-### 📁 Project Structure
-```csharp
-Copy code
-├─ app/                 # Next.js App Router
-├─ components/          # Reusable UI components
-├─ lib/                 # Utilities (Supabase client, GPA logic)
-├─ supabase/            # SQL migrations & schema
-├─ public/              # Static assets
-├─ styles/              # Global styles
-├─ TECH_STACK.md
-├─ README.md
-└─ package.json
+| Command | Does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run typecheck` | Type check |
+| `npm run lint` | ESLint |
+| `npm test` | Jest tests |
+
+## Project structure
+
+```
+proxy.ts            Session refresh and route protection
+src/app/            Pages and API routes
+src/components/     UI components
+src/content/        Pathway, tool, guide and FAQ copy
+src/lib/            GPA, matching, SEO, AI client and other utilities
+src/services/       Data and AI services
+src/styles/         Design tokens, shared mixins, SCSS modules
+supabase/           Migrations
+docs/               SEO audit
 ```
 
----
+## Limits worth knowing
 
-### 🧪 Testing (Planned)
+- Transcript uploads are limited to 4 MB.
+- AI rate limits are held in memory, so each server instance counts separately.
+- Pathway prerequisite lists describe typical requirements, not any particular program's.
 
-Unit tests for GPA and matching logic
+## Contact
 
-Integration tests for program eligibility flows
-
-End-to-end tests for critical user paths
-
----
-
-### 🤝 Contributing
-Contributions are welcome.
-
-Fork the repo
-
-Create a feature branch
-
-Commit changes with clear messages
-
-Open a pull request
-
-Please add tests for any core logic changes.
-
----
-
-### 📜 License
-MIT License
-
----
-
-### 📬 Contact
-Maintained by James Latten
-Use GitHub Issues for bugs, feature requests, or discussions.
+Maintained by James Latten. Use GitHub Issues for bugs and feature requests.

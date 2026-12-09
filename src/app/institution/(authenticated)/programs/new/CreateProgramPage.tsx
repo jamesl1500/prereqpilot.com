@@ -55,7 +55,6 @@ export default function CreateProgramPage({ institution }: CreateProgramPageProp
           name: data.name,
           description: data.description || null,
           requirements_text: data.requirements_text || null,
-          institution: institution.name,
           institution_id: institution.id,
           min_prereq_gpa: data.min_prereq_gpa || null,
           min_overall_gpa: data.min_overall_gpa || null,

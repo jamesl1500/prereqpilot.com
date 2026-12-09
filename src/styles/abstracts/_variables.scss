@@ -1,15 +1,15 @@
 // Colors
-$color-primary: #3b82f6;
-$color-primary-dark: #2563eb;
-$color-secondary: #8b5cf6;
-$color-text-light: #6b7280;
-$color-text-dark: #374151;
+$color-primary: #4f46e5;
+$color-primary-dark: #4338ca;
+$color-secondary: #4338ca;
+$color-text-light: #55565f;
+$color-text-dark: #17171c;
 $color-text-muted: #9ca3af;
 $color-error: #ef4444;
 $color-error-light: #fca5a5;
 $color-error-bg: #fee;
 $color-error-border: #fcc;
-$color-border: #d1d5db;
+$color-border: #e4e4e0;
 $color-border-dark: #4b5563;
 $color-white: #ffffff;
 $color-black: #000000;
@@ -65,9 +65,9 @@ $z-index-modal: 1000;
 $z-index-tooltip: 2000;
 
 // Fonts
-$font-mono: 'Space Mono', monospace;
-$font-grotesk: 'Space Grotesk', sans-serif;
-$font-sans: 'Inter', sans-serif;
+$font-mono: var(--font-body);
+$font-grotesk: var(--font-heading);
+$font-sans: var(--font-body);
 $font-serif: 'Merriweather', serif;
 $font-heading: $font-grotesk;
 $font-body: $font-sans;

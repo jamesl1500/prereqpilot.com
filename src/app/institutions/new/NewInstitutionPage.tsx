@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import axios from 'axios';
 import { ArrowLeft, Building2, Globe } from 'lucide-react';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { User } from '@supabase/supabase-js';
@@ -48,19 +49,11 @@ export default function NewInstitutionPage({ user }: NewInstitutionPageProps) {
         website: data.website || null,
       };
 
-      const postRes = await fetch('/api/institutions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(institutionData),
-      });
-      if (!postRes.ok) {
-        const json = await postRes.json();
-        throw new Error(json.error || 'Failed to create institution');
-      }
+      await axios.post('/api/institutions', institutionData);
 
       try {
-        const onboardingResponse = await fetch('/api/onboarding');
-        const onboarding = onboardingResponse.ok ? (await onboardingResponse.json())?.data : null;
+        const onboardingResponse = await axios.get('/api/onboarding');
+        const onboarding = onboardingResponse.data?.data;
 
         if (
           onboarding &&
@@ -69,11 +62,7 @@ export default function NewInstitutionPage({ user }: NewInstitutionPageProps) {
           !onboarding.steps_completed?.includes('institutions')
         ) {
           const updatedSteps = [...(onboarding.steps_completed || []), 'institutions'];
-          await fetch('/api/onboarding', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ step: 'courses', steps_completed: updatedSteps }),
-          });
+          await axios.put('/api/onboarding', { step: 'courses', steps_completed: updatedSteps });
 
           router.push('/classes');
           router.refresh();
@@ -87,7 +76,10 @@ export default function NewInstitutionPage({ user }: NewInstitutionPageProps) {
       router.push('/institutions');
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred while creating the institution');
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred while creating the institution';
+      setError(msg);
     } finally {
       setIsSubmitting(false);
     }

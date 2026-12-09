@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import axios from 'axios';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import { Institution } from '@/types';
 import { User } from '@supabase/supabase-js';
@@ -58,22 +59,17 @@ export default function EditInstitutionPage({ user, institution }: EditInstituti
         website: data.website || null,
       };
 
-      const response = await fetch(`/api/institutions/${institution.id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(institutionData),
-      });
-      if (!response.ok) {
-        const json = await response.json();
-        throw new Error(json.error || 'An error occurred while updating the institution');
-      }
+      await axios.put(`/api/institutions/${institution.id}`, institutionData);
       setSuccessMessage('Institution updated successfully!');
       setTimeout(() => {
         router.push(`/institutions/${institution.id}`);
         router.refresh();
       }, 1500);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred while updating the institution');
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred while updating the institution';
+      setError(msg);
     } finally {
       setIsSubmitting(false);
     }

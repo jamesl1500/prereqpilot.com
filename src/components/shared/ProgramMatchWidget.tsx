@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Target, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import { evaluateRequirements } from '@/lib/prereq-match';
 import styles from '@/styles/modules/pages/dashboard.module.scss';
 
 interface RequiredCourse {
@@ -32,25 +33,11 @@ interface ProgramMatchWidgetProps {
   overallGPA: number | null;
 }
 
-function titleMatch(required: string, taken: string): boolean {
-  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
-  const r = normalize(required);
-  const t = normalize(taken);
-  return r === t || r.includes(t) || t.includes(r);
-}
-
 function computeMatch(program: Program, takenCourses: TakenCourse[], overallGPA: number | null) {
   const required = program.program_required_courses.filter((c) => c.is_required);
-  const optional = program.program_required_courses.filter((c) => !c.is_required);
-
-  let matchedRequired = 0;
-  const matchedDetails: { course: RequiredCourse; satisfied: boolean }[] = [];
-
-  for (const req of required) {
-    const satisfied = takenCourses.some((taken) => titleMatch(req.course_title, taken.course_title));
-    if (satisfied) matchedRequired++;
-    matchedDetails.push({ course: req, satisfied });
-  }
+  const { missing } = evaluateRequirements(required, takenCourses);
+  const matchedDetails = required.map((course) => ({ course, satisfied: !missing.includes(course) }));
+  const matchedRequired = required.length - missing.length;
 
   const courseScore =
     required.length > 0 ? Math.round((matchedRequired / required.length) * 100) : 100;
@@ -69,7 +56,7 @@ function computeMatch(program: Program, takenCourses: TakenCourse[], overallGPA:
   const coursePoints = gpaDisplay ? courseScore * 0.75 : courseScore;
   const overall = Math.round(coursePoints + gpaPoints);
 
-  return { courseScore, matchedRequired, totalRequired: required.length, totalOptional: optional.length, gpaDisplay, overall, matchedDetails };
+  return { courseScore, matchedRequired, totalRequired: required.length, gpaDisplay, overall, matchedDetails };
 }
 
 export default function ProgramMatchWidget({
@@ -102,10 +89,8 @@ export default function ProgramMatchWidget({
       </div>
       <div className={styles.matchGrid}>
         {programs.map((program) => {
-          const { courseScore, matchedRequired, totalRequired, gpaDisplay, overall, matchedDetails } =
+          const { matchedRequired, totalRequired, gpaDisplay, overall, matchedDetails } =
             computeMatch(program, takenCourses, overallGPA);
-
-          const scoreColor = overall >= 75 ? '#000' : overall >= 50 ? '#555' : '#999';
 
           return (
             <div key={program.id} className={styles.matchCard}>
@@ -116,7 +101,7 @@ export default function ProgramMatchWidget({
                     <p className={styles.matchInstitution}>{program.institution.name}</p>
                   )}
                 </div>
-                <div className={styles.matchScore} style={{ color: scoreColor }}>
+                <div className={styles.matchScore}>
                   {overall}%
                 </div>
               </div>

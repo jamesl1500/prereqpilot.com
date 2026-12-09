@@ -60,7 +60,7 @@ jest.mock('lucide-react', () => {
   };
 });
 
-import { screen } from '@testing-library/react';
+import { screen, fireEvent } from '@testing-library/react';
 import { renderWithProviders } from '../utils/test-helpers';
 import PublicHeader from '@/components/PublicHeader';
 
@@ -68,15 +68,19 @@ describe('PublicHeader', () => {
   it('should render the logo and brand name', () => {
     renderWithProviders(<PublicHeader user={null} />);
     
-    expect(screen.getByText('PREREQPILOT')).toBeInTheDocument();
+    expect(screen.getByText('PrereqPilot')).toBeInTheDocument();
   });
 
   it('should show navigation links when not authenticated', () => {
     renderWithProviders(<PublicHeader user={null} />);
     
     // Check for main navigation links
-    expect(screen.getByText('PREREQPILOT')).toBeInTheDocument();
+    expect(screen.getByText('PrereqPilot')).toBeInTheDocument();
     expect(screen.getByText('Features')).toBeInTheDocument();
+    expect(screen.getByText('Resources')).toBeInTheDocument();
+
+    // About/Help/Contact live inside the Resources dropdown
+    fireEvent.click(screen.getByRole('button', { name: /resources/i }));
     expect(screen.getByText('About')).toBeInTheDocument();
     expect(screen.getByText('Help')).toBeInTheDocument();
     expect(screen.getByText('Contact')).toBeInTheDocument();
@@ -96,8 +100,10 @@ describe('PublicHeader', () => {
     renderWithProviders(<PublicHeader user={mockUser} />);
     
     // Check for navigation structure
-    expect(screen.getByText('PREREQPILOT')).toBeInTheDocument();
+    expect(screen.getByText('PrereqPilot')).toBeInTheDocument();
     expect(screen.getByText('Features')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /resources/i }));
     expect(screen.getByText('Contact')).toBeInTheDocument();
   });
 

@@ -1,270 +1,197 @@
 import Link from 'next/link';
-import styles from '@/styles/modules/pages/home.module.scss';
 import type { Metadata } from 'next';
+import { ArrowRight, CalendarRange, Check, ClipboardList, Circle, FileText, GraduationCap, Sparkles, TrendingUp } from 'lucide-react';
+import styles from '@/styles/modules/pages/home.module.scss';
 import { createClient } from '@/lib/supabase/server';
 import PublicHeader from '@/components/PublicHeader';
 import PublicFooter from '@/components/PublicFooter';
+import JsonLd from '@/components/marketing/JsonLd';
+import { SITE_URL, faqSchema, pageMetadata } from '@/lib/seo';
+import { PATHWAYS } from '@/content/pathways';
+import { TOOLS } from '@/content/tools';
+import { FAQS } from '@/content/faq';
 
 export const metadata: Metadata = {
-  title: 'Plan Your Path to Grad School & College Programs — Free Tool for Students',
-  description:
-    'PrereqPilot helps college students check graduate school eligibility, track prerequisite courses, and build a personalized roadmap to their dream program. Free to use.',
-  alternates: { canonical: 'https://www.prereqpilot.com' },
-  openGraph: {
-    title: 'Plan Your Path to Grad School — PrereqPilot',
+  ...pageMetadata({
+    title: 'PrereqPilot: Prerequisite Tracker & Grad School Planner',
     description:
-      'Check grad school eligibility, track prerequisite requirements, and map out every course you need. Built for college students planning their next chapter.',
-    url: 'https://www.prereqpilot.com',
-    type: 'website',
-  },
+      'Track prerequisites and science GPA, see what each program still requires, and plan your terms. Free calculators for pre-med, pre-PA, nursing and more.',
+    path: '/',
+  }),
+  title: { absolute: 'PrereqPilot: Prerequisite Tracker & Grad School Planner' },
 };
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': 'https://www.prereqpilot.com/#website',
-      url: 'https://www.prereqpilot.com',
-      name: 'PrereqPilot',
-      description:
-        'Free academic planning tool that helps college students check graduate school eligibility, track prerequisite courses, and build a personalized path to their dream program.',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: 'https://www.prereqpilot.com/browse-programs?q={search_term_string}',
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'PrereqPilot' },
     {
       '@type': 'Organization',
-      '@id': 'https://www.prereqpilot.com/#organization',
+      '@id': `${SITE_URL}/#organization`,
       name: 'PrereqPilot',
-      url: 'https://www.prereqpilot.com',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.prereqpilot.com/primary_logo.png',
-      },
-      sameAs: [],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        email: 'support@prereqpilot.com',
-        contactType: 'customer support',
-      },
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/primary_logo.png` },
+      contactPoint: { '@type': 'ContactPoint', email: 'support@prereqpilot.com', contactType: 'customer support' },
     },
     {
       '@type': 'SoftwareApplication',
-      '@id': 'https://www.prereqpilot.com/#app',
+      '@id': `${SITE_URL}/#app`,
       name: 'PrereqPilot',
-      url: 'https://www.prereqpilot.com',
+      url: SITE_URL,
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'Web',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-      description:
-        'PrereqPilot is a free academic planning platform for college students. Check grad school GPA and prerequisite requirements, build a course roadmap, simulate academic scenarios, and discover programs you qualify for.',
-      featureList: [
-        'Graduate school eligibility checker',
-        'Prerequisite course tracker',
-        'GPA calculator and projector',
-        'Academic roadmap builder',
-        'Scenario simulator for what-if planning',
-        'Multi-institution program browser',
-      ],
-      audience: {
-        '@type': 'EducationalAudience',
-        educationalRole: 'student',
-      },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
     },
   ],
 };
 
+const FEATURES = [
+  { icon: FileText, title: 'Transcript import', text: 'Upload a PDF and your courses, credits and grades are read for you to review.' },
+  { icon: ClipboardList, title: 'Requirement checks', text: 'See which prerequisites are met, which are missing and where a minimum grade falls short.' },
+  { icon: CalendarRange, title: 'Term-by-term roadmap', text: 'Turn what is missing into a schedule that respects sequences and your credit limit.' },
+  { icon: TrendingUp, title: 'GPA scenarios', text: 'Test a retake or a heavy semester before you commit to it.' },
+  { icon: GraduationCap, title: 'Application tracker', text: 'Keep deadlines, stages and checklists for every program in one list.' },
+  { icon: Sparkles, title: 'AI advisor', text: 'Ask questions about your own record. Powered by Claude, with answers you should verify.' },
+];
+
+const STEPS = [
+  { title: 'Add your courses', text: 'Upload a transcript or type them in.' },
+  { title: 'Pick target programs', text: 'Import requirements from a program page or choose a published one.' },
+  { title: 'Plan what is left', text: 'Schedule missing courses and track each application.' },
+];
+
+const PREVIEW = [
+  { name: 'General Chemistry II', done: true, note: 'A-' },
+  { name: 'Anatomy & Physiology I', done: true, note: 'B+' },
+  { name: 'Statistics', done: true, note: 'A' },
+  { name: 'Microbiology', done: false, note: 'Planned: Spring' },
+  { name: 'Organic Chemistry I', done: false, note: 'Not scheduled' },
+];
+
 export default async function Home() {
   const supabase = await createClient();
-  
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const faqs = FAQS.slice(0, 4);
+  const primary = user
+    ? { href: '/dashboard', label: 'Go to your dashboard' }
+    : { href: '/signup?from=home-hero', label: 'Get started free' };
+
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <div className={styles.container}>
-        <PublicHeader user={user} />
-      
-      {/* Hero Section */}
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>
-            Plan Your Academic Journey.<br />
-            Find Programs You Qualify For.
-          </h1>
-          <p className={styles.heroSubtitle}>
-            PrereqPilot helps students discover eligible programs, plan their course path, 
-            and navigate academic requirements with confidence.
-          </p>
-          <div className={styles.heroCta}>
-            {user ? (
-              <Link href="/programs" className={styles.primaryButton}>
-                Explore Programs
+    <div className={styles.container}>
+      <JsonLd data={jsonLd} />
+      <JsonLd data={faqSchema(faqs)} />
+      <PublicHeader user={user} />
+
+      <main id="main-content">
+        <section className={styles.hero}>
+          <div className={styles.heroContent}>
+            <p className={styles.eyebrow}>For pre-health and grad-school bound students</p>
+            <h1 className={styles.heroTitle}>Know exactly what stands between you and your program.</h1>
+            <p className={styles.heroSubtitle}>
+              PrereqPilot tracks your prerequisites and science GPA, shows what each program still needs, and helps you
+              schedule the rest.
+            </p>
+            <div className={styles.heroCta}>
+              <Link href={primary.href} className={styles.primaryButton}>
+                {primary.label} <ArrowRight size={18} aria-hidden="true" />
               </Link>
-            ) : (
-              <>
-                <Link href="/signup" className={styles.primaryButton}>
-                  Get Started Free
-                </Link>
-                <Link href="/login" className={styles.secondaryButton}>
-                  Sign In
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className={styles.features}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Why Students Choose PrereqPilot</h2>
-          <p className={styles.sectionSubtitle}>
-            Everything you need to plan your academic future in one place
-          </p>
-        </div>
-
-        <div className={styles.featureGrid}>
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-            </div>
-            <h3 className={styles.featureTitle}>Check Eligibility</h3>
-            <p className={styles.featureDescription}>
-              Instantly see which programs you qualify for based on your completed courses and GPA.
-            </p>
-          </div>
-
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 2v20M2 12h20" />
-                <circle cx="12" cy="12" r="9" />
-              </svg>
-            </div>
-            <h3 className={styles.featureTitle}>Plan Your Path</h3>
-            <p className={styles.featureDescription}>
-              Create custom academic plans with required courses, prerequisites, and timelines.
-            </p>
-          </div>
-
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              </svg>
-            </div>
-            <h3 className={styles.featureTitle}>Track Progress</h3>
-            <p className={styles.featureDescription}>
-              Monitor your completion percentage and see exactly what's left to achieve your goals.
-            </p>
-          </div>
-
-          <div className={styles.featureCard}>
-            <div className={styles.featureIcon}>
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </div>
-            <h3 className={styles.featureTitle}>Multiple Institutions</h3>
-            <p className={styles.featureDescription}>
-              Explore programs from different institutions and understand transfer requirements.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className={styles.howItWorks}>
-        <h2 className={styles.sectionTitle}>How PrereqPilot Works</h2>
-        <div className={styles.steps}>
-          <div className={styles.step}>
-            <div className={styles.stepNumber}>1</div>
-            <div className={styles.stepContent}>
-              <h3 className={styles.stepTitle}>Create Your Profile</h3>
-              <p className={styles.stepDescription}>
-                Sign up and add your completed courses, current GPA, and academic interests.
-              </p>
+              <Link href="/tools" className={styles.secondaryButton}>
+                Try the free calculators
+              </Link>
             </div>
           </div>
 
-          <div className={styles.stepDivider}>→</div>
+          <figure className={styles.preview}>
+            <figcaption>Example: nursing prerequisites</figcaption>
+            <ul>
+              {PREVIEW.map((row) => (
+                <li key={row.name} className={row.done ? styles.done : undefined}>
+                  {row.done ? <Check size={16} aria-label="Complete" /> : <Circle size={16} aria-label="Remaining" />}
+                  <span>{row.name}</span>
+                  <em>{row.note}</em>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        </section>
 
-          <div className={styles.step}>
-            <div className={styles.stepNumber}>2</div>
-            <div className={styles.stepContent}>
-              <h3 className={styles.stepTitle}>Discover Programs</h3>
-              <p className={styles.stepDescription}>
-                Browse programs from top institutions and see your eligibility in real-time.
-              </p>
-            </div>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Free tools, no account needed</h2>
+          <div className={styles.toolGrid}>
+            {TOOLS.map((tool) => (
+              <Link key={tool.slug} href={`/tools/${tool.slug}`} className={styles.card}>
+                <h3>{tool.name}</h3>
+                <p>{tool.description}</p>
+              </Link>
+            ))}
           </div>
+        </section>
 
-          <div className={styles.stepDivider}>→</div>
-
-          <div className={styles.step}>
-            <div className={styles.stepNumber}>3</div>
-            <div className={styles.stepContent}>
-              <h3 className={styles.stepTitle}>Plan Your Journey</h3>
-              <p className={styles.stepDescription}>
-                Create your personalized academic roadmap with required courses and deadlines.
-              </p>
-            </div>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Everything between your first lab and your last application</h2>
+          <div className={styles.featureGrid}>
+            {FEATURES.map(({ icon: Icon, title, text }) => (
+              <div key={title} className={styles.card}>
+                <span className={styles.featureIcon}>
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
           </div>
+        </section>
 
-          <div className={styles.stepDivider}>→</div>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>How it works</h2>
+          <ol className={styles.steps}>
+            {STEPS.map((step) => (
+              <li key={step.title} className={styles.card}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <div className={styles.step}>
-            <div className={styles.stepNumber}>4</div>
-            <div className={styles.stepContent}>
-              <h3 className={styles.stepTitle}>Achieve Your Goals</h3>
-              <p className={styles.stepDescription}>
-                Track your progress and complete your program requirements with confidence.
-              </p>
-            </div>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Start with your pathway</h2>
+          <ul className={styles.pathways}>
+            {PATHWAYS.map((pathway) => (
+              <li key={pathway.slug}>
+                <Link href={`/pathways/${pathway.slug}`}>{pathway.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Common questions</h2>
+          <div className={styles.faq}>
+            {faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+            <Link href="/faq">All questions</Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className={styles.cta}>
-        <div className={styles.ctaContent}>
-          <h2 className={styles.ctaTitle}>Ready to Plan Your Future?</h2>
-          <p className={styles.ctaSubtitle}>
-            Join thousands of students already using PrereqPilot to navigate their academic journey.
-          </p>
-          {!user && (
-            <Link href="/signup" className={styles.ctaButton}>
-              Get Started Free
-            </Link>
-          )}
-        </div>
-      </section>
+        <section className={styles.cta}>
+          <h2>Ready to plan your next term?</h2>
+          <p>Add your courses, pick a program and see exactly what is left.</p>
+          <Link href={user ? '/roadmap' : '/signup?from=home-footer'} className={styles.ctaButton}>
+            {user ? 'Build your roadmap' : 'Create your free account'}
+          </Link>
+        </section>
+      </main>
 
-      {/* Footer */}
       <PublicFooter />
     </div>
-    </>
   );
 }

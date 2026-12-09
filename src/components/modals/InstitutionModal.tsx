@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import axios from 'axios';
 import type { InstitutionModalProps } from '@/types/modal';
 import { useToast } from '@/components/shared/Toast';
 import styles from '@/styles/modules/modals/CourseModal.module.scss';
@@ -52,35 +53,21 @@ export default function InstitutionModal({ isOpen, onClose, institution }: Insti
       };
 
       if (institution) {
-        const res = await fetch(`/api/institutions/${institution.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(institutionData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.put(`/api/institutions/${institution.id}`, institutionData);
         showToast('Institution updated successfully', 'success');
         reset();
         router.refresh();
         onClose();
       } else {
-        const res = await fetch('/api/institutions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(institutionData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
-        
+        await axios.post('/api/institutions', institutionData);
+
         try {
-          const onboardingResponse = await fetch('/api/onboarding');
-          const onboarding = onboardingResponse.ok ? (await onboardingResponse.json()).data : null;
-          
+          const onboardingResponse = await axios.get('/api/onboarding');
+          const onboarding = onboardingResponse.data?.data;
+
           if (onboarding && !onboarding.onboarding_completed && onboarding.current_step === 'institutions') {
             const updatedSteps = [...(onboarding.steps_completed || []), 'institutions'];
-            await fetch('/api/onboarding', {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ step: 'courses', steps_completed: updatedSteps }),
-            });
+            await axios.put('/api/onboarding', { step: 'courses', steps_completed: updatedSteps });
             showToast('Institution added successfully', 'success');
             reset();
             onClose();
@@ -97,7 +84,9 @@ export default function InstitutionModal({ isOpen, onClose, institution }: Insti
         onClose();
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'An error occurred';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred';
       setError(msg);
       showToast(msg === 'An error occurred' ? 'Failed to save institution' : msg, 'error');
     } finally {

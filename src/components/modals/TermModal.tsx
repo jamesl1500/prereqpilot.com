@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import axios from 'axios';
 
 import type { TermModalProps } from '@/types/modal';
 import { useToast } from '@/components/shared/Toast';
@@ -78,20 +79,10 @@ export default function TermModal({ isOpen, onClose, term }: TermModalProps) {
       };
 
       if (term) {
-        const res = await fetch(`/api/terms/${term.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(termData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.put(`/api/terms/${term.id}`, termData);
         showToast('Term updated successfully', 'success');
       } else {
-        const res = await fetch('/api/terms', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(termData),
-        });
-        if (!res.ok) throw new Error((await res.json()).error || 'An error occurred');
+        await axios.post('/api/terms', termData);
         showToast('Term created successfully', 'success');
       }
 
@@ -99,7 +90,9 @@ export default function TermModal({ isOpen, onClose, term }: TermModalProps) {
       router.refresh();
       onClose();
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'An error occurred';
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : 'An error occurred';
       setError(msg);
       showToast(msg === 'An error occurred' ? 'Failed to save term' : msg, 'error');
     } finally {

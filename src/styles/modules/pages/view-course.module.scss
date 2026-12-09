@@ -1,20 +1,16 @@
+@use '@/styles/shared/app' as app;
 @use '../../abstracts/variables' as *;
 @use '../../abstracts/mixins' as *;
 @use '../../shared/layout';
 @use '../../shared/buttons';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 // Header Section
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  gap: 1rem;
-  flex-wrap: wrap;
+  @include app.header;
 }
 
 .backButton {
@@ -53,21 +49,13 @@
   align-items: flex-start;
   gap: 1.5rem;
   padding: 2rem;
-  background: $color-white;
-  border: 3px solid $color-black;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
 }
 
 .iconWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  background: $color-black;
-  color: $color-white;
-  border: 2px solid $color-black;
-  flex-shrink: 0;
+  @include app.icon-tile(3.5rem);
 }
 
 .courseInfo {
@@ -75,18 +63,18 @@
 }
 
 .courseTitle {
-  font-family: $font-heading;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 900;
-  color: $color-black;
+  color: var(--text);
   margin: 0 0 0.5rem 0;
   line-height: 1.2;
 }
 
 .courseCode {
-  font-family: $font-body;
+  font-family: var(--font-body);
   font-size: 1.1rem;
-  color: #666;
+  color: var(--muted);
   margin: 0;
 }
 
@@ -98,14 +86,14 @@
 }
 
 .infoCard {
-  background: $color-white;
-  border: 3px solid $color-black;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   transition: all 0.2s ease;
 
   &:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -115,17 +103,15 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid $color-black;
+  border-bottom: 1px solid var(--border);
 }
 
 .cardTitle {
-  font-family: $font-heading;
+  font-family: var(--font-heading);
   font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin: 0;
-  color: $color-black;
+  color: var(--text);
 }
 
 .cardContent {
@@ -135,44 +121,45 @@
 }
 
 .cardValue {
-  font-family: $font-heading;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 900;
-  color: $color-black;
+  color: var(--text);
   margin: 0;
 }
 
 .cardDetail {
-  font-family: $font-body;
+  font-family: var(--font-body);
   font-size: 0.9rem;
-  color: #666;
+  color: var(--muted);
   margin: 0;
 }
 
 .cardEmpty {
-  font-family: $font-body;
+  font-family: var(--font-body);
   font-size: 1rem;
-  color: #999;
+  color: var(--subtle);
   font-style: italic;
   margin: 0;
 }
 
 // Details Section
 .detailsSection {
-  background: $color-white;
-  border: 3px solid $color-black;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 2rem;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
 }
 
 .sectionTitle {
-  font-family: $font-heading;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 900;
-  color: $color-black;
+  color: var(--text);
   margin: 0 0 1.5rem 0;
   padding-bottom: 1rem;
-  border-bottom: 3px solid $color-black;
+  border-bottom: 1px solid var(--border);
 }
 
 .detailsGrid {
@@ -189,45 +176,41 @@
 }
 
 .detailLabel {
-  font-family: $font-heading;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #666;
+  color: var(--muted);
 }
 
 .detailValue {
-  font-family: $font-heading;
+  font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
-  color: $color-black;
+  color: var(--text);
 
   &.retaken {
-    color: #f59e0b;
+    color: var(--warning);
   }
 }
 
 // Notes Section
 .notesSection {
   padding-top: 1.5rem;
-  border-top: 2px solid #e5e5e5;
+  border-top: 1px solid var(--border);
 }
 
 .notesTitle {
-  font-family: $font-heading;
+  font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: $color-black;
+  color: var(--text);
   margin: 0 0 0.75rem 0;
 }
 
 .notesContent {
-  font-family: $font-body;
+  font-family: var(--font-body);
   font-size: 1rem;
-  color: $color-black;
+  color: var(--text);
   line-height: 1.6;
   margin: 0;
   white-space: pre-wrap;
@@ -249,26 +232,27 @@
 }
 
 .modal {
-  background: $color-white;
-  border: 3px solid $color-black;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 2rem;
   max-width: 500px;
   width: 100%;
-  box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-md);
 }
 
 .modalTitle {
-  font-family: $font-heading;
+  font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 900;
-  color: $color-black;
+  color: var(--text);
   margin: 0 0 1rem 0;
 }
 
 .modalMessage {
-  font-family: $font-body;
+  font-family: var(--font-body);
   font-size: 1rem;
-  color: $color-black;
+  color: var(--text);
   line-height: 1.6;
   margin: 0 0 2rem 0;
 
@@ -286,8 +270,9 @@
 .cancelButton,
 .confirmDeleteButton {
   padding: 0.75rem 1.5rem;
-  border: 2px solid $color-black;
-  font-family: $font-heading;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -300,25 +285,24 @@
 }
 
 .cancelButton {
-  background: $color-white;
-  color: $color-black;
+  background: var(--surface);
+  color: var(--text);
 
   &:hover:not(:disabled) {
-    background: $color-black;
-    color: $color-white;
+    background: var(--accent);
+    color: var(--on-ink);
   }
 }
 
 .confirmDeleteButton {
-  background: #dc2626;
-  color: $color-white;
-  border-color: #dc2626;
+  background: var(--danger);
+  color: var(--on-ink);
+  border-color: var(--danger-border);
 
   &:hover:not(:disabled) {
-    background: #b91c1c;
-    border-color: #b91c1c;
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+    background: var(--danger);
+    border-color: var(--danger-border);
+    box-shadow: var(--shadow-md);
   }
 }
 

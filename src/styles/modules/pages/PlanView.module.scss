@@ -1,17 +1,22 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout';
 @use '@/styles/shared/buttons';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 .header {
-  background: #fff;
-  border: 2px solid #000;
-  padding: $spacing-2xl;
-  margin-bottom: $spacing-3xl;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+
+  > button {
+    align-self: flex-start;
+  }
 }
 
 .backButton {
@@ -27,8 +32,7 @@
 }
 
 .title {
-  @include layout.page-title;
-  margin: 0 0 $spacing-xs 0;
+  @include app.title;
 }
 
 .subtitle {
@@ -45,8 +49,7 @@
 }
 
 .content {
-  max-width: 1000px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 // Terms List
@@ -57,8 +60,9 @@
 }
 
 .termCard {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -71,7 +75,7 @@
   transition: all 0.2s ease;
 
   &:hover {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
 }
 
@@ -82,26 +86,22 @@
   flex: 1;
 
   svg {
-    color: #000;
+    color: var(--text);
   }
 
   h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #000;
+    color: var(--text);
     margin: 0 0 $spacing-xs 0;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
   }
 }
 
 .termMeta {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   font-weight: 600;
 }
 
@@ -113,7 +113,7 @@
 
 .termContent {
   padding: 0 $spacing-xl $spacing-xl $spacing-xl;
-  border-top: 2px solid #000;
+  border-top: 1px solid var(--border);
 }
 
 // Courses List
@@ -129,12 +129,12 @@
   align-items: center;
   gap: $spacing-md;
   padding: $spacing-md;
-  background: #f5f5f5;
+  background: var(--surface-2);
   border: 2px solid transparent;
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #000;
+    border-color: var(--border-strong);
   }
 }
 
@@ -143,15 +143,15 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  color: #666;
+  color: var(--muted);
   transition: color 0.2s;
 
   &:hover {
-    color: #000;
+    color: var(--text);
   }
 
   .checked {
-    color: #000;
+    color: var(--text);
   }
 }
 
@@ -172,30 +172,27 @@
   span {
     &.completed {
       text-decoration: line-through;
-      color: #666;
+      color: var(--muted);
     }
   }
 }
 
 .courseCode {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.25rem 0.5rem;
-  background: #000;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--radius);
 }
 
 .courseCredits {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
   font-weight: 700;
   white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
 }
 
 .emptyCourses {
@@ -204,7 +201,7 @@
   align-items: center;
   justify-content: center;
   padding: $spacing-3xl;
-  color: #666;
+  color: var(--muted);
   text-align: center;
 
   svg {
@@ -215,8 +212,6 @@
   p {
     margin: 0;
     font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     font-weight: 600;
   }
 }
@@ -228,20 +223,19 @@
   gap: $spacing-sm;
   padding: 0.875rem 1rem;
   background: transparent;
-  border: 2px dashed #000;
-  color: #000;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   cursor: pointer;
   transition: all 0.2s ease;
   margin-top: $spacing-lg;
   width: 100%;
 
   &:hover {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
 }
 
@@ -251,23 +245,22 @@
   align-items: center;
   justify-content: center;
   padding: $spacing-3xl * 2;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   text-align: center;
 
   svg {
     margin-bottom: $spacing-xl;
-    color: #000;
+    color: var(--text);
   }
 
   p {
     margin: 0 0 $spacing-xl 0;
     font-size: 1.125rem;
     font-weight: 700;
-    color: #000;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-family: var(--font-space-mono), monospace;
+    color: var(--text);
+    font-family: var(--font-body);
   }
 }
 
@@ -278,13 +271,13 @@
   padding: $spacing-sm;
   background: transparent;
   border: 2px solid transparent;
-  color: #666;
+  color: var(--muted);
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: #000;
-    color: #000;
+    border-color: var(--border-strong);
+    color: var(--text);
   }
 }
 
@@ -304,24 +297,23 @@
 }
 
 .modalContent {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-2xl;
   max-width: 500px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-md);
 }
 
 .modalTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin: 0 0 $spacing-xl 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .formGroup {
@@ -332,11 +324,9 @@
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #000;
+    color: var(--text);
     margin-bottom: $spacing-sm;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
   }
 }
 
@@ -352,33 +342,33 @@
 .input {
   width: 100%;
   padding: 0.875rem 1rem;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: 1rem;
   transition: all 0.2s ease;
-  background: #fff;
-  color: #000;
+  background: var(--surface);
+  color: var(--text);
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #000;
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
 .select {
   width: 100%;
   padding: 0.875rem 1rem;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: 1rem;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
   transition: all 0.2s ease;
-  color: #000;
+  color: var(--text);
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #000;
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -386,19 +376,17 @@
   display: flex;
   align-items: center;
   margin: $spacing-xl 0;
-  color: #666;
+  color: var(--muted);
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
 
   &::before,
   &::after {
     content: '';
     flex: 1;
     height: 2px;
-    background: #000;
+    background: var(--ink);
   }
 
   span {
@@ -411,10 +399,11 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   margin-top: $spacing-xs;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-md);
   z-index: 10;
   max-height: 250px;
   overflow-y: auto;
@@ -426,9 +415,9 @@
   gap: $spacing-md;
   padding: $spacing-md $spacing-lg;
   width: 100%;
-  background: #fff;
+  background: var(--surface);
   border: none;
-  border-bottom: 2px solid #000;
+  border-bottom: 1px solid var(--border);
   text-align: left;
   cursor: pointer;
   transition: background 0.2s;
@@ -438,32 +427,31 @@
   }
 
   &:hover {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
 }
 
 .resultCode {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.25rem 0.5rem;
-  background: #000;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--radius);
 }
 
 .resultTitle {
   flex: 1;
   font-size: 0.875rem;
-  color: #000;
+  color: var(--text);
 }
 
 .resultCredits {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
 }
 
 .modalActions {
@@ -479,21 +467,19 @@
   gap: 0.5rem;
   flex: 1;
   padding: 0.875rem 1.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 2px solid #000;
-  background: #000;
-  color: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-ink);
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #1f1f1f;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 #666;
+    background: var(--accent-hover);
+    box-shadow: var(--shadow-md);
   }
 
   &:disabled {
@@ -505,19 +491,18 @@
 .secondaryButton {
   flex: 1;
   padding: 0.875rem 1.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 2px solid #000;
-  background: #fff;
-  color: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
   cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
 
   &:disabled {

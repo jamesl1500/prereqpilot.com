@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { isApiPath, isUnder, PROTECTED_PAGES, requiresAuth } from '@/lib/routes';
 
 /**
  * Creates a Supabase client for use in Middleware
@@ -39,22 +40,12 @@ export async function updateSession(request: NextRequest) {
   // Get user role from metadata
   const userRole = user?.user_metadata?.role;
 
-  // Protected routes check
-  if (
-    !user &&
-    !request.nextUrl.pathname.startsWith('/login') &&
-    !request.nextUrl.pathname.startsWith('/signup') &&
-    !request.nextUrl.pathname.startsWith('/forgot-password') &&
-    !request.nextUrl.pathname.startsWith('/auth') &&
-    !request.nextUrl.pathname.startsWith('/about') &&
-    !request.nextUrl.pathname.startsWith('/contact') &&
-    !request.nextUrl.pathname.startsWith('/help') &&
-    !request.nextUrl.pathname.startsWith('/privacy') &&
-    !request.nextUrl.pathname.startsWith('/terms') &&
-    !request.nextUrl.pathname.startsWith('/forinstitutions') &&
-    request.nextUrl.pathname !== '/'
-  ) {
-    // No user, potentially respond by redirecting the user to the login page
+  const { pathname } = request.nextUrl;
+
+  if (!user && requiresAuth(pathname)) {
+    if (isApiPath(pathname)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
     const url = request.nextUrl.clone();
     url.pathname = '/login';
     return NextResponse.redirect(url);
@@ -65,20 +56,10 @@ export async function updateSession(request: NextRequest) {
     const path = request.nextUrl.pathname;
     
     // Student-only pages that institution admins cannot access
-    const studentOnlyPages = [
-      '/dashboard',
-      '/settings',
-      '/classes',
-      '/programs',
-      '/scenarios',
-      '/transcript',
-      '/browse-programs',
-      '/institutions'
-    ];
-    
-    // Check if trying to access a student-only page
-    const isAccessingStudentPage = studentOnlyPages.some(page => path.startsWith(page));
-    
+    const isAccessingStudentPage = PROTECTED_PAGES.some(
+      (page) => page !== '/reset-password' && isUnder(path, page)
+    );
+
     if (isAccessingStudentPage) {
       const url = request.nextUrl.clone();
       url.pathname = '/institution/dashboard';

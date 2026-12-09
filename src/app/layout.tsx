@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Space_Mono } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "@/styles/main.scss";
 import { ToastProvider } from "@/components/shared/Toast";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -27,30 +26,6 @@ export const metadata: Metadata = {
   authors: [{ name: "James Latten", url: "https://www.jameslatten.com" }],
   creator: "James Latten",
   publisher: "James Latten",
-  keywords: [
-    // Grad school / program admission
-    "grad school planner",
-    "graduate school requirements checker",
-    "graduate school eligibility",
-    "program admission requirements",
-    "grad school GPA requirements",
-    "check graduate school eligibility",
-    "plan grad school application",
-    "graduate program prerequisites",
-    "grad school preparation tool",
-    // Academic planning
-    "academic planning tool for college students",
-    "course prerequisite tracker",
-    "academic roadmap planner",
-    "college program requirements",
-    "academic transcript planner",
-    "GPA calculator for grad school",
-    // General
-    "academic planning",
-    "prerequisite management",
-    "student success tools",
-    "education planning platform",
-  ],
   category: "Education",
   openGraph: {
     title: "PrereqPilot — Plan Your Path to Grad School & College Programs",
@@ -79,9 +54,6 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.ico",
   },
-  alternates: {
-    canonical: "https://www.prereqpilot.com",
-  },
 };
 
 export default function RootLayout({
@@ -90,8 +62,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${spaceGrotesk.variable} ${spaceMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body>
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

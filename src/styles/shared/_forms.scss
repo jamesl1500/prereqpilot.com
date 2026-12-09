@@ -21,40 +21,38 @@
 // Label
 @mixin form-label {
   display: block;
-  font-family: var(--font-space-mono), monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #000;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
   margin-bottom: $spacing-sm;
 }
 
 // Input Base
 @mixin input-base {
   width: 100%;
-  padding: 0.875rem 1rem;
-  border: 2px solid #000;
+  padding: 0.7rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
   font-size: 1rem;
-  transition: all 0.2s ease;
-  background: #fff;
-  color: #000;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--surface);
+  color: var(--text);
   font-family: inherit;
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #000;
-    transform: translate(-2px, -2px);
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
   }
 
   &:disabled {
-    background: #f5f5f5;
-    color: #999;
+    background: var(--surface-2);
+    color: var(--subtle);
     cursor: not-allowed;
   }
 
   &::placeholder {
-    color: #999;
+    color: var(--subtle);
   }
 }
 
@@ -63,18 +61,17 @@
   @include input-base;
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23000' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2355565f' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
-  padding-right: 3rem;
+  padding-right: 2.75rem;
 }
 
 // Textarea
 @mixin input-textarea {
   @include input-base;
   resize: vertical;
-  min-height: 80px;
-  font-family: var(--font-space-mono), monospace;
+  min-height: 96px;
 }
 
 // Checkbox Label
@@ -83,12 +80,12 @@
   align-items: center;
   gap: $spacing-md;
   cursor: pointer;
-  font-family: var(--font-space-mono), monospace;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
 
   input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
     cursor: pointer;
   }
 }
@@ -99,41 +96,38 @@
   gap: $spacing-lg;
   margin-top: $spacing-2xl;
   padding-top: $spacing-2xl;
-  border-top: 2px solid #000;
+  border-top: 1px solid var(--border);
 
   @media (max-width: $breakpoint-mobile) {
     flex-direction: column;
   }
 }
 
+@mixin form-message($color, $bg, $border) {
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: var(--radius);
+  color: $color;
+  padding: $spacing-md $spacing-lg;
+  margin-bottom: $spacing-xl;
+  font-size: 0.9rem;
+}
+
 // Error Message
 @mixin form-error {
-  background: #fee;
-  border: 2px solid #f00;
-  color: #c00;
-  padding: $spacing-lg;
-  margin-bottom: $spacing-xl;
-  font-family: var(--font-space-mono), monospace;
-  font-size: 0.875rem;
+  @include form-message(var(--danger), var(--danger-bg), var(--danger-border));
 }
 
 // Success Message
 @mixin form-success {
-  background: #efe;
-  border: 2px solid #0c0;
-  color: #060;
-  padding: $spacing-lg;
-  margin-bottom: $spacing-xl;
-  font-family: var(--font-space-mono), monospace;
-  font-size: 0.875rem;
+  @include form-message(var(--success), var(--success-bg), var(--success-border));
 }
 
 // Help Text
 @mixin form-help {
-  font-size: 0.75rem;
-  color: #666;
+  font-size: 0.8rem;
+  color: var(--muted);
   margin-top: $spacing-xs;
-  font-family: var(--font-space-mono), monospace;
 }
 
 // Export as classes

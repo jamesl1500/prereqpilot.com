@@ -3,12 +3,12 @@
 
 .container {
   min-height: 100vh;
-  background: $color-white;
+  background: var(--surface);
 }
 
 .header {
-  background: $color-white;
-  border-bottom: 4px solid $color-black;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
   padding: 6rem 2rem 4rem;
   margin-top: 70px;
 
@@ -25,7 +25,7 @@
 }
 
 .title {
-  font-family: $font-grotesk;
+  font-family: var(--font-heading);
   font-size: 3rem;
   font-weight: $font-weight-bold;
   margin-bottom: 1rem;
@@ -37,11 +37,9 @@
 }
 
 .subtitle {
-  font-family: $font-mono;
+  font-family: var(--font-heading);
   font-size: $font-size-sm;
   color: $color-text-light;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .content {
@@ -58,12 +56,12 @@
   margin-bottom: 3rem;
 
   h2 {
-    font-family: $font-grotesk;
+    font-family: var(--font-body);
     font-size: 2rem;
     font-weight: $font-weight-bold;
     margin-bottom: 1.5rem;
     padding-bottom: 0.5rem;
-    border-bottom: 3px solid $color-black;
+    border-bottom: 1px solid var(--border);
 
     @media (max-width: $breakpoint-mobile) {
       font-size: 1.5rem;
@@ -71,7 +69,7 @@
   }
 
   h3 {
-    font-family: $font-grotesk;
+    font-family: var(--font-body);
     font-size: 1.5rem;
     font-weight: $font-weight-semibold;
     margin: 1.5rem 0 1rem;
@@ -82,10 +80,10 @@
   }
 
   p {
-    font-family: $font-mono;
+    font-family: var(--font-body);
     font-size: $font-size-base;
     line-height: 1.8;
-    color: $color-black;
+    color: var(--text);
     margin-bottom: 1rem;
   }
 
@@ -93,16 +91,16 @@
     margin: 1rem 0 1.5rem 2rem;
     
     li {
-      font-family: $font-mono;
+      font-family: var(--font-body);
       font-size: $font-size-base;
       line-height: 1.8;
       margin-bottom: 0.5rem;
-      color: $color-black;
+      color: var(--text);
     }
   }
 
   a {
-    color: $color-black;
+    color: var(--text);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 2px;

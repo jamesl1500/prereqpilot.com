@@ -1,0 +1,58 @@
+// Design tokens. Components use these custom properties, never raw hex values.
+:root {
+  // Surfaces
+  --canvas: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f4f4f2;
+  --surface-3: #ececea;
+
+  // Text
+  --text: #17171c;
+  --muted: #55565f;
+  --subtle: #82838d;
+
+  // Brand: ink from the logo, plus a single accent
+  --ink: #17171c;
+  --ink-hover: #2e2e37;
+  --on-ink: #ffffff;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-border: #c7d2fe;
+
+  // Lines
+  --border: #e4e4e0;
+  --border-strong: #c9c9c4;
+
+  // Status
+  --success: #15803d;
+  --success-bg: #ecfdf3;
+  --success-border: #bbf7d0;
+  --warning: #a16207;
+  --warning-bg: #fefce8;
+  --warning-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+
+  // Shape
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  // Depth
+  --shadow-sm: 0 1px 2px rgb(23 23 28 / 6%);
+  --shadow-md: 0 8px 24px -12px rgb(23 23 28 / 18%);
+  --shadow-lg: 0 24px 56px -20px rgb(23 23 28 / 28%);
+  --focus-ring: 0 0 0 3px rgb(79 70 229 / 28%);
+
+  // Type (families are provided by next/font in the root layout)
+  --font-body: var(--font-inter, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-space-grotesk, ui-sans-serif), var(--font-body);
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  // Layout
+  --header-height: 68px;
+  --page-width: 1120px;
+}

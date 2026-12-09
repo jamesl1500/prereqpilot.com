@@ -6,57 +6,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createRouteHandlerClient } from '@/lib/supabase/server';
 import { parseTranscriptWithAI, importTranscriptData } from '@/services/transcript-service';
+import { generateTranscriptInsights } from '@/services/ai-advisor-service';
+import { rateLimitResponse } from '@/lib/ai/rate-limit';
 import { logApiError } from '@/lib/error_logs';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 120;
 
-// Helper to extract text from PDF
-async function extractTextFromPDF(buffer: Buffer): Promise<string> {
-  return new Promise((resolve, reject) => {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const PDFParser = require('pdf2json');
-      const pdfParser = new PDFParser();
-
-      pdfParser.on('pdfParser_dataError', (errData: { parserError?: string }) => {
-        reject(new Error('PDF parsing error: ' + errData.parserError));
-      });
-
-      pdfParser.on('pdfParser_dataReady', (pdfData: { Pages?: Array<{ Texts?: Array<{ R?: Array<{ T?: string }> }> }> }) => {
-        try {
-          // Extract text from all pages
-          let text = '';
-          if (pdfData.Pages) {
-            pdfData.Pages.forEach((page) => {
-              if (page.Texts) {
-                page.Texts.forEach((textItem) => {
-                  if (textItem.R) {
-                    textItem.R.forEach((r) => {
-                      if (r.T) {
-                        // Decode URI component and add space
-                        text += decodeURIComponent(r.T) + ' ';
-                      }
-                    });
-                  }
-                });
-                text += '\n'; // New line after each page
-              }
-            });
-          }
-          resolve(text.trim());
-        } catch (error) {
-          reject(new Error('Failed to process PDF data: ' + (error instanceof Error ? error.message : String(error))));
-        }
-      });
-
-      // Parse the buffer
-      pdfParser.parseBuffer(buffer);
-    } catch (error) {
-      reject(new Error('Failed to initialize PDF parser: ' + (error instanceof Error ? error.message : String(error))));
-    }
-  });
-}
+// Serverless hosts cap request bodies around 4.5MB.
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 export async function POST(request: NextRequest) {
   try {
@@ -89,11 +48,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate file size (10MB max)
-    const maxSize = 10 * 1024 * 1024; // 10MB
-    if (file.size > maxSize) {
+    if (file.size > MAX_FILE_BYTES) {
       return NextResponse.json(
-        { error: 'File size must be less than 10MB' },
+        { error: 'File size must be less than 4MB' },
         { status: 400 }
       );
     }
@@ -102,18 +59,18 @@ export async function POST(request: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Extract text from PDF
-    const text = await extractTextFromPDF(buffer);
-
-    if (!text || text.trim().length === 0) {
+    // The declared type is client-controlled, so check the file really is a PDF.
+    if (buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
       return NextResponse.json(
-        { error: 'Could not extract text from PDF. Please ensure the PDF contains readable text.' },
+        { error: 'File must be a PDF' },
         { status: 400 }
       );
     }
 
-    // Parse with AI
-    const parseResult = await parseTranscriptWithAI(text);
+    const limited = rateLimitResponse('transcript', user.id);
+    if (limited) return limited;
+
+    const parseResult = await parseTranscriptWithAI(buffer);
 
     if (!parseResult.success || !parseResult.data) {
       await logApiError({
@@ -121,11 +78,10 @@ export async function POST(request: NextRequest) {
         error: parseResult.error || 'Failed to parse transcript',
         functionName: 'POST',
         userId: user.id,
-        payloadReceived: parseResult,
       });
       return NextResponse.json(
         { error: parseResult.error || 'Failed to parse transcript' },
-        { status: 400 }
+        { status: parseResult.status ?? 400 }
       );
     }
 
@@ -146,9 +102,22 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Generate a short AI insight summary (best-effort; never blocks the import)
+    const parsedCourses = parseResult.data.courses || [];
+    const insightsResult = parsedCourses.length > 0
+      ? await generateTranscriptInsights(
+          parsedCourses.map((c) => ({
+            title: c.title,
+            credits: c.credits,
+            gradeValue: c.gradeValue,
+          }))
+        )
+      : { success: false as const };
+
     return NextResponse.json({
       success: true,
       result: importResult.result,
+      insights: insightsResult.success ? insightsResult.insights : null,
     });
 
   } catch (error) {

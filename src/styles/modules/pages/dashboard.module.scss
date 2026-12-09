@@ -12,285 +12,227 @@
 }
 
 .welcome {
-  margin-bottom: $spacing-3xl;
-  padding: $spacing-2xl;
-  background: #fff;
-  border: 2px solid #000;
+  @include page-header;
 }
 
 .welcomeTitle {
   @include page-title;
-  margin-bottom: $spacing-sm;
 }
 
 .welcomeSubtitle {
   @include page-subtitle;
-  line-height: 1.6;
-  font-weight: 400;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.primaryAction {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--on-ink);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.secondaryAction {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.importBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg $spacing-xl;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+
+  > div {
+    display: flex;
+    gap: 0.6rem;
+  }
 }
 
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: $spacing-xl;
-  margin-bottom: $spacing-3xl * 2;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-2xl;
+
+  @media (max-width: 760px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .statCard {
-  background: #fff;
-  border: 2px solid #000;
-  padding: $spacing-2xl;
-  display: flex;
-  align-items: center;
-  gap: $spacing-xl;
-  transition: all 0.2s ease;
-  
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 #000;
-  }
-}
-
-.statIcon {
-  font-size: 2.5rem;
-  line-height: 1;
-  padding: 1rem;
-  background: #000;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-}
-
-.statContent {
-  flex: 1;
+  @include card-base;
+  padding: $spacing-xl;
 }
 
 .statLabel {
-  font-size: 0.7rem;
-  color: #666;
-  margin-bottom: $spacing-xs;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .statValue {
-  font-size: 2.5rem;
+  margin: 0.25rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
   font-weight: 700;
-  color: #000;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  line-height: 1.1;
 }
 
-.actionsSection {
-  margin-bottom: $spacing-3xl;
+.statHint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--subtle);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: $spacing-xl;
+  align-items: start;
+
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.primaryColumn,
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  min-width: 0;
+}
+
+.panel {
+  @include card-base;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-xl;
+}
+
+.panelTitle {
+  @include section-title;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+
+.panelEmpty {
+  font-size: 0.88rem;
+  color: var(--muted);
+
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+}
+
+.linkList,
+.deadlineList {
+  list-style: none;
+}
+
+.linkList a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 -0.5rem;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+
+  &:hover {
+    background: var(--surface-2);
+  }
+
+  span:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-size: 0.9rem;
+  }
+
+  small {
+    color: var(--subtle);
+  }
+}
+
+.linkIcon {
+  display: inline-flex;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.deadlineList li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+
+  & + li {
+    border-top: 1px solid var(--border);
+  }
+
+  small {
+    color: var(--subtle);
+  }
 }
 
 .sectionTitle {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #000;
-  margin-bottom: $spacing-xl;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-family: var(--font-space-mono), monospace;
-  border-bottom: 2px solid #000;
-  padding-bottom: $spacing-md;
-}
-
-.actionsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: $spacing-xl;
-}
-
-.actionCard {
-  background: #fff;
-  border: 2px solid #000;
-  padding: $spacing-2xl;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 #000;
-    
-  }
-}
-
-.actionIcon {
-  font-size: 3rem;
+  @include section-title;
   margin-bottom: $spacing-lg;
-  display: block;
-  transition: all 0.2s ease;
-  color: #000;
-}
-
-.actionTitle {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #000;
-  margin-bottom: $spacing-sm;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-family: var(--font-space-mono), monospace;
-}
-
-.actionDescription {
-  font-size: $font-size-sm;
-  color: #333;
-  line-height: 1.6;
-}
-
-.progressSection {
-  background: #fff;
-  border: 2px solid #000;
-  padding: $spacing-2xl;
-  margin-bottom: $spacing-3xl;
-}
-
-.progressHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: $spacing-xl;
-  padding-bottom: $spacing-md;
-  border-bottom: 2px solid #000;
-}
-
-.progressTitle {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #000;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-family: var(--font-space-mono), monospace;
-}
-
-.progressPercentage {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #000;
-  font-family: var(--font-space-mono), monospace;
-}
-
-.progressBar {
-  width: 100%;
-  height: 40px;
-  background: #f5f5f5;
-  border: 2px solid #000;
-  position: relative;
-  overflow: hidden;
-}
-
-.progressFill {
-  height: 100%;
-  background: #000;
-  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 10px,
-      rgba(255, 255, 255, 0.1) 10px,
-      rgba(255, 255, 255, 0.1) 20px
-    );
-  }
-}
-
-.emptyState {
-  text-align: center;
-  padding: $spacing-3xl * 2;
-  background: #fff;
-  border: 2px solid #000;
-}
-
-.emptyIcon {
-  font-size: 4rem;
-  color: #666;
-  margin-bottom: $spacing-xl;
-}
-
-.emptyTitle {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #000;
-  margin-bottom: $spacing-md;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-family: var(--font-space-mono), monospace;
-}
-
-.emptyDescription {
-  font-size: $font-size-base;
-  color: #333;
-  margin-bottom: $spacing-2xl;
-  line-height: 1.6;
-}
-
-.emptyButton {
-  display: inline-block;
-  padding: 1rem 2rem;
-  background: #000;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
-  transition: all 0.2s ease;
-  
-  &:hover {
-    background: #1f1f1f;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 #666;
-  }
-}
-.actionCard {
-  font-size: $font-size-lg;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: $spacing-sm;
-  transition: color 0.3s ease;
-  letter-spacing: -0.01em;
-
-  @media (prefers-color-scheme: dark) {
-    color: #f5f5f5;
-  }
-}
-
-.actionDescription {
-  font-size: $font-size-sm;
-  color: #6b7280;
-  line-height: 1.6;
-  margin-bottom: $spacing-md;
-
-  @media (prefers-color-scheme: dark) {
-    color: #9ca3af;
-  }
 }
 
 // ============================================================
 // Program Match Widget
 // ============================================================
 .matchSection {
-  margin-bottom: $spacing-3xl * 2;
+  margin-bottom: 0;
 }
 
 .matchHeader {
@@ -303,53 +245,52 @@
 .matchViewAll {
   font-size: $font-size-sm;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   text-decoration: none;
-  font-family: var(--font-space-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid #000;
+  font-family: var(--font-body);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 2px;
   transition: opacity 0.2s;
   &:hover { opacity: 0.6; }
 }
 
 .matchEmptyState {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-3xl;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: $spacing-lg;
-  color: #666;
+  color: var(--muted);
   p { font-size: $font-size-sm; }
 }
 
 .matchEmptyLink {
   font-size: $font-size-sm;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   text-decoration: none;
-  font-family: var(--font-space-mono), monospace;
-  border-bottom: 2px solid #000;
+  font-family: var(--font-body);
+  border-bottom: 1px solid var(--border);
 }
 
 .matchGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: $spacing-xl;
 }
 
 .matchCard {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-xl;
   transition: all 0.2s ease;
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 #000;
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -364,37 +305,36 @@
 .matchProgramName {
   font-size: 1rem;
   font-weight: 700;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  font-family: var(--font-heading);
   margin-bottom: $spacing-xs;
 }
 
 .matchInstitution {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .matchScore {
   font-size: 2rem;
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   flex-shrink: 0;
 }
 
 .matchBarWrapper {
   width: 100%;
   height: 8px;
-  background: #f0f0f0;
-  border: 1px solid #000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   margin-bottom: $spacing-lg;
   overflow: hidden;
 }
 
 .matchBar {
   height: 100%;
-  background: #000;
+  background: var(--accent);
   transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -410,12 +350,12 @@
   align-items: center;
   gap: $spacing-sm;
   font-size: 0.8rem;
-  color: #444;
+  color: var(--muted);
 }
 
-.iconPass { color: #166534; }
-.iconWarn { color: #92400e; }
-.iconFail { color: #991b1b; }
+.iconPass { color: var(--success); }
+.iconWarn { color: var(--warning); }
+.iconFail { color: var(--danger); }
 
 .matchMissing {
   display: flex;
@@ -427,25 +367,24 @@
 
 .matchMissingLabel {
   font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
-  color: #666;
+  font-family: var(--font-body);
+  color: var(--muted);
 }
 
 .matchMissingBadge {
-  background: #f5f5f5;
-  border: 1px solid #000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
   font-size: 0.7rem;
   padding: 2px 8px;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 600;
 }
 
 .matchMissingMore {
   font-size: 0.7rem;
-  color: #666;
+  color: var(--muted);
   font-style: italic;
 }
 
@@ -453,12 +392,10 @@
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   text-decoration: none;
-  font-family: var(--font-space-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  border-bottom: 2px solid #000;
+  font-family: var(--font-body);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 2px;
   transition: opacity 0.2s;
   &:hover { opacity: 0.6; }
@@ -468,9 +405,10 @@
 // GPA Projector
 // ============================================================
 .projectorSection {
-  background: #fff;
-  border: 2px solid #000;
-  margin-bottom: $spacing-3xl * 2;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 0;
 }
 
 .projectorHeader {
@@ -482,8 +420,8 @@
   user-select: none;
   border-bottom: 2px solid transparent;
   transition: border-color 0.2s;
-  &:hover { background: #f9f9f9; }
-  &[aria-expanded="true"] { border-bottom-color: #000; }
+  &:hover { background: var(--surface-2); }
+  &[aria-expanded="true"] { border-bottom-color: var(--border-strong); }
 }
 
 .projectorTitleGroup {
@@ -495,26 +433,23 @@
 .projectorTitle {
   font-size: 1rem;
   font-weight: 700;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  font-family: var(--font-heading);
 }
 
 .projectorBadge {
-  background: #000;
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 0.65rem;
   font-weight: 700;
   padding: 2px 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
+  border-radius: var(--radius-pill);
 }
 
 .projectorToggle {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .projectorBody {
@@ -527,8 +462,9 @@
   gap: $spacing-2xl;
   margin-bottom: $spacing-xl;
   padding: $spacing-xl;
-  background: #f9f9f9;
-  border: 1px solid #e5e5e5;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .projectorStat {
@@ -539,41 +475,39 @@
 
 .projectorStatLabel {
   font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   font-weight: 700;
-  color: #666;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--muted);
+  font-family: var(--font-body);
 }
 
 .projectorStatValue {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #000;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  font-family: var(--font-heading);
 }
 
 .projectorArrow {
   font-size: 1.5rem;
-  color: #999;
+  color: var(--subtle);
 }
 
 .projectorDelta {
   margin-left: auto;
   font-size: 1.25rem;
   font-weight: 700;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
 }
 
 .projectorHint {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--muted);
   margin-bottom: $spacing-lg;
 }
 
 .projectorEmpty {
   font-size: 0.85rem;
-  color: #999;
+  color: var(--subtle);
   font-style: italic;
   margin-bottom: $spacing-lg;
 }
@@ -601,12 +535,13 @@
 .projectorCreditsInput,
 .projectorGradeSelect {
   padding: 0.6rem 0.75rem;
-  border: 2px solid #000;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   font-size: $font-size-sm;
   font-family: inherit;
-  color: #000;
-  &:focus { outline: none; box-shadow: 3px 3px 0 #000; }
+  color: var(--text);
+  &:focus { outline: none; box-shadow: var(--shadow-md); }
 }
 
 .projectorRemoveBtn {
@@ -615,11 +550,12 @@
   justify-content: center;
   padding: 0.5rem;
   background: transparent;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   cursor: pointer;
-  color: #000;
+  color: var(--text);
   transition: all 0.2s;
-  &:hover { background: #000; color: #fff; }
+  &:hover { background: var(--accent); color: var(--on-ink); }
 }
 
 .projectorAddBtn {
@@ -627,95 +563,18 @@
   align-items: center;
   gap: $spacing-sm;
   padding: 0.6rem 1.25rem;
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   transition: all 0.2s;
-  &:hover { background: #333; }
+  &:hover { background: var(--accent-hover); }
 }
 
 // ============================================================
 // Scenarios Banner
 // ============================================================
-.scenarioBanner {
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
-  padding: $spacing-2xl;
-  margin-bottom: $spacing-3xl * 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-2xl;
-  flex-wrap: wrap;
-}
-
-.scenarioBannerContent {
-  display: flex;
-  align-items: flex-start;
-  gap: $spacing-xl;
-  flex: 1;
-}
-
-.scenarioBannerIcon {
-  flex-shrink: 0;
-  padding: $spacing-md;
-  background: rgba(255,255,255,0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.scenarioBannerTitle {
-  font-size: 1rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
-  margin-bottom: $spacing-sm;
-}
-
-.scenarioBannerText {
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.8);
-  line-height: 1.6;
-}
-
-.scenarioBannerActions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: $spacing-md;
-  flex-shrink: 0;
-}
-
-.scenarioBannerCount {
-  font-size: 0.75rem;
-  font-family: var(--font-space-mono), monospace;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.6);
-}
-
-.scenarioBannerBtn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: #fff;
-  color: #000;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
-  transition: all 0.2s;
-  border: 2px solid #fff;
-  &:hover { background: transparent; color: #fff; }
-}

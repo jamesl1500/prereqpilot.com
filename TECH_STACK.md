@@ -1,112 +1,34 @@
-# Prereq Pilot — Tech Stack
+# PrereqPilot — Tech stack
 
-Prereq Pilot is a full-stack web platform that helps students evaluate academic eligibility for programs (e.g., nursing, pre-health) by matching completed coursework against institution-defined prerequisite requirements.
+## Application
 
-This document outlines the technologies used, architectural decisions, and the rationale behind them.
+- **Next.js 16** (App Router). `proxy.ts` refreshes sessions and protects routes listed in `src/lib/routes.ts`.
+- **React 19** with the React Compiler.
+- **TypeScript 7** for type checking (`tsc`), with the TypeScript 6 package for tools that need its API.
+- **Zod 4** and **react-hook-form** for validation and forms.
 
----
+## Styling
 
-## 🏗️ Architecture Overview
+SCSS modules. Design tokens are CSS custom properties in `src/styles/base/_tokens.scss`, and shared page patterns are mixins in `src/styles/shared/_app.scss`. Fonts are Inter (text) and Space Grotesk (headings) through `next/font`; their variables are set on `<html>` so that `:root` tokens can read them. Light theme only.
 
-- **Framework:** Next.js (App Router)
-- **Language:** TypeScript
-- **Backend Style:** Serverless (API routes / Server Actions)
-- **Database:** Supabase (PostgreSQL)
-- **Authentication:** Supabase Auth
-- **Hosting:** Vercel
-- **Infrastructure Pattern:** Role-based, multi-tenant SaaS
+## Data and sign-in
 
----
+**Supabase**: PostgreSQL, Auth and Row Level Security.
 
-## 🎨 Frontend Stack
+## AI
 
-### Next.js
-- App Router for routing and layouts
-- Server Components for data fetching
-- Client Components for interactive UI
-- API routes / Server Actions for backend logic
+**Claude API** through `@anthropic-ai/sdk`.
 
-### TypeScript
-- End-to-end type safety
-- Shared types between frontend and backend
-- Reduced runtime errors and clearer contracts
+- Client and model choice: `src/lib/ai/claude.ts`
+- Advisor, recommendations and roadmaps: `src/services/ai-advisor-service.ts`
+- Transcript PDFs are sent to Claude directly; no separate PDF library
+- Program import fetches pages through an SSRF guard (`safe-fetch.ts`)
+- Per-instance hourly rate limits: `rate-limit.ts`
 
-### Styling
-- **Tailwind CSS** for utility-first styling
-- Optional: **shadcn/ui** for accessible component primitives
+## Other
 
----
-
-## 🗄️ Backend & Data Layer
-
-### Supabase
-Used as the primary backend platform:
-- PostgreSQL database
-- Authentication & session management
-- Row Level Security (RLS)
-- Storage (future: PDFs, CSV uploads)
-
-### Database Design
-Relational schema supports:
-- Students and transcripts
-- Institutions and course catalogs
-- Programs and versioned prerequisite requirements
-- Scenario simulations (what-if GPA calculations)
-- Role-based institution administration
-
----
-
-## 🔐 Authentication & Authorization
-
-- Supabase Auth (email/password + OAuth ready)
-- Row Level Security (RLS) enforces:
-  - Students only access their own data
-  - Institution admins manage only their institution content
-  - Public read access to published programs
-
----
-
-## 🔌 API & Server Logic
-
-- Implemented using Next.js API routes or Server Actions
-- Responsibilities include:
-  - GPA calculations
-  - Requirement matching
-  - Scenario simulations
-  - Program eligibility evaluation
-
----
-
-## 📦 Tooling & Dev Experience
-
-- **ESLint** – code linting
-- **Prettier** – formatting
-- **GitHub Actions** (optional) – CI/CD
-- **Jest / Playwright** (planned) – testing
-
----
-
-## 🚀 Deployment
-
-- **Frontend + API:** Vercel
-- **Database + Auth:** Supabase
-- **Environment Variables:** Managed via Vercel & Supabase dashboards
-
----
-
-## 🧠 Why This Stack?
-
-This stack was chosen for:
-- Fast iteration and MVP velocity
-- Minimal infrastructure overhead
-- Full TypeScript coverage
-- Clear upgrade path to a production SaaS platform
-
----
-
-## 🔮 Future Enhancements
-
-- Stripe billing & subscriptions
-- Background jobs (PDF exports, batch imports)
-- Course equivalency mapping between institutions
-- Advanced analytics & reporting
+- **Resend** for contact email
+- **Jest 30** and Testing Library
+- **ESLint 10**
+- **GitHub Actions** for CI
+- **Vercel** for hosting

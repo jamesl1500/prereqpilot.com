@@ -1,0 +1,36 @@
+# PrereqPilot
+
+> A planning tool for students preparing for health-professions and graduate programs: track prerequisite courses, calculate overall and science GPA, and plan the terms that remain.
+
+Prerequisite lists on this site describe what programs typically ask for. Each program sets its own requirements, so check them with the program before relying on them.
+
+## Free tools (no account needed)
+
+- [College GPA calculator](https://www.prereqpilot.com/tools/gpa-calculator)
+- [Science GPA (BCPM) calculator](https://www.prereqpilot.com/tools/science-gpa-calculator)
+- [Target GPA calculator](https://www.prereqpilot.com/tools/target-gpa-calculator)
+- [Prerequisite checker](https://www.prereqpilot.com/tools/prerequisite-checker)
+
+## Pathways
+
+- [Pre-med](https://www.prereqpilot.com/pathways/pre-med)
+- [Pre-PA](https://www.prereqpilot.com/pathways/pre-pa)
+- [Nursing](https://www.prereqpilot.com/pathways/nursing)
+- [Pre-PT](https://www.prereqpilot.com/pathways/pre-pt)
+- [Pre-pharmacy](https://www.prereqpilot.com/pathways/pre-pharmacy)
+- [Pre-dental](https://www.prereqpilot.com/pathways/pre-dental)
+- [Pre-vet](https://www.prereqpilot.com/pathways/pre-vet)
+- [Pre-OT](https://www.prereqpilot.com/pathways/pre-ot)
+
+## Guides
+
+- [How to calculate your science GPA](https://www.prereqpilot.com/guides/how-to-calculate-science-gpa)
+- [How to plan prerequisites semester by semester](https://www.prereqpilot.com/guides/plan-prerequisites-semester-by-semester)
+- [Should you retake a class?](https://www.prereqpilot.com/guides/should-you-retake-a-class)
+- [Health professions application checklist](https://www.prereqpilot.com/guides/health-professions-application-checklist)
+
+## About
+
+- [Features](https://www.prereqpilot.com/features)
+- [FAQ](https://www.prereqpilot.com/faq)
+- [For institutions](https://www.prereqpilot.com/forinstitutions)

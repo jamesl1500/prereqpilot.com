@@ -1,8 +1,13 @@
 import { createRouteHandlerClient } from '@/lib/supabase/server';
+import { generateStructured } from '@/lib/ai/claude';
 import { parseTranscriptWithAI, importTranscriptData } from '@/services/transcript-service';
 import { createMockQueryBuilder, createMockRequest } from '../utils/test-utils';
 
 jest.mock('@/lib/supabase/server');
+jest.mock('@/lib/ai/claude', () => ({
+  generateStructured: jest.fn(),
+  toAiError: (e: any) => ({ message: e.message, status: 503 }),
+}));
 
 describe('Transcript Service', () => {
   let mockSupabase: any;
@@ -27,39 +32,40 @@ describe('Transcript Service', () => {
     jest.restoreAllMocks();
   });
 
-  it('returns error when API key is missing', async () => {
-    const originalKey = process.env.OPENAI_API_KEY;
-    delete process.env.OPENAI_API_KEY;
+  const pdf = Buffer.from('%PDF-1.7');
 
-    const result = await parseTranscriptWithAI('text');
+  it('surfaces AI failures with their status', async () => {
+    (generateStructured as jest.Mock).mockRejectedValue(new Error('AI features are not configured yet.'));
 
-    expect(result).toEqual({ success: false, error: 'OpenAI API key not configured' });
-    process.env.OPENAI_API_KEY = originalKey;
+    const result = await parseTranscriptWithAI(pdf);
+
+    expect(result).toMatchObject({ success: false, error: 'AI features are not configured yet.' });
   });
 
-  it('parses transcript and fills grade values', async () => {
-    process.env.OPENAI_API_KEY = 'test-key';
+  it('sends the PDF to the model and computes grade points itself', async () => {
+    (generateStructured as jest.Mock).mockResolvedValue({
+      institution: { name: 'Test University', shortCode: 'TU', country: null },
+      courses: [
+        { title: 'Course 1', code: null, credits: 3, grade: 'A', term: 'Fall 2024' },
+        { title: 'Course 2', code: null, credits: 3, grade: 'F', term: 'Fall 2024' },
+        { title: 'Course 3', code: null, credits: 3, grade: 'W', term: 'Fall 2024' },
+      ],
+    });
 
-    global.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                institution: { name: 'Test University', shortCode: 'TU' },
-                courses: [{ title: 'Course 1', credits: 3, grade: 'A', term: 'Fall 2024' }],
-              }),
-            },
-          },
-        ],
-      }),
-    }) as any;
+    const result = await parseTranscriptWithAI(pdf);
 
-    const result = await parseTranscriptWithAI('text');
+    expect(result.data?.courses.map((c) => c.gradeValue)).toEqual([4.0, 0, undefined]);
+    const request = (generateStructured as jest.Mock).mock.calls[0][1];
+    expect(request.messages[0].content[0].source.data).toBe(pdf.toString('base64'));
+  });
 
-    expect(result.success).toBe(true);
-    expect(result.data?.courses[0].gradeValue).toBe(4.0);
+  it('rejects a document with no courses', async () => {
+    (generateStructured as jest.Mock).mockResolvedValue({
+      institution: { name: '', shortCode: '', country: null },
+      courses: [],
+    });
+
+    await expect(parseTranscriptWithAI(pdf)).resolves.toMatchObject({ error: 'No courses found in transcript' });
   });
 
   it('imports transcript data with existing institution and term', async () => {
@@ -108,5 +114,31 @@ describe('Transcript Service', () => {
 
     expect(result.success).toBe(true);
     expect(institutionsBuilder.insert).toHaveBeenCalled();
+  });
+
+  it('skips courses already saved and keeps F grades', async () => {
+    const institutionsBuilder = createMockQueryBuilder();
+    const termsBuilder = createMockQueryBuilder();
+    const coursesBuilder = createMockQueryBuilder();
+
+    institutionsBuilder.single.mockResolvedValue({ data: { id: 'inst-1' }, error: null });
+    termsBuilder.single.mockResolvedValue({ data: { id: 'term-1' }, error: null });
+    coursesBuilder.insert.mockResolvedValue({ error: null });
+    coursesBuilder.then = (resolve: any) => resolve({ data: [{ course_title: 'course 1' }], error: null });
+
+    mockSupabase.from.mockImplementation((table: string) => {
+      if (table === 'institutions') return institutionsBuilder;
+      if (table === 'terms') return termsBuilder;
+      return coursesBuilder;
+    });
+
+    const data = {
+      ...sampleData,
+      courses: [sampleData.courses[0], { title: 'Course 2', credits: 4, grade: 'F', gradeValue: 0, term: 'Fall 2024' }],
+    };
+    const result = await importTranscriptData('user-1', data as any, mockRequest as any);
+
+    expect(result.result).toMatchObject({ totalCourses: 1, skippedDuplicates: 1 });
+    expect(coursesBuilder.insert).toHaveBeenCalledWith([expect.objectContaining({ grade_value: 0 })]);
   });
 });

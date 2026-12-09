@@ -3,7 +3,7 @@
 
 .container {
   min-height: 100vh;
-  background: #f5f5f5;
+  background: var(--canvas);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,8 +16,9 @@
 }
 
 .card {
-  background: $color-white;
-  border: 2px solid $color-black;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 3rem;
   text-align: center;
 }
@@ -28,8 +29,8 @@
   justify-content: center;
   width: 100px;
   height: 100px;
-  background: #FFA500;
-  color: $color-white;
+  background: var(--warning);
+  color: var(--on-ink);
   margin-bottom: 2rem;
 
   svg {
@@ -47,7 +48,7 @@
 }
 
 .title {
-  font-family: $font-grotesk;
+  font-family: var(--font-heading);
   font-size: 2.5rem;
   font-weight: $font-weight-bold;
   margin-bottom: 1rem;
@@ -59,13 +60,14 @@
   margin-bottom: 3rem;
 
   strong {
-    color: $color-black;
+    color: var(--text);
   }
 }
 
 .statusBox {
-  background: #f5f5f5;
-  border: 2px solid $color-black;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 2rem;
   margin-bottom: 3rem;
   text-align: left;
@@ -75,25 +77,25 @@
   display: flex;
   justify-content: space-between;
   padding: 0.75rem 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--border);
 
   &:last-child {
     border-bottom: none;
   }
 
   .label {
-    font-family: $font-mono;
+    font-family: var(--font-heading);
     font-size: $font-size-sm;
     color: $color-text-muted;
   }
 
   .value {
-    font-family: $font-mono;
+    font-family: var(--font-heading);
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
 
     &.pending {
-      color: #FFA500;
+      color: var(--warning);
     }
   }
 }
@@ -104,7 +106,7 @@
 }
 
 .sectionTitle {
-  font-family: $font-grotesk;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: $font-weight-bold;
   margin-bottom: 1.5rem;
@@ -121,19 +123,21 @@
   display: flex;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: #f5f5f5;
-  border: 2px solid #ddd;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 
   .stepNumber {
     flex-shrink: 0;
     width: 40px;
     height: 40px;
-    border: 2px solid #ddd;
-    background: $color-white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: $font-mono;
+    font-family: var(--font-heading);
     font-weight: $font-weight-bold;
     color: $color-text-muted;
   }
@@ -142,7 +146,7 @@
     flex: 1;
 
     h3 {
-      font-family: $font-grotesk;
+      font-family: var(--font-body);
       font-size: $font-size-base;
       font-weight: $font-weight-semibold;
       margin-bottom: 0.25rem;
@@ -157,32 +161,32 @@
   }
 
   &.completed {
-    background: $color-white;
-    border-color: #22c55e;
+    background: var(--surface);
+    border-color: var(--success-border);
 
     .stepNumber {
-      background: #22c55e;
-      color: $color-white;
-      border-color: #22c55e;
+      background: var(--success);
+      color: var(--on-ink);
+      border-color: var(--success-border);
     }
 
     .stepContent h3 {
-      color: $color-black;
+      color: var(--text);
     }
   }
 
   &.active {
-    background: $color-white;
-    border-color: $color-black;
+    background: var(--surface);
+    border-color: var(--border);
 
     .stepNumber {
-      background: $color-black;
-      color: $color-white;
-      border-color: $color-black;
+      background: var(--accent);
+      color: var(--on-ink);
+      border-color: var(--border);
     }
 
     .stepContent h3 {
-      color: $color-black;
+      color: var(--text);
     }
   }
 }
@@ -202,10 +206,11 @@
     align-items: flex-start;
     gap: 1rem;
     padding: 1rem;
-    background: #f5f5f5;
-    border: 2px solid $color-black;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     margin-bottom: 0.75rem;
-    font-family: $font-mono;
+    font-family: var(--font-body);
     font-size: $font-size-sm;
 
     svg {
@@ -220,15 +225,16 @@
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  background: #fffbeb;
-  border: 2px solid #FFA500;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-lg);
   margin-bottom: 2rem;
-  font-family: $font-mono;
+  font-family: var(--font-body);
   font-size: $font-size-sm;
 
   svg {
     flex-shrink: 0;
-    color: #FFA500;
+    color: var(--warning);
   }
 
   strong {
@@ -238,20 +244,21 @@
 
 .supportSection {
   padding: 1.5rem;
-  background: #f5f5f5;
-  border: 2px solid $color-black;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   margin-bottom: 2rem;
   font-size: $font-size-sm;
 
   a {
-    color: $color-black;
+    color: var(--text);
     font-weight: $font-weight-semibold;
     text-decoration: none;
-    border-bottom: 2px solid $color-black;
+    border-bottom: 1px solid var(--border);
 
     &:hover {
-      background: $color-black;
-      color: $color-white;
+      background: var(--ink);
+      color: var(--on-ink);
     }
   }
 }
@@ -264,30 +271,31 @@
   button,
   a {
     padding: 1rem 2rem;
-    font-family: $font-mono;
+    font-family: var(--font-body);
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
-    border: 2px solid $color-black;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     cursor: pointer;
     text-decoration: none;
     transition: all 0.2s;
   }
 
   .homeButton {
-    background: $color-white;
-    color: $color-black;
+    background: var(--surface);
+    color: var(--text);
 
     &:hover {
-      background: #f5f5f5;
+      background: var(--surface-2);
     }
   }
 
   .refreshButton {
-    background: $color-black;
-    color: $color-white;
+    background: var(--accent);
+    color: var(--on-ink);
 
     &:hover {
-      background: #333;
+      background: var(--accent-hover);
     }
   }
 }

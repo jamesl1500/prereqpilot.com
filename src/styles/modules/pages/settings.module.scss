@@ -1,18 +1,19 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/shared/layout' as *;
 @use '@/styles/shared/forms' as *;
 @use '@/styles/shared/buttons' as *;
 
 .container {
-    @include page-container;
+  @include app.page;
 }
 
 .header {
-    @include page-header;
+  @include app.header;
 }
 
 .title {
-    @include page-title;
+  @include app.title;
 }
 
 .subtitle {
@@ -20,43 +21,16 @@
 }
 
 .tabNav {
-    display: flex;
-    gap: $spacing-lg;
-    border-bottom: 2px solid #e5e5e5;
-    margin-bottom: $spacing-2xl;
-    margin-top: $spacing-2xl;
-    flex-wrap: wrap;
+  @include app.tabs;
 }
 
 .tabButton {
-    display: flex;
-    align-items: center;
-    gap: $spacing-sm;
-    padding: $spacing-lg $spacing-xl;
-    background: transparent;
-    border: none;
-    border-bottom: 3px solid transparent;
-    color: #666;
-    font-family: var(--font-space-mono), monospace;
-    font-size: $font-size-base;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    margin-bottom: -2px;
+  @include app.tab;
 
-    svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    &:hover {
-        color: #000;
-    }
-
-    &.tabButtonActive {
-        color: #000;
-        border-bottom-color: #000;
-    }
+  &.tabButtonActive {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 .section {
@@ -105,7 +79,7 @@
     svg {
         position: absolute;
         left: 1rem;
-        color: #666;
+        color: var(--muted);
         pointer-events: none;
     }
 
@@ -151,18 +125,18 @@
 
 // Danger Zone
 .dangerSection {
-    border-color: #ff0000;
+    border-color: var(--danger-border);
 
     .sectionHeader {
-        border-bottom-color: #ff0000;
+        border-bottom-color: var(--danger-border);
 
         svg {
-            color: #ff0000;
+            color: var(--danger);
         }
     }
 
     .sectionTitle {
-        color: #ff0000;
+        color: var(--danger);
     }
 }
 
@@ -174,7 +148,7 @@
 
 .dangerText {
     font-size: $font-size-base;
-    color: #333;
+    color: var(--text);
     line-height: 1.6;
     margin: 0;
 }
@@ -189,20 +163,21 @@
     flex-direction: column;
     gap: $spacing-lg;
     padding: $spacing-xl;
-    background: #fff5f5;
-    border: 2px solid #ff0000;
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius);
 }
 
 .deleteWarning {
     font-size: $font-size-base;
-    color: #ff0000;
+    color: var(--danger);
     font-weight: 700;
     margin: 0;
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
 
     strong {
-        background: #ff0000;
-        color: #fff;
+        background: var(--danger);
+        color: var(--on-ink);
         padding: 0.25rem 0.5rem;
     }
 }

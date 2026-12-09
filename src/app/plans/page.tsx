@@ -34,7 +34,7 @@ export default async function PlansPage() {
   // Fetch available programs
   const { data: programs } = await supabase
     .from('program_requirements')
-    .select('id, name, institution')
+    .select('id, name')
     .order('name');
 
   return (

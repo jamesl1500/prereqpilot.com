@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Upload, FileText, Loader, CheckCircle, AlertCircle, X } from 'lucide-react';
+import axios from 'axios';
 import styles from '@/styles/modules/components/transcript-upload.module.scss';
 
 interface TranscriptUploadProps {
@@ -19,6 +20,7 @@ interface ImportResult {
   }>;
   totalCourses: number;
   totalCredits: number;
+  skippedDuplicates?: number;
 }
 
 export default function TranscriptUpload({ onImportComplete }: TranscriptUploadProps) {
@@ -28,6 +30,7 @@ export default function TranscriptUpload({ onImportComplete }: TranscriptUploadP
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
   const [result, setResult] = useState<ImportResult | null>(null);
+  const [insights, setInsights] = useState<string | null>(null);
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -77,25 +80,27 @@ export default function TranscriptUpload({ onImportComplete }: TranscriptUploadP
 
       // Upload and process
       setProgress('Analyzing document with AI...');
-      const response = await fetch('/api/transcripts/parse', {
-        method: 'POST',
-        body: formData,
+      const response = await axios.post('/api/transcripts/parse', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
       });
-      if (!response.ok) {
-        const json = await response.json();
+      const json = response.data;
+      if (!json.success) {
         throw new Error(json.error || 'Failed to upload transcript');
       }
-      const json = await response.json();
 
       setProgress('Importing data to your account...');
       setResult(json.result);
+      setInsights(json.insights || null);
       setProgress('Import complete!');
       setTimeout(() => {
         onImportComplete();
       }, 2000);
     } catch (err) {
       console.error('Upload error:', err);
-      setError(err instanceof Error ? err.message : 'An unexpected error occurred');
+      const msg = axios.isAxiosError(err) && err.response?.data?.error
+        ? err.response.data.error
+        : err instanceof Error ? err.message : 'An unexpected error occurred';
+      setError(msg);
       setProgress('');
     } finally {
       setIsProcessing(false);
@@ -107,6 +112,7 @@ export default function TranscriptUpload({ onImportComplete }: TranscriptUploadP
     setError('');
     setProgress('');
     setResult(null);
+    setInsights(null);
   };
 
   return (
@@ -144,7 +150,7 @@ export default function TranscriptUpload({ onImportComplete }: TranscriptUploadP
             />
             Browse Files
           </label>
-          <p className={styles.hint}>Supports PDF files up to 10MB</p>
+          <p className={styles.hint}>Supports PDF files up to 4MB</p>
         </div>
       )}
 
@@ -198,7 +204,7 @@ export default function TranscriptUpload({ onImportComplete }: TranscriptUploadP
             <div>
               <h4 className={styles.successTitle}>Import Successful!</h4>
               <p className={styles.successSubtitle}>
-                Your transcript has been processed and imported
+                Your transcript has been processed and imported. Spot-check grades and credits under Classes.
               </p>
             </div>
           </div>
@@ -225,6 +231,19 @@ export default function TranscriptUpload({ onImportComplete }: TranscriptUploadP
               <span className={styles.resultValue}>{result.totalCredits.toFixed(1)}</span>
             </div>
           </div>
+
+          {!!result.skippedDuplicates && (
+            <p className={styles.skipped}>
+              {result.skippedDuplicates} course{result.skippedDuplicates === 1 ? ' was' : 's were'} already saved and left unchanged.
+            </p>
+          )}
+
+          {insights && (
+            <div className={styles.aiInsights}>
+              <strong>AI Insights</strong>
+              <p>{insights}</p>
+            </div>
+          )}
 
           <button onClick={handleReset} className={styles.importAnotherButton}>
             Import Another Transcript

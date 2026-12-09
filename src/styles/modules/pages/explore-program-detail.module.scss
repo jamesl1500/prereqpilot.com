@@ -1,0 +1,162 @@
+@use '../../abstracts/variables' as *;
+
+.container {
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+}
+
+.headerContent {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+  color: $color-text-light;
+  text-decoration: none;
+  margin-bottom: 1rem;
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  margin: 0 0 0.5rem;
+}
+
+.institution {
+  font-family: var(--font-body);
+  font-size: $font-size-lg;
+  color: $color-text-light;
+  margin: 0;
+}
+
+.body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: $font-size-base;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.statValue {
+  font-family: var(--font-heading);
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  color: $color-text-light;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  margin: 0 0 1rem;
+}
+
+.courseList {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.courseItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.courseMeta {
+  font-family: var(--font-body);
+  font-size: $font-size-xs;
+  color: $color-text-light;
+  white-space: nowrap;
+}
+
+.cta {
+  text-align: center;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  p {
+    font-family: var(--font-body);
+    font-size: $font-size-lg;
+    margin: 0 0 1rem;
+  }
+}
+
+.primaryButton {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: $font-weight-semibold;
+  background: var(--accent);
+  color: var(--on-ink);
+  padding: 0.85rem 2rem;
+  text-decoration: none;
+  margin-right: 1rem;
+
+  &:hover {
+    background: $color-primary;
+  }
+
+  border-radius: var(--radius)
+}
+
+.secondaryLink {
+  font-family: var(--font-body);
+  font-size: $font-size-sm;
+  color: $color-text-light;
+  text-decoration: underline;
+}

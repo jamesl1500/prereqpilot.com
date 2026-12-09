@@ -60,7 +60,7 @@ export default function GlobalError({
               border: '2px solid #000',
             }}>
               <PenTool size={24} strokeWidth={2} />
-              <span>PREREQPILOT</span>
+              <span>PrereqPilot</span>
             </Link>
           </div>
         </header>

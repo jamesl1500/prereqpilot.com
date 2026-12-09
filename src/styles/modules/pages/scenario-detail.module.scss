@@ -1,14 +1,15 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout';
 @use '@/styles/shared/buttons';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 .header {
-  @include layout.page-header;
+  @include app.header;
 }
 
 .backButton {
@@ -17,15 +18,14 @@
 }
 
 .title {
-  @include layout.page-title;
-  margin: 0 0 0.5rem 0;
+  @include app.title;
 }
 
 .description {
   font-size: 1rem;
-  color: #666;
+  color: var(--muted);
   margin: 0;
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-body);
 }
 
 .gpaComparison {
@@ -35,58 +35,58 @@
   gap: 3rem;
   margin: 2rem 0;
   padding: 2.5rem;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .gpaCard {
   text-align: center;
   padding: 2rem;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   min-width: 240px;
   
   &.projected {
-    background: #000;
-    color: #fff;
+    background: var(--ink);
+    color: var(--on-ink);
   }
 }
 
 .gpaLabel {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 700;
-  color: #666;
+  color: var(--muted);
   margin-bottom: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 
   .projected & {
-    color: #fff;
+    color: var(--on-ink);
   }
 }
 
 .gpaValue {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 3rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
 
   .projected & {
-    color: #fff;
+    color: var(--on-ink);
   }
 }
 
 .gpaChange {
   margin-top: 1rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 700;
   color: #4ade80;
 }
 
 .gpaArrow {
-  color: #000;
+  color: var(--text);
 }
 
 .actions {
@@ -96,40 +96,15 @@
 }
 
 .tabs {
-  display: flex;
-  gap: 0;
-  border: 2px solid #000;
-  background: #fff;
-  margin: 2rem 0 0 0;
-  overflow: hidden;
+  @include app.tabs;
 }
 
 .tab {
-  flex: 1;
-  padding: 1rem 2rem;
-  background: #fff;
-  color: #000;
-  border: none;
-  border-right: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
-  font-weight: 700;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: all 0.2s;
+  @include app.tab;
 
-  &:last-child {
-    border-right: none;
-  }
-  
-  &:hover {
-    background: #f5f5f5;
-  }
-  
   &.activeTab {
-    background: #000;
-    color: #fff;
+    border-bottom-color: var(--accent);
+    color: var(--accent);
   }
 }
 
@@ -138,31 +113,28 @@
   align-items: center;
   gap: 0.5rem;
   padding: 1rem 2rem;
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.2s;
   
   &:hover:not(:disabled) {
-    box-shadow: 8px 8px 0 #000;
-    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow-md);
   }
 
   &:active:not(:disabled) {
-    box-shadow: 4px 4px 0 #000;
-    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-md);
   }
   
   &:disabled {
-    background: #ccc;
-    border-color: #ccc;
-    color: #666;
+    background: var(--surface-3);
+    border-color: var(--border);
+    color: var(--muted);
     cursor: not-allowed;
   }
 }
@@ -172,27 +144,24 @@
   align-items: center;
   gap: 0.5rem;
   padding: 1rem 2rem;
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.2s;
   
   &:hover {
-    background: #000 !important;
-    color: #fff;
-    box-shadow: 8px 8px 0 #000;
-    transform: translate(-4px, -4px);
+    background: var(--accent) !important;
+    color: var(--on-ink);
+    box-shadow: var(--shadow-md);
   }
 
   &:active {
-    box-shadow: 4px 4px 0 #000;
-    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -201,31 +170,30 @@
 }
 
 .sectionTitle {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--text);
 }
 
 .emptyCourses {
   text-align: center;
   padding: 3rem;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   
   p {
     margin-bottom: 1.5rem;
-    color: #666;
-    font-family: var(--font-space-grotesk), sans-serif;
+    color: var(--muted);
+    font-family: var(--font-body);
   }
 }
 
 .coursesTable {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
@@ -234,17 +202,15 @@
   grid-template-columns: 60px 1fr 120px 120px 180px;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background: #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--surface-2);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.75rem;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  border-bottom: 2px solid #000;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
 
   > div {
-    color: #fff;
+    color: var(--muted);
   }
 }
 
@@ -253,12 +219,12 @@
   grid-template-columns: 60px 1fr 120px 120px 180px;
   gap: 1rem;
   padding: 1.5rem;
-  border-bottom: 2px solid #000;
+  border-bottom: 1px solid var(--border);
   transition: all 0.2s;
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-body);
   
   &:hover {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
   
   &:last-child {
@@ -266,17 +232,17 @@
   }
   
   &.overridden {
-    background: #fef3c7;
-    border-left: 4px solid #f59e0b;
+    background: var(--warning-bg);
+    border-left: 3px solid var(--warning-border);
     
     &:hover {
-      background: #fde68a;
+      background: var(--warning-border);
     }
   }
   
   &.hypothetical {
-    background: #e0f2fe;
-    border-left: 4px solid #0ea5e9;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
     
     &:hover {
       background: #bae6fd;
@@ -293,7 +259,8 @@
     width: 20px;
     height: 20px;
     cursor: pointer;
-    border: 2px solid #000;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
   }
 }
 
@@ -305,34 +272,32 @@
 
 .courseTitle {
   font-weight: 600;
-  color: #000;
-  font-family: var(--font-space-grotesk), sans-serif;
+  color: var(--text);
+  font-family: var(--font-heading);
 }
 
 .courseCode {
-  color: #000;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  font-family: var(--font-body);
   font-weight: 700;
   margin-right: 0.5rem;
-  text-transform: uppercase;
 }
 
 .courseInstitution {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .hypotheticalBadge {
   display: inline-block;
-  background: #0ea5e9;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-ink);
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   margin-right: 0.5rem;
-  text-transform: uppercase;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
 }
 
 .creditsCol,
@@ -340,27 +305,27 @@
 .projectedCol {
   display: flex;
   align-items: center;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 700;
-  color: #000;
+  color: var(--text);
 }
 
 .simulatedGrade {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  color: #f59e0b;
+  color: var(--warning);
   font-weight: 700;
 }
 
 .changeIndicator {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
   font-weight: 400;
 }
 
 .noChange {
-  color: #ccc;
+  color: var(--subtle);
 }
 
 // Program Requirements Section
@@ -371,20 +336,19 @@
 
 // GPA Requirements Section
 .gpaRequirementsSection {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
 
 .gpaRequirementsTitle {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 700;
   margin: 0 0 1rem 0;
-  color: #000;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--text);
 }
 
 .gpaRequirementsList {
@@ -397,11 +361,11 @@
 }
 
 .gpaRequirementsList li {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 1rem;
-  color: #333;
-  background: #f5f5f5;
-  border: 1px solid #000;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   padding: 0.75rem 1.25rem;
   border-radius: 6px;
   margin-bottom: 0.5rem;
@@ -410,16 +374,15 @@
 
 .programSelector {
   margin-bottom: 1.5rem;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1.5rem;
 
   label {
     display: block;
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
     font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin-bottom: 0.5rem;
   }
 }
@@ -427,22 +390,24 @@
 .programSelect {
   width: 100%;
   padding: 0.75rem;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
-  color: #000;
+  color: var(--text);
 
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--focus-ring);
   }
 }
 
 .progressSection {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -452,50 +417,52 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-weight: 700;
 }
 
 .progressPercentage {
   font-size: 1.5rem;
-  color: #000;
+  color: var(--text);
 }
 
 .progressBar {
   height: 20px;
-  background: #f5f5f5;
-  border: 2px solid #000;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
 .progressFill {
   height: 100%;
-  background: #000;
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 
 .progressText {
   margin-top: 0.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .categoryBlock {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   margin-bottom: 1.5rem;
   overflow: hidden;
 }
 
 .categoryTitle {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 700;
   margin: 0;
   padding: 1rem 1.5rem;
-  background: #f5f5f5;
-  border-bottom: 2px solid #000;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
 }
 
 .requirementsList {
@@ -507,7 +474,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--border);
   gap: 2rem;
 
   &:last-child {
@@ -515,7 +482,7 @@
   }
 
   &:hover {
-    background: #fafafa;
+    background: var(--surface-2);
   }
 }
 
@@ -524,27 +491,27 @@
 }
 
 .requirementTitle {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
   margin: 0 0 0.5rem 0;
-  color: #000;
+  color: var(--text);
 }
 
 .requirementMeta {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
   margin-bottom: 0.5rem;
 }
 
 .requirementDescription {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #666;
+  color: var(--muted);
   margin: 0.5rem 0 0 0;
 }
 
@@ -560,15 +527,15 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 0.875rem;
 }
 
 .completedStatus {
-  color: #16a34a;
+  color: var(--success);
 
   .checkIcon {
-    color: #16a34a;
+    color: var(--success);
   }
 }
 
@@ -580,14 +547,14 @@
 
 .matchedCourse {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .inProgressStatus {
-  color: #dc2626;
+  color: var(--danger);
 
   .xIcon {
-    color: #dc2626;
+    color: var(--danger);
   }
 }
 
@@ -596,19 +563,19 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
   cursor: pointer;
   transition: all 0.2s;
 
   &:hover {
-    background: #000;
-    color: #fff;
+    background: var(--accent);
+    color: var(--on-ink);
   }
 }
 
@@ -616,23 +583,19 @@
 .optionalBadge {
   display: inline-block;
   padding: 0.25rem 0.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   border: 1px solid;
 }
 
 .requiredBadge {
-  background: #000;
-  color: #fff;
-  border-color: #000;
+  @include app.pill;
 }
 
 .optionalBadge {
-  background: #fff;
-  color: #000;
-  border-color: #000;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
 }
 
 // Modal styles
@@ -651,40 +614,41 @@
 }
 
 .modal {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   max-width: 600px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-md);
 }
 
 .modalTitle {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0;
   padding: 1.5rem;
-  border-bottom: 2px solid #000;
-  background: #f5f5f5;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
 }
 
 .requiredCourseInfo {
   padding: 1.5rem;
-  border-bottom: 2px solid #e5e5e5;
+  border-bottom: 1px solid var(--border);
 
   h3 {
-    font-family: var(--font-space-grotesk), sans-serif;
+    font-family: var(--font-body);
     font-size: 1.125rem;
     font-weight: 600;
     margin: 0 0 0.5rem 0;
   }
 
   p {
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
     font-size: 0.875rem;
-    color: #666;
+    color: var(--muted);
     margin: 0.25rem 0;
   }
 }
@@ -698,28 +662,27 @@
 
   label {
     display: block;
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
     font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin-bottom: 0.5rem;
-    color: #000;
+    color: var(--text);
   }
 }
 
 .courseSelect {
   width: 100%;
   padding: 0.75rem;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.875rem;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
-  color: #000;
+  color: var(--text);
 
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--focus-ring);
   }
 }
 
@@ -735,7 +698,7 @@
   }
 
   span {
-    font-family: var(--font-space-grotesk), sans-serif;
+    font-family: var(--font-body);
     font-size: 0.875rem;
     text-transform: none;
     letter-spacing: normal;
@@ -748,17 +711,17 @@
   justify-content: flex-end;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 2px solid #e5e5e5;
+  border-top: 1px solid var(--border);
 }
 
 .cancelButton,
 .submitButton {
   padding: 0.75rem 1.5rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 700;
-  text-transform: uppercase;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: all 0.2s;
 
@@ -769,29 +732,29 @@
 }
 
 .cancelButton {
-  background: #fff;
-  color: #000;
+  background: var(--surface);
+  color: var(--text);
 
   &:hover:not(:disabled) {
-    background: #f5f5f5;
+    background: var(--surface-2);
   }
 }
 
 .submitButton {
-  background: #000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-ink);
 
   &:hover:not(:disabled) {
-    background: #333;
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
-    transform: translateY(-2px);
+    background: var(--accent-hover);
+    box-shadow: var(--shadow-md);
   }
 }
 
 // Hypothetical Courses Section
 .hypotheticalSection {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 2rem;
   margin-top: 2rem;
 }
@@ -802,14 +765,14 @@
   align-items: center;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #000;
+  border-bottom: 1px solid var(--border);
 }
 
 .emptyState {
   text-align: center;
   padding: 4rem 2rem;
-  color: #666;
-  font-family: var(--font-space-grotesk), sans-serif;
+  color: var(--muted);
+  font-family: var(--font-heading);
 
   p {
     margin: 0;
@@ -824,8 +787,9 @@
 }
 
 .hypotheticalCard {
-  background: #e0f2fe;
-  border: 2px solid #0ea5e9;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -833,8 +797,7 @@
   transition: all 0.2s;
 
   &:hover {
-    box-shadow: 4px 4px 0 rgba(14, 165, 233, 0.2);
-    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -851,10 +814,10 @@
 }
 
 .cardTitle {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin: 0;
   flex: 1;
 }
@@ -871,65 +834,85 @@
   align-items: center;
   padding: 0.5rem;
   background: rgba(255, 255, 255, 0.5);
-  border-left: 3px solid #0ea5e9;
+  border-left: 3px solid var(--accent);
 }
 
 .detailLabel {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #666;
+  color: var(--muted);
   font-weight: 700;
 }
 
 .detailValue {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 0.875rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
 }
 
 .cardActions {
   display: flex;
   gap: 0.75rem;
   padding-top: 1rem;
-  border-top: 2px solid #0ea5e9;
+  border-top: 1px solid var(--accent);
 }
 
 .editButton,
 .deleteButton {
   flex: 1;
   padding: 0.5rem 1rem;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   cursor: pointer;
   transition: all 0.2s;
 
   &:hover {
-    transform: translateY(-2px);
   }
 }
 
 .editButton {
-  background: #fff;
-  color: #000;
+  background: var(--surface);
+  color: var(--text);
 
   &:hover {
-    background: #f0f0f0;
+    background: var(--surface-2);
   }
 }
 
 .deleteButton {
-  background: #dc2626;
-  color: #fff;
-  border-color: #dc2626;
+  background: var(--danger);
+  color: var(--on-ink);
+  border-color: var(--danger-border);
 
   &:hover {
-    background: #b91c1c;
-    border-color: #b91c1c;
+    background: var(--danger);
+    border-color: var(--danger-border);
+  }
+}
+
+.gpaCard.projected {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+
+  * {
+    color: var(--text);
+  }
+}
+
+@media (max-width: 640px) {
+  .gpaComparison {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .gpaCard {
+    width: 100%;
+    min-width: 0;
+    padding: 1.25rem;
   }
 }

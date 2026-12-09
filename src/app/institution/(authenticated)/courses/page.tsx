@@ -25,7 +25,7 @@ export default async function Page() {
     .single();
 
   if (!userInstitution) {
-    redirect('/institution/setup');
+    redirect('/institution/signup');
   }
 
   // Get institution details
@@ -36,7 +36,7 @@ export default async function Page() {
     .single();
 
   if (!institution) {
-    redirect('/institution/setup');
+    redirect('/institution/signup');
   }
 
   // Get courses for this institution

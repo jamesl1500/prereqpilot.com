@@ -273,10 +273,10 @@ export default function TranscriptPage({ takenCourses, institutions }: Transcrip
                         )}
                       </td>
                       <td className={styles.actionsCell}>
-                        <Link href={`/courses/${course.id}`} className={styles.viewLink}>
+                        <Link href={`/classes/${course.id}`} className={styles.viewLink}>
                           <Eye size={16} />
                         </Link>
-                        <Link href={`/courses/${course.id}/edit`} className={styles.editLink}>
+                        <Link href={`/classes/${course.id}/edit`} className={styles.editLink}>
                           <Pencil size={16} />
                         </Link>
                       </td>

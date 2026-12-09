@@ -1,29 +1,19 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout' as *;
 @use '@/styles/shared/buttons' as *;
 
 .container {
-  @include page-container;
+  @include app.page;
 }
 
 .header {
-  @include flex-between;
-  margin-bottom: $spacing-3xl;
-  background: #fff;
-  border: 2px solid #000;
-  padding: $spacing-xl;
-  
-  @include mobile {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: $spacing-lg;
-  }
+  @include app.header;
 }
 
 .title {
-  @include page-title;
-  margin-bottom: $spacing-xs;
+  @include app.title;
 }
 
 .subtitle {
@@ -37,29 +27,28 @@
 .comingSoon {
   text-align: center;
   padding: $spacing-3xl * 2;
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .icon {
   font-size: 6rem;
   margin-bottom: $spacing-xl;
-  color: #666;
+  color: var(--muted);
 }
 
 .comingSoonTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-lg;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .comingSoonText {
   font-size: $font-size-base;
-  color: #333;
+  color: var(--text);
   max-width: 600px;
   margin: 0 auto $spacing-xl;
   line-height: 1.6;
@@ -90,14 +79,12 @@
 .sectionTitle {
   font-size: 1.25rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin: 0;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .sectionSubtitle {
-  color: #555;
+  color: var(--muted);
   margin: $spacing-xs 0 0;
   font-size: $font-size-sm;
 }
@@ -116,19 +103,19 @@
 
 .searchInput,
 .select {
-  border: 2px solid #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: $spacing-sm $spacing-md;
   font-size: $font-size-sm;
   font-weight: 600;
-  font-family: var(--font-space-mono), monospace;
-  background: #fff;
+  font-family: var(--font-body);
+  background: var(--surface);
   transition: box-shadow 0.15s ease, transform 0.15s ease;
-  color: #000;
+  color: var(--text);
 
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 #000;
-    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -141,45 +128,44 @@
 }
 
 .emptyState {
-  border: 2px dashed #000;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-2xl;
   text-align: center;
-  background: #fff;
-  color: #555;
+  background: var(--surface);
+  color: var(--muted);
   font-weight: 600;
 }
 
 .programCard {
-  background: #fff;
-  border: 2px solid #000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: $spacing-xl;
   transition: all 0.2s ease;
   
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 #000;
+    box-shadow: var(--shadow-md);
   }
 }
 
 .programHeader {
   margin-bottom: $spacing-lg;
   padding-bottom: $spacing-lg;
-  border-bottom: 2px solid #000;
+  border-bottom: 1px solid var(--border);
 }
 
 .programName {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #000;
+  color: var(--text);
   margin-bottom: $spacing-sm;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
 }
 
 .programInstitution {
   font-size: $font-size-sm;
-  color: #666;
+  color: var(--muted);
   font-weight: 600;
 }
 
@@ -198,15 +184,15 @@
 
 .detailLabel {
   font-size: $font-size-sm;
-  color: #666;
+  color: var(--muted);
   font-weight: 600;
 }
 
 .detailValue {
   font-size: $font-size-base;
   font-weight: 700;
-  color: #000;
-  font-family: var(--font-space-mono), monospace;
+  color: var(--text);
+  font-family: var(--font-heading);
 }
 
 .cardActions {
@@ -216,40 +202,37 @@
 
 .primaryAction {
   padding: $spacing-sm $spacing-lg;
-  background: #000;
-  color: #fff;
-  border: 2px solid #000;
+  background: var(--accent);
+  color: var(--on-ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   flex: 1;
   font-size: $font-size-sm;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   cursor: pointer;
   transition: all 0.2s ease;
   
   &:hover:not(:disabled) {
-    background: #1f1f1f;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 #666;
+    background: var(--accent-hover);
+    box-shadow: var(--shadow-md);
   }
 }
 
 .secondaryAction {
   padding: $spacing-sm $spacing-lg;
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: $font-size-sm;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   cursor: pointer;
   transition: all 0.2s ease;
   
   &:hover:not(:disabled) {
-    background: #f5f5f5;
-    color: #000;
+    background: var(--surface-2);
+    color: var(--text);
   }
 }

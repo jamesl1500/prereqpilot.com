@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import styles from '@/styles/modules/components/public-header.module.scss';
 
 import type { User } from '@supabase/supabase-js';
@@ -11,133 +12,121 @@ interface PublicHeaderProps {
   user?: User | null;
 }
 
+const PRIMARY_LINKS = [
+  { href: '/features', label: 'Features' },
+  { href: '/tools', label: 'Free tools' },
+  { href: '/pathways', label: 'Pathways' },
+  { href: '/guides', label: 'Guides' },
+];
+
+const RESOURCE_LINKS = [
+  { href: '/explore-programs', label: 'Explore programs' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/forinstitutions', label: 'For institutions' },
+  { href: '/about', label: 'About' },
+  { href: '/help', label: 'Help' },
+  { href: '/contact', label: 'Contact' },
+];
+
 export default function PublicHeader({ user }: PublicHeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+  const resourcesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (resourcesRef.current && !resourcesRef.current.contains(event.target as Node)) {
+        setResourcesOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const close = () => {
+    setMobileOpen(false);
+    setResourcesOpen(false);
+  };
+
+  const account = user ? (
+    <>
+      <Link href="/dashboard" className={styles.dashboardButton} onClick={close}>
+        Dashboard
+      </Link>
+      <form action="/auth/signout" method="post">
+        <button type="submit" className={styles.signOutButton}>
+          Sign Out
+        </button>
+      </form>
+    </>
+  ) : (
+    <>
+      <Link href="/login" className={styles.signInLink} onClick={close}>
+        Sign In
+      </Link>
+      <Link href="/signup" className={styles.signupButton} onClick={close}>
+        Get Started
+      </Link>
+    </>
+  );
 
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        {/* Logo */}
         <Link href="/" className={styles.logo}>
-          <Image
-            src="/primary_logo.png"
-            alt="PrereqPilot Logo"
-            width={32}
-            height={32}
-            className={styles.logoImage}
-          />
-          <span>PREREQPILOT</span>
+          <Image src="/primary_logo.png" alt="" width={32} height={32} className={styles.logoImage} />
+          <span>PrereqPilot</span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className={styles.nav}>
-          <Link href="/features" className={styles.navLink}>
-            Features
-          </Link>
-          <Link href="/about" className={styles.navLink}>
-            About
-          </Link>
-          <Link href="/help" className={styles.navLink}>
-            Help
-          </Link>
-          <Link href="/contact" className={styles.navLink}>
-            Contact
-          </Link>
+        <nav className={styles.nav} aria-label="Main">
+          {PRIMARY_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className={styles.navLink}>
+              {link.label}
+            </Link>
+          ))}
+          <div className={styles.navDropdown} ref={resourcesRef}>
+            <button
+              type="button"
+              className={styles.navDropdownToggle}
+              onClick={() => setResourcesOpen((prev) => !prev)}
+              aria-expanded={resourcesOpen}
+            >
+              Resources
+              <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {resourcesOpen && (
+              <div className={styles.navDropdownMenu}>
+                {RESOURCE_LINKS.map((link) => (
+                  <Link key={link.href} href={link.href} className={styles.navDropdownLink} onClick={close}>
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
-        {/* Auth Buttons */}
-        <div className={styles.actions}>
-          {user ? (
-            <div className={styles.actionsInner}>
-              <Link href="/dashboard" className={styles.dashboardButton}>
-                Dashboard
-              </Link>
-              <form action="/auth/signout" method="post">
-                <button type="submit" className={styles.signOutButton}>
-                  Sign Out
-                </button>
-              </form>
-            </div>
-          ) : (
-            <>
-              <Link href="/signup" className={styles.signupButton}>
-                Get Started
-              </Link>
-            </>
-          )}
-        </div>
+        <div className={styles.actions}>{account}</div>
 
-        {/* Mobile Menu Button */}
         <button
+          type="button"
           className={styles.mobileMenuButton}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          onClick={() => setMobileOpen((open) => !open)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
-          <span className={styles.hamburger}></span>
-          <span className={styles.hamburger}></span>
-          <span className={styles.hamburger}></span>
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
+      {mobileOpen && (
         <div className={styles.mobileMenu}>
-          <Link
-            href="/features"
-            className={styles.mobileNavLink}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Features
-          </Link>
-          <Link
-            href="/about"
-            className={styles.mobileNavLink}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            About
-          </Link>
-          <Link
-            href="/help"
-            className={styles.mobileNavLink}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Help
-          </Link>
-
-          <div className={styles.mobileDivider}></div>
-          {user ? (
-            <>
-              <Link
-                href="/dashboard"
-                className={styles.mobileNavLink}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Dashboard
-              </Link>
-              <form action="/auth/signout" method="post">
-                <button type="submit" className={styles.mobileSignOutButton}>
-                  Sign Out
-                </button>
-              </form>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className={styles.mobileNavLink}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/signup"
-                className={styles.mobileSignupButton}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Get Started
-              </Link>
-            </>
-          )}
+          {[...PRIMARY_LINKS, { href: '/demo', label: 'Try the demo' }, ...RESOURCE_LINKS].map((link) => (
+            <Link key={link.href} href={link.href} className={styles.mobileNavLink} onClick={close}>
+              {link.label}
+            </Link>
+          ))}
+          <div className={styles.mobileActions}>{account}</div>
         </div>
       )}
     </header>

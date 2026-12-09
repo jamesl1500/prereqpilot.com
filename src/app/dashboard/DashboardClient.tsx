@@ -2,11 +2,15 @@
 
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, GraduationCap, Calendar, TrendingUp, LibraryBig, School2, Target, Sparkles } from 'lucide-react';
+import { CalendarRange, Download, FileUp, GraduationCap, Route, Sparkles } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import OnboardingModal from '@/components/onboarding/OnboardingModal';
 import ProgramMatchWidget from '@/components/shared/ProgramMatchWidget';
 import GPAProjector from '@/components/shared/GPAProjector';
+import AIRecommendationsCard from '@/components/shared/AIRecommendationsCard';
+import GuestImportBanner from '@/components/shared/GuestImportBanner';
+import { downloadCsv, toCsv } from '@/lib/csv';
+import { Application, describeDeadline } from '@/services/application-service';
 import styles from '@/styles/modules/pages/dashboard.module.scss';
 
 interface DashboardStats {
@@ -15,6 +19,7 @@ interface DashboardStats {
   totalTerms: number;
   overallGPA: number | null;
   prereqGPA: number | null;
+  scienceGPA: number | null;
 }
 
 interface OnboardingData {
@@ -54,148 +59,144 @@ interface DashboardClientProps {
   programs: Program[];
   takenCourses: TakenCourse[];
   scenarioCount: number;
+  deadlines: Application[];
+  today: string;
 }
 
-export default function DashboardClient({ user, stats, onboarding, programs, takenCourses, scenarioCount }: DashboardClientProps) {
+const NEXT_STEPS = [
+  { href: '/transcript', icon: FileUp, title: 'Import a transcript', text: 'Add courses from a PDF' },
+  { href: '/roadmap', icon: Route, title: 'Build your roadmap', text: 'Schedule what is missing' },
+  { href: '/applications', icon: GraduationCap, title: 'Track applications', text: 'Deadlines and checklists' },
+  { href: '/plans', icon: CalendarRange, title: 'Academic plans', text: 'Semester-by-semester view' },
+];
+
+export default function DashboardClient({
+  user,
+  stats,
+  onboarding,
+  programs,
+  takenCourses,
+  scenarioCount,
+  deadlines,
+  today,
+}: DashboardClientProps) {
   const router = useRouter();
   const showOnboarding = !!(onboarding && !onboarding.onboarding_completed);
 
-  const handleOnboardingComplete = () => {
-    router.refresh();
-  };
+  const tiles = [
+    { label: 'Overall GPA', value: stats.overallGPA ? Number(stats.overallGPA).toFixed(2) : '–', hint: 'All graded courses' },
+    { label: 'Science GPA', value: stats.scienceGPA === null ? '–' : stats.scienceGPA.toFixed(2), hint: 'Estimated from titles' },
+    { label: 'Credits', value: stats.totalCredits.toFixed(1), hint: `${stats.totalTerms} term${stats.totalTerms === 1 ? '' : 's'}` },
+    { label: 'Courses', value: String(stats.totalCourses), hint: 'On your record' },
+  ];
+
+  const exportCourses = () =>
+    downloadCsv(
+      'courses.csv',
+      toCsv(
+        ['Course', 'Credits', 'Grade points'],
+        takenCourses.map((c) => [c.course_title, Number(c.credits), c.grade_value ?? ''])
+      )
+    );
 
   return (
     <div className={styles.container}>
-      <main className={styles.main}>
-        <div className={styles.welcome}>
-          <h2 className={styles.welcomeTitle}>
-            Welcome back, {user.user_metadata?.name?.split(' ')[0] || 'Student'}!
-          </h2>
-          <p className={styles.welcomeSubtitle}>
-            Track your academic progress and plan your course journey
-          </p>
-        </div>
-
-        {/* Stats Grid */}
-        <div className={styles.statsGrid}>
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}><BookOpen size={32} strokeWidth={2.5} /></div>
-            <div className={styles.statContent}>
-              <p className={styles.statLabel}>Courses Taken</p>
-              <p className={styles.statValue}>{stats.totalCourses}</p>
-            </div>
+      <div className={styles.main}>
+        <header className={styles.welcome}>
+          <div>
+            <h1 className={styles.welcomeTitle}>
+              Welcome back, {user.user_metadata?.name?.split(' ')[0] || 'Student'}
+            </h1>
+            <p className={styles.welcomeSubtitle}>Here is where you stand today.</p>
           </div>
-
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}><GraduationCap size={32} strokeWidth={2.5} /></div>
-            <div className={styles.statContent}>
-              <p className={styles.statLabel}>Total Credits</p>
-              <p className={styles.statValue}>{stats.totalCredits.toFixed(1)}</p>
-            </div>
-          </div>
-
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}><Calendar size={32} strokeWidth={2.5} /></div>
-            <div className={styles.statContent}>
-              <p className={styles.statLabel}>Terms</p>
-              <p className={styles.statValue}>{stats.totalTerms}</p>
-            </div>
-          </div>
-
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}><TrendingUp size={32} strokeWidth={2.5} /></div>
-            <div className={styles.statContent}>
-              <p className={styles.statLabel}>Overall GPA</p>
-              <p className={styles.statValue}>
-                {stats.overallGPA ? stats.overallGPA.toFixed(2) : 'N/A'}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Program Match Widget */}
-        <ProgramMatchWidget
-          programs={programs}
-          takenCourses={takenCourses}
-          overallGPA={stats.overallGPA}
-        />
-
-        {/* GPA Projector */}
-        {stats.totalCourses > 0 && (
-          <GPAProjector
-            currentCourses={takenCourses}
-            currentGPA={stats.overallGPA}
-          />
-        )}
-
-        {/* What-If Scenarios Feature Banner */}
-        <div className={styles.scenarioBanner}>
-          <div className={styles.scenarioBannerContent}>
-            <div className={styles.scenarioBannerIcon}>
-              <Sparkles size={32} strokeWidth={2} />
-            </div>
-            <div>
-              <h3 className={styles.scenarioBannerTitle}>Simulate Your Academic Future</h3>
-              <p className={styles.scenarioBannerText}>
-                What if you retook that class? What if you added a minor?
-                What-If Scenarios let you model different course paths and see the GPA impact
-                before you commit.
-              </p>
-            </div>
-          </div>
-          <div className={styles.scenarioBannerActions}>
-            {scenarioCount > 0 && (
-              <span className={styles.scenarioBannerCount}>{scenarioCount} scenario{scenarioCount !== 1 ? 's' : ''}</span>
+          <div className={styles.headerActions}>
+            {takenCourses.length > 0 && (
+              <button type="button" className={styles.secondaryAction} onClick={exportCourses}>
+                <Download size={16} aria-hidden="true" /> Export courses
+              </button>
             )}
-            <Link href="/scenarios" className={styles.scenarioBannerBtn}>
-              {scenarioCount === 0 ? 'Create Your First Scenario' : 'View Scenarios'} →
+            <Link href="/classes" className={styles.primaryAction}>
+              Manage classes
             </Link>
           </div>
-        </div>
+        </header>
 
-        {/* Quick Actions */}
-        <div className={styles.actionsSection}>
-          <h3 className={styles.sectionTitle}>Quick Actions</h3>
-          <div className={styles.actionsGrid}>
-            <Link href="/classes" className={styles.actionCard}>
-              <div className={styles.actionIcon}><LibraryBig size={48} strokeWidth={2} /></div>
-              <h4 className={styles.actionTitle}>My Classes</h4>
-              <p className={styles.actionDescription}>
-                View and manage your taken courses
-              </p>
-            </Link>
+        <GuestImportBanner userId={user.id} existingTitles={takenCourses.map((c) => c.course_title)} />
 
-            <Link href="/institutions" className={styles.actionCard}>
-              <div className={styles.actionIcon}><School2 size={48} strokeWidth={2} /></div>
-              <h4 className={styles.actionTitle}>Institutions</h4>
-              <p className={styles.actionDescription}>
-                Browse available institutions and courses
-              </p>
-            </Link>
+        <dl className={styles.statsGrid}>
+          {tiles.map((tile) => (
+            <div key={tile.label} className={styles.statCard}>
+              <dt className={styles.statLabel}>{tile.label}</dt>
+              <dd className={styles.statValue}>{tile.value}</dd>
+              <dd className={styles.statHint}>{tile.hint}</dd>
+            </div>
+          ))}
+        </dl>
 
-            <Link href="/programs" className={styles.actionCard}>
-              <div className={styles.actionIcon}><Target size={48} strokeWidth={2} /></div>
-              <h4 className={styles.actionTitle}>Program Requirements</h4>
-              <p className={styles.actionDescription}>
-                Check your progress toward program goals
-              </p>
-            </Link>
-
-            <Link href="/plans" className={styles.actionCard}>
-              <div className={styles.actionIcon}><Calendar size={48} strokeWidth={2} /></div>
-              <h4 className={styles.actionTitle}>Academic Plans</h4>
-              <p className={styles.actionDescription}>
-                Plan your semester-by-semester course sequence
-              </p>
-            </Link>
+        <div className={styles.columns}>
+          <div className={styles.primaryColumn}>
+            <ProgramMatchWidget programs={programs} takenCourses={takenCourses} overallGPA={stats.overallGPA} />
+            <AIRecommendationsCard />
+            {stats.totalCourses > 0 && <GPAProjector currentCourses={takenCourses} currentGPA={stats.overallGPA} />}
           </div>
+
+          <aside className={styles.sideColumn}>
+            <section className={styles.panel}>
+              <h2 className={styles.panelTitle}>Next steps</h2>
+              <ul className={styles.linkList}>
+                {NEXT_STEPS.map(({ href, icon: Icon, title, text }) => (
+                  <li key={href}>
+                    <Link href={href}>
+                      <span className={styles.linkIcon}>
+                        <Icon size={18} aria-hidden="true" />
+                      </span>
+                      <span>
+                        <strong>{title}</strong>
+                        <small>{text}</small>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className={styles.panel}>
+              <h2 className={styles.panelTitle}>Upcoming deadlines</h2>
+              {deadlines.length === 0 ? (
+                <p className={styles.panelEmpty}>
+                  No deadlines yet. <Link href="/applications">Track an application</Link>.
+                </p>
+              ) : (
+                <ul className={styles.deadlineList}>
+                  {deadlines.map((item) => (
+                    <li key={item.id}>
+                      <strong>{item.programName}</strong>
+                      <small>
+                        {item.deadline} · {describeDeadline(item.deadline, today)}
+                      </small>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section className={styles.panel}>
+              <h2 className={styles.panelTitle}>
+                <Sparkles size={16} aria-hidden="true" /> What-if scenarios
+              </h2>
+              <p className={styles.panelEmpty}>Model a retake or a heavy term and see the GPA effect first.</p>
+              <Link href="/scenarios" className={styles.secondaryAction}>
+                {scenarioCount === 0 ? 'Create a scenario' : `View ${scenarioCount} scenario${scenarioCount === 1 ? '' : 's'}`}
+              </Link>
+            </section>
+          </aside>
         </div>
-      </main>
+      </div>
 
       <OnboardingModal
         isOpen={showOnboarding}
         currentStep={onboarding?.current_step || 'dashboard_intro'}
-        onComplete={handleOnboardingComplete}
+        onComplete={() => router.refresh()}
       />
     </div>
   );

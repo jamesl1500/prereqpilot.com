@@ -38,7 +38,7 @@ describe('Programs by ID API Routes', () => {
     const data = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.id).toBe('prog-1');
+    expect(data.data.id).toBe('prog-1');
   });
 
   it('GET should return details when requested', async () => {
@@ -82,7 +82,7 @@ describe('Programs by ID API Routes', () => {
     const data = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.id).toBe('req-1');
+    expect(data.data.id).toBe('req-1');
   });
 
   it('DELETE should delete requirement when type=requirement', async () => {

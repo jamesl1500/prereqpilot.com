@@ -27,7 +27,6 @@ interface Institution {
 interface Program {
     id: string;
     name: string;
-    institution: string | null;
 }
 
 interface PlansPageClientProps {

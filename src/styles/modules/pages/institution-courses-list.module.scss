@@ -1,3 +1,4 @@
+@use '@/styles/shared/app' as app;
 @use '@/styles/abstracts/variables' as *;
 @use '@/styles/abstracts/mixins' as *;
 @use '@/styles/shared/layout';
@@ -5,12 +6,11 @@
 @use '@/styles/shared/typography';
 
 .container {
-  @include layout.page-container;
+  @include app.page;
 }
 
 .header {
-  @include layout.page-header;
-  margin-bottom: 1.5rem;
+  @include app.header;
 }
 
 .headerContent {
@@ -20,19 +20,11 @@
 }
 
 .iconWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border: 2px solid #000;
-  background: #fff;
+  @include app.icon-tile(3.5rem);
 }
 
 .title {
-  @include typography.heading-mono;
-  font-size: 2rem;
-  margin: 0;
+  @include app.title;
 }
 
 .subtitle {
@@ -51,21 +43,19 @@
 
 .secondaryButton {
   padding: $spacing-md $spacing-lg;
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   @include smooth-transition(all);
 
   &:hover {
-    background: #f9f9f9;
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+    background: var(--surface-2);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -87,14 +77,15 @@
   align-items: center;
   gap: $spacing-md;
   padding: $spacing-md;
-  border: 2px solid #000;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   flex: 1;
   min-width: 0;
 
   svg {
     flex-shrink: 0;
-    color: #666;
+    color: var(--muted);
   }
 }
 
@@ -103,13 +94,13 @@
   min-width: 0;
   border: none;
   background: transparent;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   outline: none;
-  color: #000;
+  color: var(--text);
 
   &::placeholder {
-    color: #999;
+    color: var(--subtle);
   }
 }
 
@@ -126,47 +117,48 @@
   gap: 0.5rem;
   
   svg {
-    color: #666;
+    color: var(--muted);
   }
 }
 
 .filterSelect {
   padding: 0.5rem 0.75rem;
-  border: 2px solid #000;
-  background: #fff;
-  font-family: var(--font-space-mono), monospace;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   cursor: pointer;
-  color: #000;
+  color: var(--text);
   
   &:focus {
     outline: none;
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-md);
   }
 }
 
 .clearButton {
   padding: 0.5rem 0.75rem;
-  border: 2px solid #666;
-  background: #fff;
-  color: #666;
-  font-family: var(--font-space-mono), monospace;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
-  text-transform: uppercase;
   cursor: pointer;
   @include smooth-transition(all);
   
   &:hover {
-    border-color: #000;
-    color: #000;
+    border-color: var(--border-strong);
+    color: var(--text);
   }
 }
 
 .resultsCount {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.8rem;
-  color: #666;
+  color: var(--muted);
   margin-bottom: 1rem;
 }
 
@@ -177,28 +169,27 @@
   align-items: center;
   justify-content: center;
   padding: $spacing-3xl * 2;
-  border: 3px dashed #ccc;
-  background: #f9f9f9;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
   text-align: center;
 
   svg {
-    color: #666;
+    color: var(--muted);
     margin-bottom: $spacing-lg;
   }
 
   h3 {
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
     font-size: 1.5rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin: 0 0 $spacing-md;
   }
 
   p {
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-body);
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted);
     margin: 0 0 $spacing-xl;
     max-width: 400px;
   }
@@ -214,16 +205,16 @@
 .courseCard {
   display: flex;
   flex-direction: column;
-  border: 2px solid #000;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   padding: $spacing-lg;
   text-decoration: none;
   color: inherit;
   @include smooth-transition(all);
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+    box-shadow: var(--shadow-md);
   }
 }
 
@@ -236,19 +227,17 @@
 }
 
 .courseCode {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 1.1rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #000;
+  color: var(--text);
   margin: 0 0 $spacing-xs;
 }
 
 .courseTitle {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-heading);
   font-size: 0.85rem;
-  color: #333;
+  color: var(--text);
   margin: 0;
   line-height: 1.4;
 }
@@ -262,37 +251,34 @@
 }
 
 .courseCredits {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
   padding: $spacing-xs $spacing-sm;
-  border: 2px solid #000;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   white-space: nowrap;
 }
 
 .courseLevel {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.7rem;
   font-weight: 600;
-  text-transform: uppercase;
-  color: #666;
-  letter-spacing: 0.05em;
+  color: var(--muted);
 }
 
 .courseDepartment {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--muted);
   margin: 0 0 $spacing-sm;
 }
 
 .courseDescription {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-body);
   font-size: 0.8rem;
-  color: #666;
+  color: var(--muted);
   line-height: 1.5;
   margin: 0 0 $spacing-lg;
   flex: 1;
@@ -302,7 +288,7 @@
   display: flex;
   gap: $spacing-sm;
   padding-top: $spacing-md;
-  border-top: 2px solid #eee;
+  border-top: 1px solid var(--border);
   margin-top: auto;
 }
 
@@ -313,41 +299,39 @@
   align-items: center;
   gap: $spacing-xs;
   padding: $spacing-sm $spacing-md;
-  background: #fff;
-  color: #000;
-  border: 2px solid #000;
-  font-family: var(--font-space-mono), monospace;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   text-decoration: none;
   @include smooth-transition(all);
 
   &:hover {
-    background: #f9f9f9;
-    transform: translateY(-1px);
+    background: var(--surface-2);
   }
 }
 
 .viewButton {
-  background: #000;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-ink);
   
   &:hover {
-    background: #333;
+    background: var(--accent-hover);
   }
 }
 
 .deleteButton {
-  border-color: #c00;
-  color: #c00;
+  border-color: var(--danger-border);
+  color: var(--danger);
   margin-left: auto;
   padding: $spacing-sm;
 
   &:hover {
-    background: #c00;
-    color: #fff;
+    background: var(--danger);
+    color: var(--on-ink);
   }
 }

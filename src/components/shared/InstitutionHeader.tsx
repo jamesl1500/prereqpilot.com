@@ -49,7 +49,7 @@ export default function InstitutionHeader() {
                         height={32}
                         className={styles.logoImage}
                     />
-                    <span>PREREQPILOT</span>
+                    <span>PrereqPilot</span>
                     <span className={styles.badge}>Admin</span>
                 </Link>
 

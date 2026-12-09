@@ -1,18 +1,123 @@
 import styles from '@/styles/modules/pages/help.module.scss';
 import type { Metadata } from 'next';
 import PublicHeader from '@/components/PublicHeader';
+import JsonLd from '@/components/marketing/JsonLd';
 import PublicFooter from '@/components/PublicFooter';
 
 export const metadata: Metadata = {
-  title: 'Help Center — How to Plan Your Grad School Path',
+  title: 'Help Center',
   description:
     'Get answers to common questions about using PrereqPilot to check grad school eligibility, track prerequisites, calculate GPA requirements, and plan your academic journey.',
   alternates: { canonical: 'https://www.prereqpilot.com/help' },
 };
 
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How do I create an account?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Click "Get Started Free" on the homepage, then enter your email and create a password. Once verified, you can start exploring programs and building your academic plan.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is PrereqPilot free to use?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes! PrereqPilot is completely free for students. We believe every student should have access to clear academic planning tools.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What information do I need to get started?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'To get the most out of PrereqPilot, have a list of your completed courses and your current GPA ready. This helps us show you accurate eligibility for programs.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I search for programs?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Navigate to the Programs page to browse all available programs. You can filter by institution, program type, field of study, and more. The search updates in real-time as you add filters.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I see programs from multiple institutions?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes! PrereqPilot shows programs from all institutions registered on our platform. You can easily compare requirements across different schools.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: "What if my institution isn't listed?",
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "We're constantly adding new institutions. If your school isn't listed, you can contact us at support@prereqpilot.com or ask your institution to register on our platform.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does eligibility checking work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "When you add your completed courses and GPA to your profile, PrereqPilot automatically compares them against program requirements. You'll see your completion percentage and which requirements you've met.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What if I have transfer credits?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'You can add transfer courses to your profile. PrereqPilot will check for course equivalencies between institutions to accurately calculate your eligibility.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is the eligibility calculation accurate?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We work directly with institutions to ensure program requirements are accurate and up-to-date. However, always verify with an academic advisor before making final decisions.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I create an academic plan?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Once you\'ve found a program you\'re interested in, click "Create Plan" to build a personalized roadmap. You\'ll see all required courses, prerequisites, and suggested timelines.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I track multiple programs?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes! You can create plans for multiple programs and compare them side-by-side. This helps you explore different paths and make informed decisions.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I update my progress?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'As you complete courses, mark them as completed in your profile. Your eligibility percentages and academic plans will update automatically.',
+      },
+    },
+  ],
+};
+
 export default function HelpPage() {
   return (
     <div className={styles.container}>
+      <JsonLd data={faqJsonLd} />
       <PublicHeader />
       
       {/* Header */}

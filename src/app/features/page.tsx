@@ -7,7 +7,7 @@ import PublicFooter from '@/components/PublicFooter';
 import { Target, TrendingUp, Calculator, Lightbulb, BookOpen, Users, Clock, CheckCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Features — Graduate School & Program Planning Tools',
+  title: 'Features for Pre-Health Students',
   description:
     'Explore PrereqPilot\'s free tools for college students: grad school eligibility checker, GPA calculator, prerequisite tracker, academic plan builder, and scenario simulator.',
   alternates: { canonical: 'https://www.prereqpilot.com/features' },
@@ -127,7 +127,7 @@ export default async function FeaturesPage() {
                 <h2 className={styles.featureTitle}>Instant Eligibility Checker</h2>
                 <p className={styles.featureDescription}>
                   Discover which programs you qualify for right now. Our intelligent system compares 
-                  your academic record against thousands of program requirements and shows you exactly 
+                  your academic record against the requirements of the programs you track and shows you exactly 
                   where you stand—and what's missing if you're not quite there yet.
                 </p>
                 <ul className={styles.featureBullets}>

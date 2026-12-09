@@ -256,17 +256,14 @@ export default function CoursesListPage({ institution, courses: initialCourses, 
         </div>
       ) : (
         <div className={styles.coursesGrid}>
+          {/* A link can't contain other links, so only the heading links here. */}
           {filteredCourses.map((course) => (
-            <Link 
-              key={course.id} 
-              href={`/institution/courses/${course.id}`}
-              className={styles.courseCard}
-            >
+            <div key={course.id} className={styles.courseCard}>
               <div className={styles.courseHeader}>
-                <div>
+                <Link href={`/institution/courses/${course.id}`}>
                   <h3 className={styles.courseCode}>{course.code}</h3>
                   <p className={styles.courseTitle}>{course.title}</p>
-                </div>
+                </Link>
                 <div className={styles.courseMeta}>
                   <div className={styles.courseCredits}>{course.credits} CR</div>
                   {course.level && (
@@ -292,7 +289,6 @@ export default function CoursesListPage({ institution, courses: initialCourses, 
                 <Link
                   href={`/institution/courses/${course.id}`}
                   className={styles.viewButton}
-                  onClick={(e) => e.stopPropagation()}
                 >
                   <Eye size={16} />
                   <span>View</span>
@@ -300,7 +296,6 @@ export default function CoursesListPage({ institution, courses: initialCourses, 
                 <Link
                   href={`/institution/courses/${course.id}/edit`}
                   className={styles.editButton}
-                  onClick={(e) => e.stopPropagation()}
                 >
                   <Edit2 size={16} />
                   <span>Edit</span>
@@ -313,7 +308,7 @@ export default function CoursesListPage({ institution, courses: initialCourses, 
                   <Trash2 size={16} />
                 </button>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
